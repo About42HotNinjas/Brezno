@@ -36,7 +36,7 @@ button,input{font:inherit;color:inherit}
 @keyframes zone{0%{opacity:0;letter-spacing:8px}25%,75%{opacity:1;letter-spacing:1px}100%{opacity:0}}
 #world svg{display:block}
 #olm{position:absolute;width:150px;height:60px;margin:-30px 0 0 -75px;z-index:3;filter:drop-shadow(0 0 18px rgba(255,173,177,.5))}
-#olm svg{width:100%;height:100%;animation:swim 2.6s ease-in-out infinite}
+#olm img{display:block;width:100%;height:100%;image-rendering:pixelated;animation:swim 2.6s steps(5) infinite}
 #olm .tail{transform-origin:85px 20px;animation:tail 1.3s ease-in-out infinite}
 #olm .gill{transform-origin:22px 20px;animation:gill 1.6s ease-in-out infinite}
 @keyframes swim{50%{transform:translateY(-7px)}}
@@ -194,8 +194,10 @@ body.gora .banner.epic{text-shadow:0 0 30px #f3c34a,0 0 60px #fff3c4}
 .reveal-sq{display:inline-block;animation:flip .6s cubic-bezier(.3,1.4,.5,1) both}@keyframes flip{from{transform:rotateY(90deg) scale(.6)}}
 /* ---- arcade look ---- */
 canvas.pix,#fx{image-rendering:pixelated;image-rendering:crisp-edges}
-#olm svg{filter:url(#px4)}#olm{filter:drop-shadow(3px 3px 0 rgba(0,0,0,.45))!important}
-.gem,.wcard svg{filter:url(#px2)}
+#olm{width:138px!important;height:60px!important;margin:-30px 0 0 -69px!important;filter:drop-shadow(3px 3px 0 rgba(0,0,0,.45))!important}#olm.goat{width:126px!important;height:114px!important;margin:-90px 0 0 -63px!important}#olm.goat img{animation:none}
+.gem{image-rendering:pixelated}
+.wcard img.wart{position:absolute;right:0;bottom:0;width:128px;height:88px;image-rendering:pixelated;opacity:.95;pointer-events:none;border-radius:0 0 4px 0}
+@media(max-width:520px){.wcard img.wart{position:static;display:block;width:100%;height:auto;aspect-ratio:64/44;margin-top:8px;opacity:1;border-radius:4px}}
 h1,h2,.big,#hud b,.tier strong,.tier .pts,.secs,.banner,.burst,.stats b,.lb b,.wcard b,.ladder b,.next b,.narrow b{font-family:'Pixelify Sans',monospace;letter-spacing:.5px}
 h1{font-size:30px;text-shadow:3px 3px 0 #000}@media(max-width:899px){h1{font-size:23px}}
 h2{text-shadow:2px 2px 0 rgba(0,0,0,.6);line-height:1.15}
@@ -235,13 +237,14 @@ header{background:none!important}
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="px4" x="0" y="0" width="1" height="1"><feFlood x="1.5" y="1.5" height="1" width="1"/><feComposite width="4" height="4"/><feTile result="a"/><feComposite in="SourceGraphic" in2="a" operator="in"/><feMorphology operator="dilate" radius="2"/></filter><filter id="px2" x="0" y="0" width="1" height="1"><feFlood x="1" y="1" height="1" width="1"/><feComposite width="3" height="3"/><feTile result="a"/><feComposite in="SourceGraphic" in2="a" operator="in"/><feMorphology operator="dilate" radius="1.5"/></filter></defs></svg>
-<div id="scene" aria-hidden="true"><div id="world"></div><div id="olm"><svg viewBox="0 0 150 44"><g class="gill" fill="#ec5563"><path d="M24 15c-5-6-11-9-15-8 4 2 8 5 12 10z"/><path d="M23 21c-7-1-13 0-16 3 5-1 10-1 15 0z"/><path d="M24 26c-5 5-10 9-14 9 4-3 8-6 12-11z"/></g><g class="tail"><path d="M80 15c20 1 40 2 66 6-26 3-46 5-66 7z" fill="#f59aa1"/></g><path d="M20 21c0-8 9-12 20-11 15 1 29 3 44 5v13c-15 2-29 4-44 5-11 1-20-4-20-12z" fill="#ffb3b7"/><path d="M28 18c12-2 30-1 52 1" stroke="#ffd2d4" stroke-width="2" fill="none" stroke-linecap="round"/><g stroke="#ffb3b7" stroke-width="3" stroke-linecap="round"><path d="M42 30l-5 9M50 30l4 9M70 29l-5 9M77 29l4 9"/></g><circle cx="29" cy="19" r="1.6" fill="#b5646c"/></svg></div><div id="lamp"></div><canvas id="fx"></canvas></div>
+<div id="scene" aria-hidden="true"><div id="world"></div><div id="olm"><img id="olmImg" alt=""></div><div id="lamp"></div><canvas id="fx"></canvas></div>
 <header><h1 id="ttl">Brezno</h1><button class="btn sm" id="mDaily" aria-pressed="true">Dnevni<span class="wide vb"> spust</span></button><button class="btn sm" id="mFree" aria-pressed="false">Prosti<span class="wide vb"> spust</span></button><button class="btn sm ic" id="bWorld" aria-label="Zamenjaj svet"></button><button class="btn sm ic" id="bHelp" aria-label="Navodila"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 9a3 3 0 1 1 4 2.8c-.7.3-1 .9-1 1.7V14"/><circle cx="12" cy="18" r=".6" fill="currentColor"/></svg></button><button class="btn sm ic" id="bSound"></button><button class="btn sm ic" id="bStats" aria-label="Statistika"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="12" width="4" height="8" rx="1"/><rect x="10" y="7" width="4" height="13" rx="1"/><rect x="16" y="3" width="4" height="17" rx="1"/></svg></button></header>
 <div id="hud"><b id="depth">0 m</b><span id="hudl">globina</span><div id="zone">Vhod v brezno</div><div id="meter"><div class="tr" id="mtr"><i id="mfill"></i></div><small id="mnext"></small></div></div>
 <section id="panel" aria-live="polite"><h2>Brezno</h2><p class="rule">Nalagam jamo…</p></section>
 <div id="sheet" role="dialog" aria-modal="true"><div class="box" id="sheetBox"></div></div>
 <script src="data.js"></script>
 <script src="data2.js"></script>
+<script src="sprites.js"></script>
 <script>
 {
 const THEMES={
@@ -322,7 +325,7 @@ function layout(){
  const kb=W===lastW&&lastH&&H<lastH*.85&&document.activeElement&&document.activeElement.tagName==="INPUT";
  if(kb||(W===lastW&&Math.abs(H-lastH)<lastH*.15&&lastH)){lastH=H;return}lastW=W;lastH=H;
  const desk=W>=900;visW=desk?W-Math.min(540,W*.46)-40:W;
- olmX=visW*.5;olmY=TH.id==="gora"?(desk?H*.6:Math.max(H*.385,215)):(desk?H*.40:Math.max(H*.31,170));PXM=Math.max(6,H/100);$("olm").style.left=olmX+"px";
+ olmX=visW*.5;olmY=TH.id==="gora"?(desk?H*.6:Math.max(H*.355,205)):(desk?H*.40:Math.max(H*.31,170));PXM=Math.max(6,H/100);$("olm").style.left=olmX+"px";
  const c=$("fx");c.width=Math.ceil(W/2);c.height=Math.ceil(H/2);c.style.width=W+"px";c.style.height=H+"px";
  drawWorld();if(!diving)camM=S?depth():0;place();
 }
@@ -421,7 +424,10 @@ const GOAT=`<svg viewBox="0 0 112 90"><g class="leg b"><path d="M80 54 L79 80" s
 <g class="leg"><path d="M86 54 L88 81" stroke="#efe7d6" stroke-width="6" stroke-linecap="round"/><path d="M88 81v4" stroke="#2e2117" stroke-width="6" stroke-linecap="round"/></g><g class="leg b"><path d="M52 55 L50 81" stroke="#efe7d6" stroke-width="6" stroke-linecap="round"/><path d="M50 81v4" stroke="#2e2117" stroke-width="6" stroke-linecap="round"/></g>
 <g class="head"><path d="M36 44C29 34 25 26 22 18L35 13C39 21 43 30 46 38Z" fill="#f7f2e6"/><path d="M11 19C11 12 20 8 30 10C37 11 39 16 37 21C33 27 20 29 14 27C10 25 9 22 11 19Z" fill="#fbf8f0"/><path d="M13 23C20 19 28 16 35 14" stroke="#4a3a2a" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="25" cy="16.5" r="1.9" fill="#1b1410"/><circle cx="12.5" cy="21" r="1.3" fill="#3a2c22"/><path d="M34 11l9-6-2 10z" fill="#ece2cd"/>
 <g class="horn" fill="none" stroke="#f3c34a" stroke-width="3.4" stroke-linecap="round"><path d="M26 11C24 3 28-4 35-3C33-1 30 2 30 10"/><path d="M30 11C29 4 33-1 39 0C37 2 34 5 34 11"/></g></g></svg>`;
-let OLMSVG=null;
+let OLMF=null,olmT=0;
+setInterval(()=>{if(!OLMF)return;olmT++;const g=TH.id==="gora",im=$("olmImg");let f;
+ if(g)f=diving?1+(olmT%2):0;else f=Math.floor(olmT/(diving?1:3))%2;
+ const src=OLMF[f];if(im.getAttribute("src")!==src)im.src=src},110);
 let worldGen=0;const PXS=()=>W<600?2.5:3;
 function setWorldSVG(svg,wh){
  const gen=++worldGen,k=PXS(),texts=[];
@@ -501,13 +507,12 @@ function meter(){const zs=ZONES,last=TH.id==="gora"?PK:910,f=Math.max(0,Math.min
 function meterTicks(){const last=TH.id==="gora"?PK:910;$("mtr").innerHTML=`<i id="mfill"></i>`+ZONES.slice(1).map(z=>`<u style="left:${Math.min(99.5,z[0]/last*100)}%"></u>`).join("")}
 const WICON={jama:`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 20V12a9 9 0 0 1 18 0v8"/><path d="M8 20v-5a4 4 0 0 1 8 0v5"/><path d="M11 9l1 3 1-3"/></svg>`,gora:`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 20L9.5 7l4 6 2.5-3.5L22 20Z"/><path d="M7.4 10.6l2.1 1.4 2-1.6"/></svg>`};
 function worldCard(id){const T=THEMES[id],done=store.get(T.key+today),pts=done&&done.res?done.res.reduce((s,x)=>s+((x&&x.pts)||0),0):null;
- const art=id==="jama"?`<svg width="120" height="90" viewBox="0 0 120 90"><path d="M0 90V40Q30 8 60 10T120 36V90Z" fill="#0d2529"/><path d="M28 90V58Q44 34 64 38T92 62V90Z" fill="#03080a"/><path d="M40 40l3 10 3-10M70 38l2 8 2-8M56 36l2 12 2-12" fill="#d8c79c" opacity=".7"/><path d="M48 70c6-3 12-3 18-1l10 2-10 2c-6 2-12 1-18-1z" fill="#ffadb1"/><circle cx="84" cy="72" r="3" fill="#b9a3ff"/><circle cx="36" cy="78" r="2" fill="#7ff0d8"/></svg>`
- :`<svg width="120" height="90" viewBox="0 0 120 90"><path d="M0 90L30 50L45 62L72 18L120 90Z" fill="#6d767d"/><path d="M72 18L62 34L70 32L76 38L82 30Z" fill="#f4f7fa"/><path d="M0 90L22 66L40 90Z" fill="#2f5236"/><rect x="69" y="8" width="6" height="9" fill="#cbd2d8"/><path d="M68 8l4-5 4 5z" fill="#9aa5ad"/><path d="M50 72l6-6 4 6" stroke="#f3c34a" stroke-width="2.5" fill="none"/><circle cx="100" cy="22" r="7" fill="#fff1c9"/></svg>`;
+ const art=`<img class="wart" alt="" data-card="${id}">`;
  return`<button class="wcard" data-w="${id}" aria-pressed="${TH.id===id}"><b>${T.title}</b><span>${id==="jama"?"Spust v kraško podzemlje s človeško ribico":"Vzpon z Zlatorogom od Vrat do Aljaževega stolpa"}${pts!=null?`<br><em style="color:var(--stone);font-style:normal">Danes: ${T.metres(pts).toLocaleString("sl-SI")} m ✓</em>`:""}</span>${art}</button>`}
 function trip(d){const z=ZONES;return`<div class="trip">${z.map((x,k)=>`<span class="${d>=x[0]?"ok":""}" style="animation-delay:${.2+k*.08}s">${x[1]}</span>`).join("")}</div>${TH.id==="gora"&&d>=840?`<div class="summit">⛰️ Bil si na vrhu Triglava! Po stari navadi te zdaj čaka krst z vrvjo.</div>`:TH.id==="jama"&&d>=780?`<div class="summit">🦎 Prišel si do neznanega dna, kjer živi človeška ribica.</div>`:""}`}
 function applyTheme(){document.body.classList.toggle("gora",TH.id==="gora");$("ttl").textContent=TH.title;document.title=TH.title==="Brezno"?"Brezno":"Na Triglav · Brezno";
  document.querySelectorAll(".vb").forEach(e=>e.textContent=" "+TH.noun);$("hudl").textContent=TH.hud;
- const o=$("olm");if(!OLMSVG)OLMSVG=o.innerHTML;o.innerHTML=TH.id==="gora"?GOAT:OLMSVG;o.classList.toggle("goat",TH.id==="gora");if(TH.id!=="gora")o.style.left=olmX+"px";
+ const o=$("olm");OLMF=BREZNO_SPR.frames(TH.id==="gora"?"goat":"olm");$("olmImg").src=OLMF[0];o.classList.toggle("goat",TH.id==="gora");if(TH.id!=="gora")o.style.left=olmX+"px";
  const other=TH.id==="jama"?"gora":"jama";$("bWorld").innerHTML=WICON[other];$("bWorld").setAttribute("aria-label",other==="gora"?"Pojdi na Triglav":"Pojdi v Brezno");$("bWorld").title=$("bWorld").getAttribute("aria-label");
  const tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.content=TH.id==="gora"?"#0d1430":"#0b1830";
  meterTicks();zoneShown="";lastW=lastH=0;layout()}
@@ -551,7 +556,8 @@ function newGame(mode){
 }
 const isNarrow=i=>S.narrow&&S.narrow.qi===i;
 function comboBefore(i){let n=0;for(let k=i-1;k>=0;k--){if(S.res[k]&&S.res[k].ti>=2)n++;else break}return n}
-function gem(c,sz=46){return`<svg class="gem" width="${sz}" height="${sz}" viewBox="0 0 46 46"><path d="M23 3L40 17L23 43L6 17Z" fill="${c}"/><path d="M23 3L30 17L23 43L16 17Z" fill="#fff" opacity=".25"/><path d="M6 17H40" stroke="#000" stroke-opacity=".15"/></svg>`}
+const ICONS={jama:["drop","pebble","stal","crystal","olmi"],gora:["rock","pine","gentian","edel","horn"]};
+function gem(c,sz=46){const ti=TIERS.findIndex(t=>t.c===c),n=ti>=0?ICONS[TH.id][ti]:"miss";return`<img class="gem" width="${sz}" height="${sz}" alt="" src="${BREZNO_SPR.icon(n)}">`}
 function dots(){return`<div class="dots">${S.cats.map((_,k)=>{const r=S.res[k];return`<i class="${k===S.i&&S.phase!=="end"?"on":""} ${isNarrow(k)?"nar":""}" style="${r?`background:${r.ti>=0?TIERS[r.ti].c:"#5a2a30"}`:""}"></i>`}).join("")}</div>`}
 const label=()=>S.mode==="daily"?`Dnevni ${TH.noun} · ${today.split("-").reverse().join(". ")}`:`Prosti ${TH.noun}`;
 function render(){
@@ -566,6 +572,7 @@ function render(){
   <div class="row"><button class="btn main" id="go">${TH.goBtn}</button></div>`;
   $("go").addEventListener("click",()=>{SFX.click();S.phase="ask";S.left=SECS;S.tries=[];render()});
   p.querySelectorAll(".wcard").forEach(b=>b.addEventListener("click",()=>{SFX.click();setWorld(b.dataset.w)}));
+  p.querySelectorAll("img.wart").forEach(im=>BREZNO_SPR.card(im.dataset.card).then(u=>im.src=u));
  } else if(S.phase==="ask"){
   const c=CATS[S.cats[S.i]],cb=comboBefore(S.i),nar=isNarrow(S.i);
   p.innerHTML=`<div class="meta"><span>${label()} · ${S.i+1}/7 ${cb>0?`<span class="combo">🔥 niz ${cb}</span>`:""}</span>${dots()}</div>${nar?`<div class="narrow">${TH.narrowN}: odgovor se mora začeti na črko <b>${S.narrow.letter.toUpperCase()}</b></div>`:""}<h2>${esc(c.q)}</h2><p class="rule">${esc(c.r)}</p>
