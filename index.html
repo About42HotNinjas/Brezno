@@ -277,7 +277,11 @@ const norm=s=>String(s).toLowerCase().replace(/[čć]/g,"c").replace(/š/g,"s").
 // parse answer lists; skip unsure entries, keep the first (most common) tier for duplicates
 const ANS=CATS.map(c=>{const seen=new Set();return c.t.map(row=>row.split("|").map(x=>x.trim()).filter(x=>x&&!x.includes("?")).map(a=>{const al=a.split("/").map(x=>x.trim()).filter(Boolean);const keys=al.map(x=>norm(x).replace(/ /g,"")).filter(k=>k&&!seen.has(k));keys.forEach(k=>seen.add(k));return{show:al[0],id:norm(al[0]).replace(/ /g,""),keys}}).filter(a=>a.keys.length))});
 function lev(a,b){if(Math.abs(a.length-b.length)>2)return 9;let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[b.length]}
-function judge(ci,input){
+const AIC=(()=>{try{return JSON.parse(localStorage.getItem("brezno-ai"))||{}}catch(e){return{}}})();
+function learnedOf(cid){const o=Object.assign({},NET.learned[cid]||{});for(const k in AIC){const [c,f]=k.split("|");if(c===cid&&AIC[k].ok&&!o[AIC[k].id])o[AIC[k].id]={show:AIC[k].s,ti:AIC[k].t,alias:f}}return o}
+function judge(ci,input){const b=judge0(ci,input);if(b)return b;const n=norm(input).replace(/ /g,"");if(!n)return null;const L=learnedOf(CATS[ci].id);
+ for(const k in L){const e=L[k];if(k===n||e.alias===n||(n.length>=5&&lev(n,k)<=(k.length>=9?2:1)))return{d:0,ti:e.ti,a:{show:e.show,id:k,keys:[k]},learned:true}}return null}
+function judge0(ci,input){
  const n=norm(input);if(!n)return null;const flat=n.replace(/ /g,""),toks=n.split(" ").filter(t=>t.length>=4);let best=null;
  ANS[ci].forEach((row,ti)=>row.forEach(a=>a.keys.forEach(k=>{
   let d=k===flat?0:toks.includes(k)?.5:(flat.length>=6&&k.startsWith(flat))?1.5:9;
@@ -290,18 +294,20 @@ function pick(r){const ids=CATS.map((_,i)=>i);for(let i=ids.length-1;i>0;i--){co
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
 /* ---------- shared data: answers of all players + leaderboard ---------- */
-const NET={db:null,uid:null,owner:false,counts:{},unknown:{},players:0,mine:null,ready:false,scores:[],q:Promise.resolve(),canWrite:true};
+const NET={learned:{},sample:null,db:null,uid:null,owner:false,counts:{},unknown:{},players:0,mine:null,ready:false,scores:[],q:Promise.resolve(),canWrite:true};
 async function initNet(){
  try{
   const c=window.claude;if(!c||!c.use)return;
+  c.use("sample").then(x=>{NET.sample=x||null}).catch(()=>{});
   const [db,user]=await Promise.all([c.use("db"),c.use("user")]);if(!db)return;
   NET.db=db;NET.uid=user?await user.id():null;NET.owner=user?!!(await user.isOwner()):false;
   db.collection("players").onSnapshot(s=>{
-   const counts={},unk={};let mine=null;
+   const counts={},unk={},learned={};let mine=null;
    s.docs.forEach(d=>{const v=d.data()||{};if(d.id===NET.uid)mine=v;
     for(const c in v.a||{})for(const k in v.a[c]){counts[c]=counts[c]||{};counts[c][k]=(counts[c][k]||0)+(+v.a[c][k]||0)}
+    for(const c in v.l||{})for(const k in v.l[c]||{}){const e=v.l[c][k];if(e&&e.s){learned[c]=learned[c]||{};if(!learned[c][k])learned[c][k]={show:String(e.s).slice(0,60),ti:Math.max(1,Math.min(4,+e.t||2))}}}
     for(const c in v.u||{})(v.u[c]||[]).forEach(x=>{unk[c]=unk[c]||{};unk[c][x]=(unk[c][x]||0)+1})});
-   NET.counts=counts;NET.unknown=unk;NET.players=s.size;if(!s.metadata.fromCache){NET.mine=mine||{};NET.ready=true}
+   NET.counts=counts;NET.unknown=unk;NET.learned=learned;NET.players=s.size;if(!s.metadata.fromCache){NET.mine=mine||{};NET.ready=true}
   },e=>{});
   db.collection("scores").where("d","in",["v3-"+today,"v3-free","g1-"+today,"g1-free"]).onSnapshot(s=>{NET.scores=s.docs.map(d=>({id:d.id,...d.data()}));if(S&&S.phase==="end")drawBoard()},e=>{});
   if(S&&S.phase==="end")drawBoard();
@@ -581,11 +587,11 @@ function render(){
   <div class="hint" id="hint">${cb>0?`Niz ${cb}: redek odgovor zdaj prinese še +${cb*10} točk`:""}</div><div class="tries" id="tries">${S.tries.map(t=>`<span>${esc(t)}</span>`).join("")}</div>
   <div class="row"><button class="btn sm" id="pass" type="button">Preskoči</button></div>`;
   const inp=$("a");inp.focus();
-  $("f").addEventListener("submit",e=>{e.preventDefault();attempt(inp,false)});
+  $("f").addEventListener("submit",e=>{e.preventDefault();if(!S.checking)attempt(inp,false)});
   $("pass").addEventListener("click",()=>finish(null,true));
   let last=performance.now();
   let lastSec=Math.ceil(S.left);
-  const tick=()=>{const n=performance.now();S.left=Math.max(0,S.left-(n-last)/1000);last=n;$("bar").style.width=(S.left/SECS*100)+"%";const sc=Math.ceil(S.left);$("secs").textContent=sc;if(sc!==lastSec){lastSec=sc;if(sc<=5&&sc>0){SFX.tick();$("secs").classList.remove("beat");void $("secs").offsetWidth;$("secs").classList.add("beat")}}$("tm").classList.toggle("low",S.left<6);if(S.left<=0){if(attempt(inp,true))return;finish(null)}};
+  const tick=()=>{const n=performance.now();if(S.checking){last=n;return}S.left=Math.max(0,S.left-(n-last)/1000);last=n;$("bar").style.width=(S.left/SECS*100)+"%";const sc=Math.ceil(S.left);$("secs").textContent=sc;if(sc!==lastSec){lastSec=sc;if(sc<=5&&sc>0){SFX.tick();$("secs").classList.remove("beat");void $("secs").offsetWidth;$("secs").classList.add("beat")}}$("tm").classList.toggle("low",S.left<6);if(S.left<=0){if(attempt(inp,true))return;finish(null)}};
   tick();timerId=setInterval(tick,200);
  } else if(S.phase==="reveal"){
   const ci=S.cats[S.i],r=S.res[S.i],cid=CATS[ci].id,T=r.ti>=0?TIERS[r.ti]:null;
@@ -594,7 +600,7 @@ function render(){
   const top=Object.entries(cm).sort((a,b)=>b[1]-a[1]).slice(0,5);
   const nameOf=k=>{for(const row of ANS[ci])for(const a of row)if(a.id===k)return a.show;return k};
   p.innerHTML=`<div class="meta"><span>${label()} · ${S.i+1}/7</span>${dots()}</div><h2>${esc(CATS[ci].q)}</h2>
-  <div class="tier ${T?"":"shake"} ${r.ti===4?"top":""}" style="--tc:${T?T.c:"#ec5563"}">${gem(T?T.c:"#5a2a30")}<div><strong>${T?esc(r.show):r.pass?"Preskočeno":"Čas je potekel"}</strong><span>${T?`${T.n}${r.src==="data"?" (po odgovorih igralcev)":""}`:TH.noMove}</span></div><span class="pts">+${fmtI(r.pts||0)}</span></div>
+  <div class="tier ${T?"":"shake"} ${r.ti===4?"top":""}" style="--tc:${T?T.c:"#ec5563"}">${gem(T?T.c:"#5a2a30")}<div><strong>${T?esc(r.show):r.pass?"Preskočeno":"Čas je potekel"}</strong><span>${T?`${T.n}${r.src==="data"?" (po odgovorih igralcev)":r.src==="ai"?" · preveril Claude":""}`:TH.noMove}</span></div><span class="pts">+${fmtI(r.pts||0)}</span></div>
   ${T?`<div class="calc"><span>${esc(T.n)} <b>${r.base} točk</b></span>${r.bonus?`<span>niz <b>+${r.bonus}</b></span>`:""}<span>skupaj <b>${fmt(depth())}</b></span></div>`:""}
   ${r.share!=null&&tot?`<p class="note">Enako je odgovorilo ${Math.round(r.share*100)} % igralcev (${tot} odgovorov doslej).</p>`:""}
   ${top.length?`<p class="note">Najpogostejši odgovori igralcev:</p><div class="bars">${top.map(([k,n])=>`<div class="${r.id===k?"me":""}"><i style="width:${(n/top[0][1]*100).toFixed(0)}%"></i><span>${esc(nameOf(k))}</span><span>${Math.round(n/tot*100)} %</span></div>`).join("")}</div>`:""}
@@ -609,23 +615,43 @@ function attempt(inp,silent){
  const nar=isNarrow(S.i),badLetter=nar&&norm(v)[0]!==S.narrow.letter;
  const b=badLetter?null:judge(ci,v);
  if(b){finish(b);return true}
+ const ck=CATS[ci].id+"|"+norm(v).replace(/ /g,"");
+ if(!silent&&!badLetter&&NET.sample&&!S.checking&&!(ck in AIC)&&norm(v).length>=2){aiCheck(inp,v,ci,ck);return false}
  if(!silent){if(!S.tries.some(t=>norm(t)===norm(v))){S.tries.push(v);if(!badLetter)recordUnknown(CATS[ci].id,v)}
   $("tries").innerHTML=S.tries.map(t=>`<span>${esc(t)}</span>`).join("");inp.value="";inp.classList.remove("shake");void inp.offsetWidth;inp.classList.add("shake");SFX.wrong();
   $("hint").textContent=badLetter?`${TH.narrowIn} se mora odgovor začeti na ${S.narrow.letter.toUpperCase()}.`:TH.miss}
  return false;
+}
+async function aiCheck(inp,v,ci,ck){
+ const c=CATS[ci];S.checking=true;inp.disabled=true;$("hint").textContent="Claude preverja tvoj odgovor …";const myI=S.i;
+ const prompt=`You are the strict but fair judge of a Slovenian trivia game. The player must name something that belongs to the category.
+Category (Slovenian): "${c.q}". Rule: "${c.r}".
+Player's answer: "${v.slice(0,60)}"
+Decide whether this answer is a real, correct member of the category. Accept typos, missing Slovenian diacritics, Slovenian case endings and common alternative or local names. Reject wrong items, things outside the rule, made-up names, jokes, generic words (like "slap" or "reka") and answers you are not reasonably sure about.
+Reply with JSON only: {"valid": true or false, "name": "the correct Slovenian name of the item, properly spelled", "rarity": 1-4}
+rarity: how few ordinary Slovenian players would think of this answer: 1 = fairly well known, 2 = less known, 3 = rare, 4 = very obscure.`;
+ let r=null;try{r=await NET.sample.json(prompt,{modelTier:"default"})}catch(e){if(e&&e.code==="not_granted")NET.sample=null}
+ S.checking=false;if(S.i!==myI||S.phase!=="ask")return;inp.disabled=false;
+ const ok=r&&r.valid===true&&typeof r.name==="string"&&r.name.trim().length>1;
+ if(r){AIC[ck]=ok?{ok:true,s:r.name.trim().slice(0,60),t:Math.max(1,Math.min(4,Math.round(+r.rarity)||2)),id:norm(r.name).replace(/ /g,"")}:{ok:false};try{localStorage.setItem("brezno-ai",JSON.stringify(AIC))}catch(e){}}
+ if(ok){const a=AIC[ck],nar=isNarrow(S.i);if(nar&&norm(a.s)[0]!==S.narrow.letter){inp.value=v;attempt(inp,false);return}
+  const fromList=judge0(ci,a.s);if(fromList){finish(fromList);return}
+  saveMine(m=>{m.l=m.l||{};(m.l[c.id]=m.l[c.id]||{})[a.id]={s:a.s,t:a.t}});
+  finish({d:0,ti:a.t,a:{show:a.s,id:a.id,keys:[a.id]},ai:true});return}
+ inp.value=v;attempt(inp,false);inp.focus();if(r&&!ok)$("hint").textContent="Claude pravi, da to ne drži. Poskusi znova, ura teče.";
 }
 function finish(b,pass){
  clearInterval(timerId);const ci=S.cats[S.i],cid=CATS[ci].id;
  if(b){
   const dt=dataTier(cid,b.a.id),ti=dt?dt.ti:b.ti,tot=catTotal(cid);
   const base=TIERS[ti].p,bonus=ti>=2?comboBefore(S.i)*10:0,pts=base+bonus;
-  S.res[S.i]={ti,show:b.a.show,id:b.a.id,pts,base,bonus,src:dt?"data":"list",share:tot?((NET.counts[cid]||{})[b.a.id]||0)/tot:null};
+  S.res[S.i]={ti,show:b.a.show,id:b.a.id,pts,base,bonus,src:dt?"data":b.ai||b.learned?"ai":"list",share:tot?((NET.counts[cid]||{})[b.a.id]||0)/tot:null};
   recordAnswer(cid,b.a.id);
  } else S.res[S.i]={ti:-1,pts:0,pass:!!pass};
  S.phase="reveal";render();if(b){SFX.right(S.res[S.i].ti);dive(S.res[S.i].pts,S.res[S.i].ti)}else SFX.miss();
 }
 function next(){
- S.i++;S.left=SECS;S.tries=[];
+ S.checking=false;S.i++;S.left=SECS;S.tries=[];
  if(S.i>=7){S.phase="end";setTimeout(()=>SFX.end(),150);if(S.mode==="daily")store.set(KEY,{res:S.res,cats:S.cats,saved:false});addStats()}else S.phase="ask";
  render();
 }
