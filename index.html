@@ -11,9 +11,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Brezno</title>
 <meta property="og:title" content="Brezno">
-<meta property="og:description" content="Slovenska igra redkih odgovorov. Kako globoko se spustiš?">
+<meta property="og:description" content="Slovenska igra redkih odgovorov. Spusti se v brezno ali prilezi na Triglav.">
 <meta property="og:image" content="https://about42hotninjas.github.io/brezno/thumb.png">
-<meta name="claude:search" content="Brezno je slovenska kvizna igra redkih odgovorov: vsak dan sedem kategorij, 25 sekund za vsako in čim redkejši pravilen odgovor. Človeška ribica se z vsakim odgovorom animirano spusti globlje v kraško brezno s kapniki, podzemno reko in kristali. Vsaka točka je 10 m globine, niz redkih odgovorov da bonus, eno vprašanje zahteva začetno črko; po spustu se vpišeš na lestvico. Podobno dnevnim trivia ugankam.">
+<link rel="artifact-thumbnail" href="thumb.png">
+<meta name="claude:search" content="Brezno je slovenska kvizna igra redkih odgovorov: vsak dan sedem kategorij, 25 sekund za vsako in čim redkejši pravilen odgovor. Človeška ribica se z vsakim odgovorom animirano spusti globlje v kraško brezno s kapniki, podzemno reko in kristali. Vsaka točka je 10 m globine, niz redkih odgovorov da bonus, eno vprašanje zahteva začetno črko; po spustu se vpišeš na lestvico. Drugi svet Na Triglav: Zlatorog z vsakim odgovorom pleza od Aljaževega doma v Vratih mimo Kredarice do Aljaževega stolpa na 2.864 m. Podobno dnevnim trivia ugankam.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -143,27 +144,90 @@ summary{cursor:pointer;font-weight:600;min-height:32px}
 .btn,.btn:focus{-webkit-tap-highlight-color:transparent}
 input{caret-color:var(--pink)}
 @media(max-width:899px){h2{font-size:22px;margin:10px 0 4px}.rule{font-size:15px;margin-bottom:10px}form input{min-height:50px;font-size:18px}.tier .pts{font-size:24px}.tier strong{font-size:18px}.big{font-size:56px}#panel{padding-bottom:max(22px,env(safe-area-inset-bottom))}h1{font-size:19px}.btn.ic{width:38px;min-height:38px}}
+body.gora{--pink:#f3c34a;--stone:#f6f1e3;--teal:#4f8fd6;--deep:#0b1424;--mute:#aebdd0;--line:rgba(170,195,230,.18);--red:#e8505b}
+body.gora #scene{background:#0d1430}
+body.gora #panel{background:linear-gradient(160deg,rgba(20,32,56,.86),rgba(8,14,30,.92))}
+body.gora header{background:linear-gradient(#0d1730ee,#0d173000)}
+body.gora .btn{background:rgba(24,38,66,.85)}body.gora .btn:hover{background:rgba(38,58,96,.95)}
+body.gora .btn.main{background:var(--pink);color:#2a1d02}body.gora .btn.main:hover{background:#ffd770}
+body.gora .btn[aria-pressed=true]{background:var(--teal);color:#041027}
+body.gora #sheet .box{background:#0f1b30}
+body.gora form input,body.gora .row input{background:rgba(4,10,24,.9)}
+body.gora .narrow{background:rgba(79,143,214,.18);border-color:rgba(79,143,214,.55)}
+body.gora .tier.top{background:linear-gradient(120deg,rgba(243,195,74,.22),rgba(255,255,255,.08),rgba(243,195,74,.22));background-size:200% 100%}
+body.gora .banner.epic{text-shadow:0 0 30px #f3c34a,0 0 60px #fff3c4}
+#olm.goat{width:112px;height:90px;margin:-70px 0 0 -56px;filter:drop-shadow(0 0 14px rgba(243,195,74,.55));transition:left .25s linear}
+#olm.goat svg{animation:none;overflow:visible}
+#olm .leg{transform-box:fill-box;transform-origin:50% 0;animation:leg .9s ease-in-out infinite alternate}
+#olm .leg.b{animation-delay:-.45s}
+#olm.walk .leg{animation-duration:.22s}
+@keyframes leg{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}
+#olm .head{transform-box:fill-box;transform-origin:90% 90%;animation:nod 3.2s ease-in-out infinite}
+@keyframes nod{40%,60%{transform:rotate(-7deg)}}
+#olm .horn{animation:hornglow 2.4s ease-in-out infinite}@keyframes hornglow{50%{filter:drop-shadow(0 0 5px #ffe08a)}}
+.flag{transform-box:fill-box;transform-origin:0 50%;animation:flag 1.1s ease-in-out infinite}@keyframes flag{50%{transform:skewY(7deg) scaleX(.92)}}
+.cloud{animation:drift 30s ease-in-out infinite alternate}.cloud.b{animation-duration:22s;animation-direction:alternate-reverse}@keyframes drift{to{transform:translateX(70px)}}
+.bird{transform-box:fill-box;transform-origin:50% 50%;animation:flap .45s ease-in-out infinite alternate}@keyframes flap{to{transform:scaleY(-.5)}}
+.twk{animation:twk 3s ease-in-out infinite}@keyframes twk{50%{opacity:.2}}
+#meter{margin-top:10px;width:min(230px,44vw)}
+#meter .tr{position:relative;height:7px;border-radius:5px;background:rgba(255,255,255,.14)}
+#meter .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:linear-gradient(90deg,var(--teal),var(--pink));width:0;transition:width .25s}
+#meter .tr u{position:absolute;top:-3px;width:2px;height:13px;border-radius:1px;background:rgba(255,255,255,.4)}
+#meter small{display:block;font-size:12px;color:var(--mute);margin-top:6px;line-height:1.35}
+#meter small em{font-style:normal;color:var(--stone);font-weight:600}
+@media(max-width:899px){#meter{margin-left:auto}#zone{font-size:12px}}
+@media(max-width:420px){header{gap:5px!important;padding:10px!important}.btn.ic{width:35px!important}h1{font-size:16px!important}}
+@media(max-width:520px){#bWorld{display:none}.wcard svg{width:84px;height:63px;opacity:.55}.wcard span{max-width:100%}.wcard{min-height:104px;padding:12px}}
+.worlds{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.wcard{position:relative;border-radius:18px;padding:14px;border:2px solid var(--line);background:rgba(255,255,255,.04);cursor:pointer;text-align:left;overflow:hidden;min-height:112px;transition:transform .2s,border-color .2s,box-shadow .3s}
+.wcard:active{transform:scale(.97)}
+.wcard[aria-pressed=true]{border-color:var(--pink);box-shadow:0 0 34px -10px var(--pink);background:rgba(255,255,255,.08)}
+.wcard svg{position:absolute;right:-4px;bottom:-4px;opacity:.85;pointer-events:none}
+.wcard b{display:block;font:700 16px/1.2 Unbounded,sans-serif;position:relative}
+.wcard span{position:relative;display:block;font-size:13px;color:var(--mute);max-width:68%;margin-top:4px;line-height:1.35}
+.combo{display:inline-flex;align-items:center;gap:4px;padding:2px 10px;border-radius:20px;background:linear-gradient(90deg,#ff7a3d,#ffcf4a);color:#2a1100;font-weight:700;font-size:13px;animation:pulse 1.2s ease-in-out infinite}@keyframes pulse{50%{transform:scale(1.08)}}
+.trip{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
+.trip span{font-size:13px;padding:4px 10px;border-radius:20px;background:rgba(255,255,255,.05);color:var(--mute);border:1px solid transparent}
+.trip span.ok{background:color-mix(in srgb,var(--pink) 20%,transparent);border-color:color-mix(in srgb,var(--pink) 50%,transparent);color:var(--ink);animation:pop .45s cubic-bezier(.3,1.6,.5,1) both}
+.trip span.ok::before{content:"✓ ";color:var(--pink)}
+.summit{margin:10px 0;padding:12px 14px;border-radius:14px;background:linear-gradient(120deg,rgba(243,195,74,.25),rgba(255,255,255,.06));border:1px solid rgba(243,195,74,.5);font-weight:600}
+.reveal-sq{display:inline-block;animation:flip .6s cubic-bezier(.3,1.4,.5,1) both}@keyframes flip{from{transform:rotateY(90deg) scale(.6)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div id="scene" aria-hidden="true"><div id="world"></div><div id="olm"><svg viewBox="0 0 150 44"><g class="gill" fill="#ec5563"><path d="M24 15c-5-6-11-9-15-8 4 2 8 5 12 10z"/><path d="M23 21c-7-1-13 0-16 3 5-1 10-1 15 0z"/><path d="M24 26c-5 5-10 9-14 9 4-3 8-6 12-11z"/></g><g class="tail"><path d="M80 15c20 1 40 2 66 6-26 3-46 5-66 7z" fill="#f59aa1"/></g><path d="M20 21c0-8 9-12 20-11 15 1 29 3 44 5v13c-15 2-29 4-44 5-11 1-20-4-20-12z" fill="#ffb3b7"/><path d="M28 18c12-2 30-1 52 1" stroke="#ffd2d4" stroke-width="2" fill="none" stroke-linecap="round"/><g stroke="#ffb3b7" stroke-width="3" stroke-linecap="round"><path d="M42 30l-5 9M50 30l4 9M70 29l-5 9M77 29l4 9"/></g><circle cx="29" cy="19" r="1.6" fill="#b5646c"/></svg></div><div id="lamp"></div><canvas id="fx"></canvas></div>
-<header><h1>Brezno</h1><button class="btn sm" id="mDaily" aria-pressed="true">Dnevni<span class="wide"> spust</span></button><button class="btn sm" id="mFree" aria-pressed="false">Prosti<span class="wide"> spust</span></button><button class="btn sm ic" id="bHelp" aria-label="Navodila"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 9a3 3 0 1 1 4 2.8c-.7.3-1 .9-1 1.7V14"/><circle cx="12" cy="18" r=".6" fill="currentColor"/></svg></button><button class="btn sm ic" id="bSound"></button><button class="btn sm ic" id="bStats" aria-label="Statistika"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="12" width="4" height="8" rx="1"/><rect x="10" y="7" width="4" height="13" rx="1"/><rect x="16" y="3" width="4" height="17" rx="1"/></svg></button></header>
-<div id="hud"><b id="depth">0 m</b><span>globina</span><div id="zone">Vhod v brezno</div></div>
+<header><h1 id="ttl">Brezno</h1><button class="btn sm" id="mDaily" aria-pressed="true">Dnevni<span class="wide vb"> spust</span></button><button class="btn sm" id="mFree" aria-pressed="false">Prosti<span class="wide vb"> spust</span></button><button class="btn sm ic" id="bWorld" aria-label="Zamenjaj svet"></button><button class="btn sm ic" id="bHelp" aria-label="Navodila"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 9a3 3 0 1 1 4 2.8c-.7.3-1 .9-1 1.7V14"/><circle cx="12" cy="18" r=".6" fill="currentColor"/></svg></button><button class="btn sm ic" id="bSound"></button><button class="btn sm ic" id="bStats" aria-label="Statistika"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="12" width="4" height="8" rx="1"/><rect x="10" y="7" width="4" height="13" rx="1"/><rect x="16" y="3" width="4" height="17" rx="1"/></svg></button></header>
+<div id="hud"><b id="depth">0 m</b><span id="hudl">globina</span><div id="zone">Vhod v brezno</div><div id="meter"><div class="tr" id="mtr"><i id="mfill"></i></div><small id="mnext"></small></div></div>
 <section id="panel" aria-live="polite"><h2>Brezno</h2><p class="rule">Nalagam jamo…</p></section>
 <div id="sheet" role="dialog" aria-modal="true"><div class="box" id="sheetBox"></div></div>
 <script src="data.js"></script>
+<script src="data2.js"></script>
 <script>
 {
-const TIERS=[
- {n:"Kapljica",p:10,c:"#9fd8db",d:"Odgovor, ki ga pozna vsak."},
- {n:"Kamenček",p:30,c:"#d6c9a2",d:"Znano, a ne prvo na misli."},
- {n:"Kapnik",p:60,c:"#f1e3c0",d:"Lepo, to ni vsakdanje."},
- {n:"Kristal",p:85,c:"#b9a3ff",d:"Redek odgovor iz globin."},
- {n:"Človeška ribica",p:100,c:"#ffadb1",d:"Ena v milijonu."}
-];
-const ZONES=[[0,"Vhod v brezno"],[100,"Kapniška dvorana"],[250,"Podzemna reka"],[400,"Kristalna dvorana"],[600,"Dom človeške ribice"],[780,"Neznano dno"]];
-const MAXD=950,SECS=25,SQ=["🟦","🟫","⬜","🟪","🟨"];
+const THEMES={
+ jama:{id:"jama",title:"Brezno",noun:"spust",nounG:"spusta",nounPl:"spustov",verb:"Potopi",goBtn:"Začni spust",endBtn:"Na dno",introH:"Spusti se v brezno",hud:"globina",bestL:"najgloblje",
+  miss:"Tega ni v jami. Poskusi znova, ura teče.",noMove:"Brez spusta, niz se prekine.",rareL:"Iz najglobljih plasti",narrowN:"Ozki rov",narrowIn:"V ozkem rovu",
+  tiers:[{n:"Kapljica",p:10,c:"#9fd8db",d:"Odgovor, ki ga pozna vsak."},{n:"Kamenček",p:30,c:"#d6c9a2",d:"Znano, a ne prvo na misli."},{n:"Kapnik",p:60,c:"#f1e3c0",d:"Lepo, to ni vsakdanje."},{n:"Kristal",p:85,c:"#b9a3ff",d:"Redek odgovor iz globin."},{n:"Človeška ribica",p:100,c:"#ffadb1",d:"Ena v milijonu."}],
+  zones:[[0,"Vhod v brezno"],[100,"Kapniška dvorana"],[250,"Podzemna reka"],[400,"Kristalna dvorana"],[600,"Dom človeške ribice"],[780,"Neznano dno"]],
+  ranks:[[0,"Turist v jami"],[150,"Jamar začetnik"],[300,"Jamar"],[450,"Speleolog"],[600,"Raziskovalec globin"],[700,"Mojster brezna"]],
+  sq:["🟦","🟫","⬜","🟪","🟨"],metres:p=>Math.round(p*10),inc:p=>Math.round(p*10),
+  key:"brezno3-",db:"v3-",stats:"brezno3-stats",seed:"",
+  scoring:"Vsaka točka je 10 m globine, največ 7.000 m. <b>Niz:</b> zaporedni odgovori Kapnik ali redkejši dajo bonus +10, +20, +30 … točk, tako da lahko prideš do 9.100 m.",
+  help2:"Kapljica je odgovor, ki ga pozna vsak (10 točk). Človeška ribica je odgovor, ki se ga skoraj nihče ne spomni (100 točk). Vsaka točka je 10 m globine."},
+ gora:{id:"gora",title:"Na Triglav",noun:"vzpon",nounG:"vzpona",nounPl:"vzponov",verb:"Plezaj",goBtn:"Začni vzpon",endBtn:"Na vrh",introH:"Prilezi na Triglav",hud:"nadmorska višina",bestL:"najviše",
+  miss:"Tega ni na zemljevidu. Poskusi znova, ura teče.",noMove:"Zlatorog stoji, niz se prekine.",rareL:"Najredkejši odgovori",narrowN:"Ozka polica",narrowIn:"Na ozki polici",
+  tiers:[{n:"Kamen",p:10,c:"#b3bec8",d:"Odgovor, ki ga pozna vsak."},{n:"Rušje",p:30,c:"#86c06c",d:"Znano, a ne prvo na misli."},{n:"Encijan",p:60,c:"#5b8cff",d:"Lepo, to ni vsakdanje."},{n:"Planika",p:85,c:"#f4efe0",d:"Redek kot planika v skali."},{n:"Zlatorog",p:100,c:"#f3c34a",d:"Legendarno. Skoraj nihče se ne spomni."}],
+  zones:[[0,"Vrata, Aljažev dom"],[100,"Pod severno steno"],[230,"Prag"],[410,"Nad rušjem"],[560,"Triglavski ledenik"],[680,"Kredarica"],[775,"Mali Triglav"],[840,"Vrh Triglava"]],
+  ranks:[[0,"Nedeljski sprehajalec"],[150,"Planinec"],[300,"Gornik"],[450,"Alpinist"],[600,"Gorski vodnik"],[680,"Gost na Kredarici"],[840,"Krščen na Triglavu"]],
+  sq:["🪨","🌿","💙","🤍","⭐"],metres:p=>Math.min(2864,Math.round(1015+p*2.2)),inc:p=>Math.round(p*2.2),
+  key:"triglav1-",db:"g1-",stats:"triglav1-stats",seed:"triglav-",
+  scoring:"Začneš v Vratih na 1.015 m. Vsaka točka te dvigne za 2,2 m, vrh Triglava (2.864 m) je pri 840 točkah. <b>Niz:</b> zaporedni odgovori Encijan ali redkejši dajo bonus +10, +20, +30 … točk, brez niza vrha ne boš videl.",
+  help2:"Kamen je odgovor, ki ga pozna vsak (10 točk). Zlatorog je odgovor, ki se ga skoraj nihče ne spomni (100 točk). Vsaka točka te dvigne za 2,2 m proti vrhu Triglava."}
+};
+let TH=THEMES[store0("brezno-world")==="gora"?"gora":"jama"],TIERS=TH.tiers,ZONES=TH.zones;
+function store0(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
+const MAXD=950,MAXG=860,SECS=25;
 const CATS=window.BREZNO_CATS;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
@@ -197,7 +261,7 @@ async function initNet(){
     for(const c in v.u||{})(v.u[c]||[]).forEach(x=>{unk[c]=unk[c]||{};unk[c][x]=(unk[c][x]||0)+1})});
    NET.counts=counts;NET.unknown=unk;NET.players=s.size;if(!s.metadata.fromCache){NET.mine=mine||{};NET.ready=true}
   },e=>{});
-  db.collection("scores").where("d","in",["v3-"+today,"v3-free"]).onSnapshot(s=>{NET.scores=s.docs.map(d=>({id:d.id,...d.data()}));if(S&&S.phase==="end")drawBoard()},e=>{});
+  db.collection("scores").where("d","in",["v3-"+today,"v3-free","g1-"+today,"g1-free"]).onSnapshot(s=>{NET.scores=s.docs.map(d=>({id:d.id,...d.data()}));if(S&&S.phase==="end")drawBoard()},e=>{});
   if(S&&S.phase==="end")drawBoard();
  }catch(e){}
 }
@@ -219,11 +283,12 @@ function layout(){
  const kb=W===lastW&&lastH&&H<lastH*.85&&document.activeElement&&document.activeElement.tagName==="INPUT";
  if(kb||(W===lastW&&Math.abs(H-lastH)<lastH*.15&&lastH)){lastH=H;return}lastW=W;lastH=H;
  const desk=W>=900;visW=desk?W-Math.min(540,W*.46)-40:W;
- olmX=visW*.5;olmY=desk?H*.40:Math.max(H*.26,150);PXM=Math.max(6,H/100);$("olm").style.left=olmX+"px";
+ olmX=visW*.5;olmY=TH.id==="gora"?(desk?H*.6:Math.max(H*.385,215)):(desk?H*.40:Math.max(H*.26,150));PXM=Math.max(6,H/100);$("olm").style.left=olmX+"px";
  const c=$("fx");c.width=W*devicePixelRatio;c.height=H*devicePixelRatio;c.style.width=W+"px";c.style.height=H+"px";
  drawWorld();if(!diving)camM=S?depth():0;place();
 }
-function drawWorld(){
+function drawWorld(){if(TH.id==="gora")drawMountain();else drawCave()}
+function drawCave(){
  const r=rng("brezno-jama"),y0=OFF*PXM,wh=(MAXD+300)*PXM+y0,cx=olmX,step=30;
  const half=y=>{const m=Math.max(0,y-y0)/PXM;return Math.min(visW*.44,150+m*.07)+Math.sin(m/18)*34+Math.sin(m/6.3)*12};
  const edge=(side,off,jit)=>{let d="";for(let y=y0;y<=wh;y+=step){const h=half(y+off)+(r()-.5)*jit;d+=` L${(side<0?Math.max(6,cx-h):Math.min(W-6,cx+h)).toFixed(1)} ${y}`}return d};
@@ -252,51 +317,148 @@ function drawWorld(){
  <path d="${L}" fill="url(#rock)"/><path d="${R}" fill="url(#rock2)"/><path d="${L2}" fill="#02060a" opacity=".55"/><path d="${R2}" fill="#02060a" opacity=".55"/>${deco}${marks}${zl}
  <path d="${ground}" fill="#1f3f3a"/><path d="M0 ${y0-28} Q ${W*.2} ${y0-40} ${cx-hw-30} ${y0-26}M${W} ${y0-30} Q ${W*.8} ${y0-44} ${cx+hw+30} ${y0-24}" stroke="#4f7f5a" stroke-width="4" fill="none"/><text x="${cx}" y="${y0-70}" text-anchor="middle" fill="#ecdfc2" font-size="15" font-family="Unbounded" opacity=".6">Kraški svet</text></svg>`;
 }
+
+/* ---------- mountain scene: Triglav from Vrata ---------- */
+let WH=0;
+const PK=840.5;
+const trailX=m=>{const a=Math.min(70,visW*(W<600?.12:.17)),f=m>700?Math.max(.15,1-(m-700)/150):1;return Math.sin(Math.max(0,m)/9)*a*f};
+const olmPX=()=>TH.id==="gora"?olmX+trailX(Math.min(camM,PK)):olmX;
+function drawMountain(){
+ const r=rng("triglav-gora"),OB=OFF,TOP=230,wh=(OB+MAXG+TOP)*PXM;WH=wh;
+ const Y=m=>wh-(m+OB)*PXM,cx=olmX,yp=Y(PK),sc=Math.min(1.2,PXM/8)*(W<600?.8:1);
+ const hw=m=>{const k=Math.max(0,Math.min(1,m/PK));return(Math.max(visW,W*.6)*.62+60)*Math.pow(1-k,.8)+30};
+ const peakX=cx+trailX(PK);
+ let Ld="",Rd="";
+ for(let m=-OB;m<PK-4;m+=5){const j=(r()-.5)*Math.min(30,hw(m)*.14);Ld+=` L${(cx-hw(m)+j).toFixed(1)} ${Y(m).toFixed(1)}`}
+ for(let m=PK-4;m>=-OB;m-=5){const j=(r()-.5)*Math.min(30,hw(m)*.14);Rd+=` L${(cx+hw(m)*1.06+j).toFixed(1)} ${Y(m).toFixed(1)}`}
+ const massif=`M${(cx-hw(-OB)).toFixed(1)} ${wh}${Ld} L${peakX.toFixed(1)} ${(yp-16).toFixed(1)}${Rd} L${(cx+hw(-OB)*1.06).toFixed(1)} ${wh}Z`;
+ const range=(top,amp,col,op)=>{let d=`M0 ${wh}`;for(let x=0;x<=W+40;x+=40){d+=` L${x} ${(Y(top)+(r()-.5)*amp*PXM+Math.sin(x/97)*amp*PXM*.6).toFixed(1)}`}return`<path d="${d} L${W} ${wh}Z" fill="${col}" opacity="${op}"/>`};
+ const ranges=range(720,40,"#506b99",.45)+range(520,50,"#3d5683",.7)+range(300,60,"#2c4369",.9);
+ let trees=[];
+ for(let i=0;i<190;i++){const m=r()*215-OB,y=Y(m),x=cx+(r()*2-1)*hw(m)*.96;if(Math.abs(x-(cx+trailX(m)))<34*sc)continue;const s2=(12+r()*14)*sc*(1-Math.max(0,m)/260),col=["#1c4429","#245535","#2d6040","#18392a"][Math.floor(r()*4)];
+  trees.push([y,`<path d="M${x} ${y-s2*2.3}L${x+s2*.62} ${y-s2*1.1}L${x+s2*.3} ${y-s2*1.1}L${x+s2*.9} ${y-s2*.2}L${x+s2*.4} ${y-s2*.2}L${x+s2} ${y+s2*.6}L${x-s2} ${y+s2*.6}L${x-s2*.4} ${y-s2*.2}L${x-s2*.9} ${y-s2*.2}L${x-s2*.3} ${y-s2*1.1}L${x-s2*.62} ${y-s2*1.1}Z" fill="${col}"/><rect x="${x-1.5}" y="${y+s2*.6}" width="3" height="${s2*.35}" fill="#3b2a1c"/>`])}
+ for(let i=0;i<150;i++){const m=120+r()*320,y=Y(m),x=cx+(r()*2-1)*hw(m)*.9;if(Math.abs(x-(cx+trailX(m)))<26*sc)continue;const s2=(5+r()*9)*sc;trees.push([y,`<ellipse cx="${x}" cy="${y}" rx="${s2*1.5}" ry="${s2*.8}" fill="${r()<.5?"#3d6b3a":"#4f7d43"}" opacity=".9"/><ellipse cx="${x-s2*.3}" cy="${y-s2*.3}" rx="${s2*.7}" ry="${s2*.4}" fill="#6b9a58" opacity=".5"/>`])}
+ for(let i=0;i<170;i++){const m=140+r()*(PK-150),y=Y(m),x=cx+(r()*2-1)*hw(m)*.92;const s2=(4+r()*10)*sc;trees.push([y,`<path d="M${x-s2} ${y}L${x-s2*.5} ${y-s2*.9}L${x+s2*.4} ${y-s2}L${x+s2} ${y}Z" fill="#8e979e"/><path d="M${x-s2*.5} ${y-s2*.9}L${x+s2*.4} ${y-s2}L${x+s2*.1} ${y-s2*.4}Z" fill="#c3cad0" opacity=".7"/>`])}
+ for(let i=0;i<120;i++){const m=430+r()*(PK-430),y=Y(m),x=cx+(r()*2-1)*hw(m)*.95;if(r()>(m-380)/460)continue;const s2=(8+r()*22)*sc;trees.push([y,`<ellipse cx="${x}" cy="${y}" rx="${s2*1.6}" ry="${s2*.45}" fill="#f4f7fa" opacity=".9"/>`])}
+ for(let i=0;i<40;i++){const m=280+r()*320,y=Y(m),x=cx+(r()*2-1)*hw(m)*.85;const blue=r()<.6;trees.push([y,blue?`<circle cx="${x}" cy="${y}" r="${2.4*sc}" fill="#3f6dff"/><circle cx="${x}" cy="${y}" r="${6*sc}" fill="#5b8cff" opacity=".15"/>`:`<path d="M${x} ${y-4*sc}L${x+1.2*sc} ${y-1.2*sc}L${x+4*sc} ${y}L${x+1.2*sc} ${y+1.2*sc}L${x} ${y+4*sc}L${x-1.2*sc} ${y+1.2*sc}L${x-4*sc} ${y}L${x-1.2*sc} ${y-1.2*sc}Z" fill="#fffdf2" opacity=".9"/>`])}
+ trees.sort((a,b)=>a[0]-b[0]);
+ const gl=Y(575),glx=cx-hw(575)*.55;const glacier=`<path d="M${glx-hw(575)*.32} ${gl+30*sc}C${glx-hw(575)*.3} ${gl-20*sc} ${glx+hw(575)*.2} ${gl-40*sc} ${glx+hw(575)*.36} ${gl+10*sc}C${glx+hw(575)*.2} ${gl+40*sc} ${glx-hw(575)*.1} ${gl+50*sc} ${glx-hw(575)*.32} ${gl+30*sc}Z" fill="#e8f3fb" opacity=".95"/><path d="M${glx-hw(575)*.2} ${gl+20*sc}L${glx} ${gl}M${glx+hw(575)*.05} ${gl+30*sc}L${glx+hw(575)*.2} ${gl+8*sc}" stroke="#9cc4dd" stroke-width="2" opacity=".7"/>`;
+ let strata="";for(let m=150;m<PK-30;m+=16){const y=Y(m),w=hw(m)*.95;strata+=`<path d="M${cx-w} ${y}Q${cx} ${y+(r()-.3)*16} ${cx+w} ${y-6}" stroke="#000" stroke-opacity=".08" fill="none" stroke-width="2"/>`}
+ let face="";const f0=Y(330),f1=Y(70);for(let i=0;i<60;i++){const y=f0+r()*(f1-f0),x=cx-hw(200)*(.15+r()*.75),L=(30+r()*90)*sc;face+=`<path d="M${x} ${y}l${(r()-.5)*8} ${L*.5}l${(r()-.5)*8} ${L*.5}" stroke="#2b3238" stroke-opacity=".22" stroke-width="${1+r()*1.5}" fill="none"/>`}
+ let tr="M";for(let m=-OB;m<=PK;m+=2)tr+=`${(cx+trailX(m)).toFixed(1)} ${Y(m).toFixed(1)} L`;tr=tr.slice(0,-2);
+ let cab="";for(let m=700;m<PK;m+=2)cab+=(m===700?"M":"L")+`${(cx+trailX(m)+9).toFixed(1)} ${(Y(m)-6).toFixed(1)} `;
+ let pegs="";for(let m=702;m<PK;m+=10)pegs+=`<line x1="${cx+trailX(m)+9}" y1="${Y(m)-6}" x2="${cx+trailX(m)+9}" y2="${Y(m)+4}" stroke="#7d868d" stroke-width="2"/>`;
+ const hx=cx-Math.min(150,visW*.32),hy=Y(-22);
+ const house=(x,y,w,h,label)=>`<g><rect x="${x-w/2}" y="${y-h}" width="${w}" height="${h}" fill="#ece3cf" stroke="#8a7c62"/><path d="M${x-w/2-6} ${y-h}L${x} ${y-h-h*.75}L${x+w/2+6} ${y-h}Z" fill="#b8382d"/>${Array.from({length:Math.floor(w/16)},(_,k)=>`<rect x="${x-w/2+6+k*16}" y="${y-h*.62}" width="7" height="8" fill="#ffd98a" opacity=".85"/>`).join("")}<text x="${x}" y="${y+16}" text-anchor="middle" fill="#f6f1e3" font-size="12" font-family="Inter" font-weight="600" opacity=".85">${label}</text></g>`;
+ const kx=cx+Math.min(115,visW*.28),ky=Y(678);
+ const kred=house(kx,ky,84*sc,24*sc,"Triglavski dom na Kredarici")+`<rect x="${kx-70*sc}" y="${ky-30*sc}" width="16" height="${30*sc}" fill="#ece3cf" stroke="#8a7c62"/><path d="M${kx-70*sc-3} ${ky-30*sc}L${kx-62*sc} ${ky-46*sc}L${kx-70*sc+19} ${ky-30*sc}Z" fill="#7a2b24"/>`+flag(kx+48*sc,ky-24*sc,30);
+ const tower=`<g><circle cx="${peakX}" cy="${yp-30}" r="90" fill="#ffe08a" opacity=".12"/><rect x="${peakX-8}" y="${yp-44}" width="16" height="28" fill="#cbd2d8" stroke="#7f8a92"/><path d="M${peakX-10} ${yp-44}L${peakX} ${yp-58}L${peakX+10} ${yp-44}Z" fill="#9aa5ad"/><rect x="${peakX-3}" y="${yp-36}" width="6" height="8" fill="#39424a"/>${flag(peakX,yp-58,22)}</g>`;
+ let marks="";const xr=Math.min(W-8,cx+visW*.47);for(let a=1100;a<=2800;a+=100){const m=(a-1015)/2.2,yy=Y(m),big=a%500===0||a===2800;marks+=`<line x1="${xr-(big?16:8)}" x2="${xr}" y1="${yy}" y2="${yy}" stroke="#dfe8f2" opacity=".45"/>${a%200===0||big?`<text x="${xr-22}" y="${yy+4}" text-anchor="end" fill="#dfe8f2" font-size="12" font-family="Inter" opacity=".7">${a.toLocaleString("sl-SI")} m</text>`:""}`}
+ const zl=ZONES.slice(1,-1).map(([m,n])=>`<text x="${cx-Math.min(visW*.42,hw(m)*.8)}" y="${Y(m)+5}" fill="#f6f1e3" font-size="${W<900?13:18}" font-family="Unbounded" font-weight="700" opacity="${W<900?.22:.3}">${n}</text>`).join("");
+ const cloud=(m,n,op,cls)=>{let c="";for(let i=0;i<n;i++){const x=r()*W,y=Y(m)+(r()-.5)*40*PXM/8,w=(60+r()*140)*sc;c+=`<g class="cloud ${r()<.5?"b":""}" style="animation-delay:-${(r()*20).toFixed(1)}s"><ellipse cx="${x}" cy="${y}" rx="${w}" ry="${w*.28}" fill="#fff" opacity="${op}"/><ellipse cx="${x+w*.3}" cy="${y-w*.15}" rx="${w*.5}" ry="${w*.25}" fill="#fff" opacity="${op}"/></g>`}return c};
+ const stars=Array.from({length:110},()=>{const y=r()*Y(PK+60);return`<circle class="${r()<.25?"twk":""}" cx="${(r()*W).toFixed(0)}" cy="${y.toFixed(0)}" r="${(r()*1.4+.3).toFixed(1)}" fill="#fff" opacity="${(r()*.6+.25).toFixed(2)}"/>`}).join("");
+ const birds=Array.from({length:5},(_,i)=>`<g transform="translate(${(cx+(r()-.2)*visW*.6).toFixed(0)} ${(Y(640+r()*120)).toFixed(0)})"><path class="bird" style="animation-delay:-${(r()).toFixed(2)}s" d="M-9 0Q-4 -6 0 0Q4 -6 9 0" stroke="#10151b" stroke-width="2.2" fill="none"/></g>`).join("");
+ $("world").style.height=wh+"px";
+ $("world").innerHTML=`<svg width="${W}" height="${wh}" viewBox="0 0 ${W} ${wh}"><defs>
+ <linearGradient id="gsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#060a1e"/><stop offset=".2" stop-color="#16244d"/><stop offset=".5" stop-color="#36598f"/><stop offset=".78" stop-color="#7fa5c8"/><stop offset="1" stop-color="#cfe0e6"/></linearGradient>
+ <linearGradient id="grock" gradientUnits="userSpaceOnUse" x1="0" y1="${yp}" x2="0" y2="${wh}"><stop offset="0" stop-color="#eef3f7"/><stop offset=".1" stop-color="#c3cad1"/><stop offset=".33" stop-color="#8f979e"/><stop offset=".55" stop-color="#6d767d"/><stop offset=".72" stop-color="#506b52"/><stop offset=".85" stop-color="#2f5236"/><stop offset="1" stop-color="#25432c"/></linearGradient>
+ <linearGradient id="gside" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".32"/></linearGradient>
+ <clipPath id="mclip"><path d="${massif}"/></clipPath></defs>
+ <rect width="${W}" height="${wh}" fill="url(#gsky)"/>${stars}
+ <circle cx="${cx+visW*.36}" cy="${Y(905)}" r="120" fill="#ffd98a" opacity=".1"/><circle cx="${cx+visW*.36}" cy="${Y(905)}" r="34" fill="#fff1c9" opacity=".95"/>
+ ${ranges}${cloud(560,7,.25)}
+ <path d="${massif}" fill="url(#grock)"/><g clip-path="url(#mclip)"><rect width="${W}" height="${wh}" fill="url(#gside)"/>${face}${strata}${glacier}</g>
+ <path d="${tr}" stroke="#2a241a" stroke-opacity=".35" stroke-width="7" fill="none" stroke-linejoin="round"/><path d="${tr}" stroke="#f6ead0" stroke-opacity=".75" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round" fill="none"/>
+ <path d="${cab}" stroke="#dfe6eb" stroke-width="1.6" fill="none"/>${pegs}
+ ${trees.map(t=>t[1]).join("")}
+ ${house(hx,hy,70*sc,30*sc,"Aljažev dom v Vratih")}${kred}${tower}${birds}
+ <text x="${peakX-20}" y="${yp-30}" text-anchor="end" fill="#fff6dc" font-size="${W<900?14:18}" font-family="Unbounded" font-weight="700">Triglav 2.864 m</text>
+ <text x="${cx+trailX(775)-50}" y="${Y(775)+4}" text-anchor="end" fill="#f6f1e3" font-size="12" font-family="Inter" opacity=".7">Mali Triglav</text>
+ ${marks}${zl}${cloud(300,9,.42)}${cloud(420,5,.3)}</svg>`;
+}
+function flag(x,y,h){return`<line x1="${x}" y1="${y}" x2="${x}" y2="${y-h}" stroke="#d8dde1" stroke-width="2"/><g class="flag"><rect x="${x}" y="${y-h}" width="18" height="4" fill="#fff"/><rect x="${x}" y="${y-h+4}" width="18" height="4" fill="#1b55c4"/><rect x="${x}" y="${y-h+8}" width="18" height="4" fill="#e0262f"/></g>`}
+const GOAT=`<svg viewBox="0 0 112 90"><g class="leg b"><path d="M80 54 L79 80" stroke="#d8cdb6" stroke-width="6" stroke-linecap="round"/><path d="M79 80v4" stroke="#2e2117" stroke-width="6" stroke-linecap="round"/></g><g class="leg"><path d="M46 54 L44 80" stroke="#d8cdb6" stroke-width="6" stroke-linecap="round"/><path d="M44 80v4" stroke="#2e2117" stroke-width="6" stroke-linecap="round"/></g>
+<path d="M98 40c7-4 11 0 9 5-3 0-6 0-9-2z" fill="#cfc3aa"/><path d="M32 42C36 30 60 29 80 32C95 34 101 45 96 55C91 63 70 63 50 61C38 60 31 53 32 42Z" fill="#f7f2e6"/><path d="M40 56C54 63 80 63 92 55" stroke="#d6cbb3" stroke-width="3" fill="none"/>
+<g class="leg"><path d="M86 54 L88 81" stroke="#efe7d6" stroke-width="6" stroke-linecap="round"/><path d="M88 81v4" stroke="#2e2117" stroke-width="6" stroke-linecap="round"/></g><g class="leg b"><path d="M52 55 L50 81" stroke="#efe7d6" stroke-width="6" stroke-linecap="round"/><path d="M50 81v4" stroke="#2e2117" stroke-width="6" stroke-linecap="round"/></g>
+<g class="head"><path d="M36 44C29 34 25 26 22 18L35 13C39 21 43 30 46 38Z" fill="#f7f2e6"/><path d="M11 19C11 12 20 8 30 10C37 11 39 16 37 21C33 27 20 29 14 27C10 25 9 22 11 19Z" fill="#fbf8f0"/><path d="M13 23C20 19 28 16 35 14" stroke="#4a3a2a" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="25" cy="16.5" r="1.9" fill="#1b1410"/><circle cx="12.5" cy="21" r="1.3" fill="#3a2c22"/><path d="M34 11l9-6-2 10z" fill="#ece2cd"/>
+<g class="horn" fill="none" stroke="#f3c34a" stroke-width="3.4" stroke-linecap="round"><path d="M26 11C24 3 28-4 35-3C33-1 30 2 30 10"/><path d="M30 11C29 4 33-1 39 0C37 2 34 5 34 11"/></g></g></svg>`;
+let OLMSVG=null;
 let shown=0,zoneShown="";
 function place(){
  const sx=shake?(Math.random()-.5)*shake:0,sy=shake?(Math.random()-.5)*shake:0;
- $("world").style.transform=`translate(${sx}px,${olmY-(camM+OFF)*PXM+10+sy}px)`;
- const o=$("olm");o.style.top=(olmY+olmDy)+"px";o.style.transform=`rotate(${-Math.min(80,Math.abs(vel)*.5)}deg)`;
- $("depth").textContent=(Math.max(0,Math.round(camM*10))).toLocaleString("sl-SI")+" m";
- const z=ZONES.filter(z=>camM>=z[0]).pop()||ZONES[0];if(z[1]!==zoneShown){if(zoneShown&&diving)banner(z[1],"zone");zoneShown=z[1];$("zone").textContent=z[1]}
- const dark=Math.min(.8,camM/1000);$("lamp").style.background=`radial-gradient(circle at ${olmX}px ${olmY+olmDy}px, rgba(255,200,190,.12) 0, rgba(0,0,0,0) 150px, rgba(0,0,0,${dark}) 460px)`;
+ const up=TH.id==="gora",o=$("olm");
+ const cm=up?Math.min(camM,PK):camM;
+ $("world").style.transform=`translate(${sx}px,${(up?olmY-(WH-(cm+OFF)*PXM):olmY-(cm+OFF)*PXM+10)+sy}px)`;
+ o.style.top=(olmY+olmDy)+"px";
+ if(up){const tx=trailX(cm)+Math.max(0,Math.min(1,(camM-(PK-20))/20))*34,dir=Math.cos(Math.max(0,cm)/9)>=0?-1:1;o.style.left=(olmX+tx)+"px";o.style.transform=`scaleX(${cm>700?1:dir}) rotate(${Math.min(24,Math.abs(vel)*.3)}deg)`}
+ else o.style.transform=`rotate(${-Math.min(80,Math.abs(vel)*.5)}deg)`;
+ $("depth").textContent=TH.metres(Math.max(0,camM)).toLocaleString("sl-SI")+" m";
+ const z=ZONES.filter(z=>camM>=z[0]).pop()||ZONES[0];if(z[1]!==zoneShown){if(zoneShown&&diving){if(up&&z===ZONES[ZONES.length-1]){banner("Na vrhu Triglava!","epic",true);sparks("#f3c34a",120);sparks("#ffffff",60);SFX.end();buzz([60,40,60,40,120])}else banner(z[1],"zone")}zoneShown=z[1];$("zone").textContent=z[1]}
+ meter();
+ if(up)$("lamp").style.background=`radial-gradient(circle at ${olmPX()}px ${olmY+olmDy}px, rgba(255,236,170,.13) 0, rgba(0,0,0,0) 170px), linear-gradient(rgba(0,0,0,0) 55%, rgba(4,8,22,.35))`;
+ else{const dark=Math.min(.8,camM/1000);$("lamp").style.background=`radial-gradient(circle at ${olmX}px ${olmY+olmDy}px, rgba(255,200,190,.12) 0, rgba(0,0,0,0) 150px, rgba(0,0,0,${dark}) 460px)`}
 }
 function camera(){if(!diving){camM=S?depth():0;vel=0;olmDy=0;place()}}
-function banner(t,kind){const b=document.createElement("div");b.className="banner "+kind;b.textContent=t;b.style.left=olmX+"px";const mob=W<900;if(mob&&kind==="zone")return;b.style.top=(kind==="zone"?olmY+90:mob?olmY+75:olmY-110)+"px";document.body.appendChild(b);setTimeout(()=>b.remove(),2400)}
+function banner(t,kind,force){const b=document.createElement("div");b.className="banner "+kind;b.textContent=t;b.style.left=olmX+"px";const mob=W<900;if(mob&&kind==="zone"&&!force)return;b.style.top=(kind==="zone"?olmY+90:mob?olmY+75:olmY-110)+"px";document.body.appendChild(b);setTimeout(()=>b.remove(),2400)}
 // pts decide speed and length of the dive: more metres, longer and faster dive with more effects
 function dive(pts,ti){
  const from=camM,to=S?depth():from,dist=to-from;if(dist<=0){camera();return}
  const dur=Math.min(5200,1100+pts*26),t0=performance.now(),wind=220,epic=ti>=3;
- diving=true;SFX.dive((dur+wind)/1000);
+ diving=true;const up=TH.id==="gora";if(up){SFX.climb((dur+wind)/1000);$("olm").classList.add("walk")}else SFX.dive((dur+wind)/1000);
  if(epic){$("scene").classList.add("flash");setTimeout(()=>$("scene").classList.remove("flash"),700)}
- if(ti===4)banner("Človeška ribica!","epic");else if(ti===3)banner("Kristal!","epic");
- const pop=document.createElement("div");pop.className="burst";pop.textContent="+"+(pts*10).toLocaleString("sl-SI")+" m";pop.style.left=olmX+"px";pop.style.top=olmY-70+"px";if(W>=900)document.body.appendChild(pop);setTimeout(()=>pop.remove(),1700);
+ if(ti>=3){banner(TIERS[ti].n+"!","epic");setTimeout(()=>{sparks(TIERS[ti].c,ti===4?110:60);sparks("#ffffff",ti===4?50:25)},120)}
+ const pop=document.createElement("div");pop.className="burst";pop.textContent="+"+fmtI(pts);pop.style.left=olmX+"px";pop.style.top=olmY-70+"px";if(W>=900)document.body.appendChild(pop);setTimeout(()=>pop.remove(),1700);
  let lastM=from,lastT=t0;
  const step=t=>{const e=t-t0;let m;
-  if(e<wind){m=from-Math.sin(e/wind*Math.PI)*(.6+pts/60);olmDy=-Math.sin(e/wind*Math.PI)*12}
-  else{const k=Math.min(1,(e-wind)/dur),ease=k<.5?4*k*k*k:1-((-2*k+2)**3)/2;m=from+dist*ease+(k>.85?Math.sin((k-.85)/.15*Math.PI)*Math.min(8,dist*.05):0);olmDy=Math.sin(k*Math.PI)*Math.min(H*.18,40+pts*1.2)}
+  if(e<wind){m=from-Math.sin(e/wind*Math.PI)*(.6+pts/60);olmDy=(up?1:-1)*Math.sin(e/wind*Math.PI)*12}
+  else{const k=Math.min(1,(e-wind)/dur),ease=k<.5?4*k*k*k:1-((-2*k+2)**3)/2;m=from+dist*ease+(k>.85?Math.sin((k-.85)/.15*Math.PI)*Math.min(8,dist*.05):0);olmDy=up?-Math.sin(k*Math.PI)*Math.min(H*.1,24+pts*.6)-Math.abs(Math.sin(e/85))*7*(1-k):Math.sin(k*Math.PI)*Math.min(H*.18,40+pts*1.2)}
   const dt=Math.max(1,t-lastT);vel=(m-lastM)/dt*1000*PXM/40;lastM=m;lastT=t;camM=m;
   shake=epic&&e>wind?Math.sin(Math.min(1,(e-wind)/dur)*Math.PI)*(ti===4?9:5):0;
   if(Math.random()<Math.min(.9,Math.abs(vel)/60))spawnBubble();
   place();
-  if(e<wind+dur)requestAnimationFrame(step);else{diving=false;shake=0;vel=0;olmDy=0;camM=to;place()}};
+  if(e<wind+dur)requestAnimationFrame(step);else{diving=false;shake=0;vel=0;olmDy=0;camM=to;$("olm").classList.remove("walk");place()}};
  requestAnimationFrame(step);for(let i=0;i<10+pts/6;i++)spawnBubble(true);
 }
 /* particles on canvas: dust, bubbles, speed streaks */
 const P=[],B=[];
 for(let i=0;i<70;i++)P.push({x:Math.random(),y:Math.random(),z:.3+Math.random()*.7});
-function spawnBubble(burst){B.push({x:olmX+(Math.random()-.5)*(burst?90:40),y:olmY+olmDy+(Math.random()-.5)*20,r:2+Math.random()*(burst?7:4),vy:-(40+Math.random()*80),vx:(Math.random()-.5)*(burst?120:40),life:1,c:['rgba(150,112,80,A)','rgba(205,180,140,A)','rgba(110,85,70,A)'][Math.floor(Math.random()*3)]})}
+const K=[];
+function sparks(col,n){const x=olmPX(),y=olmY+olmDy;for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=120+Math.random()*420;K.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-160,life:1+Math.random()*.7,s:2+Math.random()*4.5,rot:Math.random()*6,vr:(Math.random()-.5)*14,c:col})}}
+function spawnBubble(burst){if(TH.id==="gora"){const x=olmPX();B.push({x:x+(Math.random()-.5)*(burst?70:30),y:olmY+olmDy+26,r:1.5+Math.random()*(burst?4:2.5),vy:-(30+Math.random()*120),vx:(Math.random()-.5)*(burst?160:70),life:1,g:1,c:["#8e979e","#b9a98a","#6d767d"][Math.floor(Math.random()*3)]});return}B.push({x:olmX+(Math.random()-.5)*(burst?90:40),y:olmY+olmDy+(Math.random()-.5)*20,r:2+Math.random()*(burst?7:4),vy:-(40+Math.random()*80),vx:(Math.random()-.5)*(burst?120:40),life:1,c:['rgba(150,112,80,A)','rgba(205,180,140,A)','rgba(110,85,70,A)'][Math.floor(Math.random()*3)]})}
 let lastF=performance.now();
 function fx(t){const c=$("fx"),g=c.getContext("2d"),dpr=devicePixelRatio,dt=Math.min(.05,(t-lastF)/1000);lastF=t;
  g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);
- const sv=vel;// px per frame-ish of world motion upwards while diving
- for(const p of P){p.y-=(sv*.012*p.z+.004*p.z)*dt*6;p.x+=Math.sin(t/3000+p.z*9)*.00005;if(p.y<-.05){p.y=1.05;p.x=Math.random()}if(p.y>1.05)p.y=-.05;
+ const sv=vel,up=TH.id==="gora";
+ if(up){for(const p of P){p.y+=(sv*.012*p.z+.0035*p.z)*dt*6;p.x+=(Math.sin(t/2200+p.z*9)*.0004+.0002)*p.z;if(p.y>1.05){p.y=-.05;p.x=Math.random()}if(p.x>1.02)p.x=-.02;
+  const x=p.x*W,y=p.y*H,len=Math.min(140,Math.abs(sv)*p.z*1.4);g.fillStyle=g.strokeStyle=`rgba(255,255,255,${.25+.5*p.z})`;
+  if(len<4){g.beginPath();g.arc(x,y,.8+p.z*1.6,0,7);g.fill()}else{g.lineWidth=1+p.z;g.beginPath();g.moveTo(x,y);g.lineTo(x,y-len);g.stroke()}}}
+ else for(const p of P){p.y-=(sv*.012*p.z+.004*p.z)*dt*6;p.x+=Math.sin(t/3000+p.z*9)*.00005;if(p.y<-.05){p.y=1.05;p.x=Math.random()}if(p.y>1.05)p.y=-.05;
   const x=p.x*W,y=p.y*H,len=Math.min(160,Math.abs(sv)*p.z*1.6);g.strokeStyle=`rgba(200,235,235,${.18+.35*p.z})`;g.lineWidth=1+p.z;
   g.beginPath();g.moveTo(x,y);g.lineTo(x,y+len+1.5);g.stroke()}
- for(let i=B.length-1;i>=0;i--){const b=B[i];b.y+=(b.vy-sv*2)*dt;b.x+=b.vx*dt+Math.sin(t/200+i)*.3;b.life-=dt*.6;if(b.life<=0||b.y<-20){B.splice(i,1);continue}
+ for(let i=B.length-1;i>=0;i--){const b=B[i];if(b.g){b.vy+=520*dt;b.y+=(b.vy+sv*1.5)*dt;b.x+=b.vx*dt;b.life-=dt*.7;if(b.life<=0||b.y>H+20){B.splice(i,1);continue}g.fillStyle=b.c;g.globalAlpha=Math.min(1,b.life*1.5);g.fillRect(b.x-b.r,b.y-b.r,b.r*2,b.r*2);g.globalAlpha=1;continue}
+  b.y+=(b.vy-sv*2)*dt;b.x+=b.vx*dt+Math.sin(t/200+i)*.3;b.life-=dt*.6;if(b.life<=0||b.y<-20){B.splice(i,1);continue}
   g.strokeStyle=`rgba(210,245,245,${b.life*.8})`;g.lineWidth=1.3;g.beginPath();g.arc(b.x,b.y,b.r,0,7);g.stroke()}
+ for(let i=K.length-1;i>=0;i--){const k=K[i];k.vy+=420*dt;k.vx*=1-dt*1.2;k.x+=k.vx*dt;k.y+=k.vy*dt;k.rot+=k.vr*dt;k.life-=dt*.75;if(k.life<=0||k.y>H+30){K.splice(i,1);continue}
+  g.save();g.translate(k.x,k.y);g.rotate(k.rot);g.globalAlpha=Math.min(1,k.life);g.fillStyle=k.c;g.fillRect(-k.s,-k.s*.45,k.s*2,k.s*.9);g.restore()}
  requestAnimationFrame(fx)}
 requestAnimationFrame(fx);
+/* ---------- route meter + worlds ---------- */
+function meter(){const zs=ZONES,last=TH.id==="gora"?PK:910,f=Math.max(0,Math.min(1,camM/last));$("mfill").style.width=(f*100)+"%";
+ const nx=zs.find(z=>z[0]>camM+.01);$("mnext").innerHTML=nx?`Naslednja: <em>${nx[1]}</em>, še ${(TH.metres(nx[0])-TH.metres(Math.max(0,camM))).toLocaleString("sl-SI")} m`:(TH.id==="gora"?"<em>Na vrhu Triglava!</em>":"<em>Na dnu brezna!</em>")}
+function meterTicks(){const last=TH.id==="gora"?PK:910;$("mtr").innerHTML=`<i id="mfill"></i>`+ZONES.slice(1).map(z=>`<u style="left:${Math.min(99.5,z[0]/last*100)}%"></u>`).join("")}
+const WICON={jama:`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 20V12a9 9 0 0 1 18 0v8"/><path d="M8 20v-5a4 4 0 0 1 8 0v5"/><path d="M11 9l1 3 1-3"/></svg>`,gora:`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 20L9.5 7l4 6 2.5-3.5L22 20Z"/><path d="M7.4 10.6l2.1 1.4 2-1.6"/></svg>`};
+function worldCard(id){const T=THEMES[id],done=store.get(T.key+today),pts=done&&done.res?done.res.reduce((s,x)=>s+((x&&x.pts)||0),0):null;
+ const art=id==="jama"?`<svg width="120" height="90" viewBox="0 0 120 90"><path d="M0 90V40Q30 8 60 10T120 36V90Z" fill="#0d2529"/><path d="M28 90V58Q44 34 64 38T92 62V90Z" fill="#03080a"/><path d="M40 40l3 10 3-10M70 38l2 8 2-8M56 36l2 12 2-12" fill="#d8c79c" opacity=".7"/><path d="M48 70c6-3 12-3 18-1l10 2-10 2c-6 2-12 1-18-1z" fill="#ffadb1"/><circle cx="84" cy="72" r="3" fill="#b9a3ff"/><circle cx="36" cy="78" r="2" fill="#7ff0d8"/></svg>`
+ :`<svg width="120" height="90" viewBox="0 0 120 90"><path d="M0 90L30 50L45 62L72 18L120 90Z" fill="#6d767d"/><path d="M72 18L62 34L70 32L76 38L82 30Z" fill="#f4f7fa"/><path d="M0 90L22 66L40 90Z" fill="#2f5236"/><rect x="69" y="8" width="6" height="9" fill="#cbd2d8"/><path d="M68 8l4-5 4 5z" fill="#9aa5ad"/><path d="M50 72l6-6 4 6" stroke="#f3c34a" stroke-width="2.5" fill="none"/><circle cx="100" cy="22" r="7" fill="#fff1c9"/></svg>`;
+ return`<button class="wcard" data-w="${id}" aria-pressed="${TH.id===id}"><b>${T.title}</b><span>${id==="jama"?"Spust v kraško podzemlje s človeško ribico":"Vzpon z Zlatorogom od Vrat do Aljaževega stolpa"}${pts!=null?`<br><em style="color:var(--stone);font-style:normal">Danes: ${T.metres(pts).toLocaleString("sl-SI")} m ✓</em>`:""}</span>${art}</button>`}
+function trip(d){const z=ZONES;return`<div class="trip">${z.map((x,k)=>`<span class="${d>=x[0]?"ok":""}" style="animation-delay:${.2+k*.08}s">${x[1]}</span>`).join("")}</div>${TH.id==="gora"&&d>=840?`<div class="summit">⛰️ Bil si na vrhu Triglava! Po stari navadi te zdaj čaka krst z vrvjo.</div>`:TH.id==="jama"&&d>=780?`<div class="summit">🦎 Prišel si do neznanega dna, kjer živi človeška ribica.</div>`:""}`}
+function applyTheme(){document.body.classList.toggle("gora",TH.id==="gora");$("ttl").textContent=TH.title;document.title=TH.title==="Brezno"?"Brezno":"Na Triglav · Brezno";
+ document.querySelectorAll(".vb").forEach(e=>e.textContent=" "+TH.noun);$("hudl").textContent=TH.hud;
+ const o=$("olm");if(!OLMSVG)OLMSVG=o.innerHTML;o.innerHTML=TH.id==="gora"?GOAT:OLMSVG;o.classList.toggle("goat",TH.id==="gora");if(TH.id!=="gora")o.style.left=olmX+"px";
+ const other=TH.id==="jama"?"gora":"jama";$("bWorld").innerHTML=WICON[other];$("bWorld").setAttribute("aria-label",other==="gora"?"Pojdi na Triglav":"Pojdi v Brezno");$("bWorld").title=$("bWorld").getAttribute("aria-label");
+ const tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.content=TH.id==="gora"?"#0d1430":"#0b1830";
+ meterTicks();zoneShown="";lastW=lastH=0;layout()}
+function setWorld(id){if(!THEMES[id]||TH.id===id)return;TH=THEMES[id];TIERS=TH.tiers;ZONES=TH.zones;setKeys();store.set("brezno-world",id);B.length=0;K.length=0;applyTheme();newGame(S&&S.phase!=="end"?S.mode:"daily")}
 
 /* ---------- sound and haptics ---------- */
 const AU={ctx:null,on:store.get("brezno-sound")!==false,master:null};
@@ -310,6 +472,7 @@ const SFX={
  wrong(){tone(180,.18,"square",.12,0,110);buzz(60)},
  right(ti){const sc=[523,659,784,988,1175,1319,1568];for(let i=0;i<ti+2;i++)tone(sc[i],.35,"triangle",.14,i*.07);if(ti>=3){tone(2093,.9,"sine",.06,.35);tone(1568,.9,"sine",.05,.42)}buzz(ti>=3?[30,40,30,40,80]:25)},
  dive(dur){noise(dur,2400,160,.16)},
+ climb(dur){noise(dur,900,500,.05);const n=Math.min(40,Math.floor(dur/.13));for(let i=0;i<n;i++)tone(150+Math.random()*70,.05,"triangle",.09,i*.13);tone(880,.5,"sine",.03,dur*.9)},
  miss(){tone(330,.25,"sine",.1,0,220);tone(247,.4,"sine",.08,.2,165)},
  end(){[523,659,784,1047].forEach((f,i)=>tone(f,.5,"triangle",.12,i*.12))}
 };
@@ -317,10 +480,9 @@ function soundBtn(){const b=$("bSound");b.setAttribute("aria-pressed",AU.on);b.s
 
 /* ---------- game ---------- */
 let S=null,timerId=null;
-const KEY="brezno3-"+today,DK="v3-"+today,FK="v3-free";
-const fmt=p=>(Math.round(p)*10).toLocaleString("sl-SI")+" m";
-const RANKS=[[0,"Turist v jami"],[150,"Jamar začetnik"],[300,"Jamar"],[450,"Speleolog"],[600,"Raziskovalec globin"],[700,"Mojster brezna"]];
-const rankOf=p=>RANKS.filter(r=>p>=r[0]).pop()[1];
+let KEY,DK,FK;const setKeys=()=>{KEY=TH.key+today;DK=TH.db+today;FK=TH.db+"free"};setKeys();
+const fmt=p=>TH.metres(p).toLocaleString("sl-SI")+" m",fmtI=p=>TH.inc(p).toLocaleString("sl-SI")+" m";
+const rankOf=p=>TH.ranks.filter(r=>p>=r[0]).pop()[1];
 function depth(){return S.res.reduce((s,x)=>s+((x&&x.pts)||0),0)}
 function narrowPick(r,cats){ // one question per run where the answer must start with a given letter
  const qi=Math.floor(r()*7),ci=cats[qi],cnt={};
@@ -329,7 +491,7 @@ function narrowPick(r,cats){ // one question per run where the answer must start
  return{qi,letter:ok[Math.floor(r()*ok.length)]};
 }
 function newGame(mode){
- const r=mode==="daily"?rng(today):Math.random,cats=pick(r);
+ const r=mode==="daily"?rng(TH.seed+today):Math.random,cats=pick(r);
  S={mode,cats,i:0,res:[],phase:"intro",left:SECS,tries:[],saved:false,narrow:narrowPick(r,cats)};
  if(mode==="daily"){const done=store.get(KEY);if(done&&done.res){S.res=done.res;S.cats=done.cats||S.cats;S.i=7;S.phase="end";S.saved=!!done.saved}}
  boardTab=null;render();camera();
@@ -338,23 +500,24 @@ const isNarrow=i=>S.narrow&&S.narrow.qi===i;
 function comboBefore(i){let n=0;for(let k=i-1;k>=0;k--){if(S.res[k]&&S.res[k].ti>=2)n++;else break}return n}
 function gem(c,sz=46){return`<svg class="gem" width="${sz}" height="${sz}" viewBox="0 0 46 46"><path d="M23 3L40 17L23 43L6 17Z" fill="${c}"/><path d="M23 3L30 17L23 43L16 17Z" fill="#fff" opacity=".25"/><path d="M6 17H40" stroke="#000" stroke-opacity=".15"/></svg>`}
 function dots(){return`<div class="dots">${S.cats.map((_,k)=>{const r=S.res[k];return`<i class="${k===S.i&&S.phase!=="end"?"on":""} ${isNarrow(k)?"nar":""}" style="${r?`background:${r.ti>=0?TIERS[r.ti].c:"#5a2a30"}`:""}"></i>`}).join("")}</div>`}
-const label=()=>S.mode==="daily"?`Dnevni spust · ${today.split("-").reverse().join(". ")}`:"Prosti spust";
+const label=()=>S.mode==="daily"?`Dnevni ${TH.noun} · ${today.split("-").reverse().join(". ")}`:`Prosti ${TH.noun}`;
 function render(){
  clearInterval(timerId);
  $("mDaily").setAttribute("aria-pressed",S.mode==="daily");$("mFree").setAttribute("aria-pressed",S.mode==="free");
  const p=$("panel");p.scrollTop=0;
  if(S.phase==="intro"){
-  p.innerHTML=`<div class="meta"><span>${label()}</span>${dots()}</div><h2>Spusti se v brezno</h2>
-  <p class="rule">Sedem kategorij, za vsako ${SECS} sekund. Vpiši pravilen odgovor, ki se ga drugi ne spomnijo. Če igra odgovora ne pozna, poskusiš znova, a ura teče naprej.${S.mode==="daily"?" Dnevni spust lahko odigraš enkrat na dan.":""}</p>
+  p.innerHTML=`<div class="meta"><span>${label()}</span>${dots()}</div><div class="worlds">${worldCard("jama")}${worldCard("gora")}</div><h2>${TH.introH}</h2>
+  <p class="rule">Sedem kategorij, za vsako ${SECS} sekund. Vpiši pravilen odgovor, ki se ga drugi ne spomnijo. Če igra odgovora ne pozna, poskusiš znova, a ura teče naprej.${S.mode==="daily"?` Dnevni ${TH.noun} lahko odigraš enkrat na dan.`:""}</p>
   <div class="ladder">${TIERS.map(t=>`<div>${gem(t.c,26)}<b style="color:${t.c}">${t.n}</b><span>${t.p} točk · ${t.d}</span></div>`).join("")}</div>
-  <p class="note">Vsaka točka je 10 m globine, največ 7.000 m. <b>Niz:</b> zaporedni odgovori Kapnik ali redkejši dajo bonus +10, +20, +30 … točk, tako da lahko prideš do 9.100 m. <b>Ozki rov:</b> pri enem vprašanju se mora odgovor začeti na dano črko. Lahko tudi preskočiš, a dobiš 0 točk.</p>
-  <div class="row"><button class="btn main" id="go">Začni spust</button></div>`;
+  <p class="note">${TH.scoring} <b>${TH.narrowN}:</b> pri enem vprašanju se mora odgovor začeti na dano črko. Lahko tudi preskočiš, a dobiš 0 točk.</p>
+  <div class="row"><button class="btn main" id="go">${TH.goBtn}</button></div>`;
   $("go").addEventListener("click",()=>{SFX.click();S.phase="ask";S.left=SECS;S.tries=[];render()});
+  p.querySelectorAll(".wcard").forEach(b=>b.addEventListener("click",()=>{SFX.click();setWorld(b.dataset.w)}));
  } else if(S.phase==="ask"){
   const c=CATS[S.cats[S.i]],cb=comboBefore(S.i),nar=isNarrow(S.i);
-  p.innerHTML=`<div class="meta"><span>${label()} · ${S.i+1}/7</span>${dots()}</div>${nar?`<div class="narrow">Ozki rov: odgovor se mora začeti na črko <b>${S.narrow.letter.toUpperCase()}</b></div>`:""}<h2>${esc(c.q)}</h2><p class="rule">${esc(c.r)}</p>
+  p.innerHTML=`<div class="meta"><span>${label()} · ${S.i+1}/7 ${cb>0?`<span class="combo">🔥 niz ${cb}</span>`:""}</span>${dots()}</div>${nar?`<div class="narrow">${TH.narrowN}: odgovor se mora začeti na črko <b>${S.narrow.letter.toUpperCase()}</b></div>`:""}<h2>${esc(c.q)}</h2><p class="rule">${esc(c.r)}</p>
   <div class="timer" id="tm"><b id="bar"></b></div>
-  <form id="f" autocomplete="off"><input id="a" aria-label="Tvoj odgovor" placeholder="${nar?S.narrow.letter.toUpperCase()+"…":"Vpiši odgovor…"}" enterkeyhint="go" autocapitalize="off" spellcheck="false"><span class="secs" id="secs">${Math.ceil(S.left)}</span><button class="btn main">Potopi</button></form>
+  <form id="f" autocomplete="off"><input id="a" aria-label="Tvoj odgovor" placeholder="${nar?S.narrow.letter.toUpperCase()+"…":"Vpiši odgovor…"}" enterkeyhint="go" autocapitalize="off" spellcheck="false"><span class="secs" id="secs">${Math.ceil(S.left)}</span><button class="btn main">${TH.verb}</button></form>
   <div class="hint" id="hint">${cb>0?`Niz ${cb}: redek odgovor zdaj prinese še +${cb*10} točk`:""}</div><div class="tries" id="tries">${S.tries.map(t=>`<span>${esc(t)}</span>`).join("")}</div>
   <div class="row"><button class="btn sm" id="pass" type="button">Preskoči</button></div>`;
   const inp=$("a");inp.focus();
@@ -371,14 +534,14 @@ function render(){
   const top=Object.entries(cm).sort((a,b)=>b[1]-a[1]).slice(0,5);
   const nameOf=k=>{for(const row of ANS[ci])for(const a of row)if(a.id===k)return a.show;return k};
   p.innerHTML=`<div class="meta"><span>${label()} · ${S.i+1}/7</span>${dots()}</div><h2>${esc(CATS[ci].q)}</h2>
-  <div class="tier ${T?"":"shake"} ${r.ti===4?"top":""}" style="--tc:${T?T.c:"#ec5563"}">${gem(T?T.c:"#5a2a30")}<div><strong>${T?esc(r.show):r.pass?"Preskočeno":"Čas je potekel"}</strong><span>${T?`${T.n}${r.src==="data"?" (po odgovorih igralcev)":""}`:"Brez spusta, niz se prekine."}</span></div><span class="pts">+${fmt(r.pts||0)}</span></div>
+  <div class="tier ${T?"":"shake"} ${r.ti===4?"top":""}" style="--tc:${T?T.c:"#ec5563"}">${gem(T?T.c:"#5a2a30")}<div><strong>${T?esc(r.show):r.pass?"Preskočeno":"Čas je potekel"}</strong><span>${T?`${T.n}${r.src==="data"?" (po odgovorih igralcev)":""}`:TH.noMove}</span></div><span class="pts">+${fmtI(r.pts||0)}</span></div>
   ${T?`<div class="calc"><span>${esc(T.n)} <b>${r.base} točk</b></span>${r.bonus?`<span>niz <b>+${r.bonus}</b></span>`:""}<span>skupaj <b>${fmt(depth())}</b></span></div>`:""}
   ${r.share!=null&&tot?`<p class="note">Enako je odgovorilo ${Math.round(r.share*100)} % igralcev (${tot} odgovorov doslej).</p>`:""}
   ${top.length?`<p class="note">Najpogostejši odgovori igralcev:</p><div class="bars">${top.map(([k,n])=>`<div class="${r.id===k?"me":""}"><i style="width:${(n/top[0][1]*100).toFixed(0)}%"></i><span>${esc(nameOf(k))}</span><span>${Math.round(n/tot*100)} %</span></div>`).join("")}</div>`:""}
-  <p class="rule">Iz najglobljih plasti: <b>${rare.map(esc).join(", ")}</b></p>
-  <div class="row"><button class="btn main" id="nx">${S.i<6?"Naprej":"Na dno"}</button></div>`;
+  <p class="rule">${TH.rareL}: <b>${rare.map(esc).join(", ")}</b></p>
+  <div class="row"><button class="btn main" id="nx">${S.i<6?"Naprej":TH.endBtn}</button></div>`;
   $("nx").addEventListener("click",()=>{SFX.click();next()});setTimeout(()=>$("nx")&&$("nx").focus(),50);
-  const pe=p.querySelector(".tier .pts"),tgt=(r.pts||0)*10,t0=performance.now();if(pe&&tgt){const f=t=>{const k=Math.min(1,(t-t0)/900);pe.textContent="+"+Math.round(tgt*(1-(1-k)**3)).toLocaleString("sl-SI")+" m";if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+  const pe=p.querySelector(".tier .pts"),tgt=TH.inc(r.pts||0),t0=performance.now();if(pe&&tgt){const f=t=>{const k=Math.min(1,(t-t0)/900);pe.textContent="+"+Math.round(tgt*(1-(1-k)**3)).toLocaleString("sl-SI")+" m";if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
  } else endScreen();
 }
 function attempt(inp,silent){
@@ -388,7 +551,7 @@ function attempt(inp,silent){
  if(b){finish(b);return true}
  if(!silent){if(!S.tries.some(t=>norm(t)===norm(v))){S.tries.push(v);if(!badLetter)recordUnknown(CATS[ci].id,v)}
   $("tries").innerHTML=S.tries.map(t=>`<span>${esc(t)}</span>`).join("");inp.value="";inp.classList.remove("shake");void inp.offsetWidth;inp.classList.add("shake");SFX.wrong();
-  $("hint").textContent=badLetter?`V ozkem rovu se mora odgovor začeti na ${S.narrow.letter.toUpperCase()}.`:"Tega ni v jami. Poskusi znova, ura teče."}
+  $("hint").textContent=badLetter?`${TH.narrowIn} se mora odgovor začeti na ${S.narrow.letter.toUpperCase()}.`:TH.miss}
  return false;
 }
 function finish(b,pass){
@@ -406,32 +569,33 @@ function next(){
  if(S.i>=7){S.phase="end";setTimeout(()=>SFX.end(),150);if(S.mode==="daily")store.set(KEY,{res:S.res,cats:S.cats,saved:false});addStats()}else S.phase="ask";
  render();
 }
-function addStats(){const st=store.get("brezno3-stats")||{plays:0,best:0,sum:0,days:[]};const d=depth()*10;st.plays++;st.sum+=d;st.best=Math.max(st.best,d);if(S.mode==="daily"&&!st.days.includes(today))st.days.push(today);store.set("brezno3-stats",st)}
-const grid=()=>S.res.map(r=>r&&r.ti>=0?SQ[r.ti]:"⬛").join("");
+function addStats(){const st=store.get(TH.stats)||{plays:0,best:0,sum:0,days:[]};const d=TH.metres(depth());st.plays++;st.sum+=d;st.best=Math.max(st.best,d);if(S.mode==="daily"&&!st.days.includes(today))st.days.push(today);store.set(TH.stats,st)}
+const grid=()=>S.res.map(r=>r&&r.ti>=0?TH.sq[r.ti]:"⬛").join("");
 function endScreen(){
  const d=depth(),p=$("panel");
  p.innerHTML=`<div class="meta"><span>${label()}</span>${dots()}</div><p class="rule" style="margin:14px 0 0">Tvoj naziv</p><h2 style="margin-top:2px">${rankOf(d)}</h2>
- <div class="big">${fmt(d)}</div><p class="note">${d} točk od največ 910</p>
- <div class="rows">${S.res.map((r,k)=>{const T=r&&r.ti>=0?TIERS[r.ti]:null;return`<div><span class="dot" style="background:${T?T.c:"#5a2a30"}"></span><span>${esc(CATS[S.cats[k]].q)}: <b>${T?esc(r.show):r&&r.pass?"preskočeno":"—"}</b> <em>${T?T.n:""}${r&&r.bonus?` · niz +${r.bonus}`:""}</em></span><b>${fmt((r&&r.pts)||0)}</b></div>`}).join("")}</div>
- <div class="share"><div class="sq">${grid()}</div><button class="btn main" id="cp">Deli rezultat</button></div><p class="note" id="cpn"></p><p class="next">Nov dnevni spust čez <b id="cd">--:--:--</b></p>
+ <div class="big" id="bigN">${fmt(0)}</div><p class="note">${d} točk od največ 910</p>${trip(d)}
+ <div class="rows">${S.res.map((r,k)=>{const T=r&&r.ti>=0?TIERS[r.ti]:null;return`<div><span class="dot" style="background:${T?T.c:"#5a2a30"}"></span><span>${esc(CATS[S.cats[k]].q)}: <b>${T?esc(r.show):r&&r.pass?"preskočeno":"—"}</b> <em>${T?T.n:""}${r&&r.bonus?` · niz +${r.bonus}`:""}</em></span><b>${fmtI((r&&r.pts)||0)}</b></div>`}).join("")}</div>
+ <div class="share"><div class="sq">${S.res.map((r,k)=>`<span class="reveal-sq" style="animation-delay:${.3+k*.12}s">${r&&r.ti>=0?TH.sq[r.ti]:"⬛"}</span>`).join("")}</div><button class="btn main" id="cp">Deli rezultat</button></div><p class="note" id="cpn"></p><p class="next">Nov dnevni ${TH.noun} čez <b id="cd">--:--:--</b></p>
  <h2 style="font-size:22px">Lestvica</h2>
  <div id="lbWrap"></div>
- <div class="row"><button class="btn" id="again">${S.mode==="daily"?"Prosti spust":"Nov spust"}</button></div>
+ <div class="row"><button class="btn" id="again">${S.mode==="daily"?`Prosti ${TH.noun}`:`Nov ${TH.noun}`}</button><button class="btn" id="other">${TH.id==="jama"?"Poskusi še Triglav":"Poskusi še Brezno"}</button></div>
  <details class="all"><summary>Vsi pravilni odgovori teh kategorij</summary>${S.cats.map(ci=>`<p><b>${esc(CATS[ci].q)}</b><br>${ANS[ci].map((row,ti)=>`<span style="color:${TIERS[ti].c}">${TIERS[ti].n}:</span> ${row.map(a=>esc(a.show)).join(", ")}`).join("<br>")}</p>`).join("")}</details>`;
- $("cp").addEventListener("click",async()=>{const txt=`Brezno ${S.mode==="daily"?today.split("-").reverse().join(". "):"(prosti spust)"}\n${grid()}\n${fmt(d)} · ${rankOf(d)}`;try{await navigator.clipboard.writeText(txt);$("cpn").textContent="Rezultat je kopiran, prilepi ga prijateljem."}catch(e){$("cpn").textContent=txt}});
- $("again").addEventListener("click",()=>newGame("free"));
+ $("cp").addEventListener("click",async()=>{const txt=`${TH.title} ${S.mode==="daily"?today.split("-").reverse().join(". "):`(prosti ${TH.noun})`}\n${grid()}\n${fmt(d)} · ${rankOf(d)}`;try{await navigator.clipboard.writeText(txt);$("cpn").textContent="Rezultat je kopiran, prilepi ga prijateljem."}catch(e){$("cpn").textContent=txt}});
+ $("again").addEventListener("click",()=>newGame("free"));$("other").addEventListener("click",()=>setWorld(TH.id==="jama"?"gora":"jama"));
  drawBoard();countdown();
+ {const el=$("bigN"),t0=performance.now(),go=t=>{if(!el.isConnected)return;const k=Math.min(1,(t-t0)/1400),e=1-(1-k)**3;el.textContent=fmt(d*e);if(k<1)requestAnimationFrame(go)};requestAnimationFrame(go)}
 }
 let cdT=null;function countdown(){clearInterval(cdT);const f=()=>{const el=$("cd");if(!el){clearInterval(cdT);return}const [h,m,s2]=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Ljubljana",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).format(new Date()).split(":").map(Number);let left=86400-((h%24)*3600+m*60+s2);const z=n=>String(n).padStart(2,"0");el.textContent=`${z(Math.floor(left/3600))}:${z(Math.floor(left%3600/60))}:${z(left%60)}`};f();cdT=setInterval(f,1000)}
 let boardTab=null;
 function drawBoard(){
- const w=$("lbWrap");if(!w)return;const d=depth()*10,key=S.mode==="daily"?DK:FK;boardTab=boardTab||key;
- if(!NET.db){w.innerHTML=`<p class="note">${window.claude?"Lestvica se nalaga. Če se ne prikaže, v tem pogledu ni na voljo.":"Skupna lestvica v tej različici še ni na voljo. Deli mrežo kvadratkov in primerjaj globino s prijatelji."}</p>`;return}
+ const w=$("lbWrap");if(!w)return;const d=TH.metres(depth()),pp=depth(),key=S.mode==="daily"?DK:FK;boardTab=boardTab||key;
+ if(!NET.db){w.innerHTML=`<p class="note">${window.claude?"Lestvica se nalaga. Če se ne prikaže, v tem pogledu ni na voljo.":"Skupna lestvica v tej različici še ni na voljo. Deli mrežo kvadratkov in primerjaj rezultat s prijatelji."}</p>`;return}
  const prev=$("nm")?$("nm").value:(store.get("brezno-name")||"");
- const all=NET.scores.filter(s=>s.d===boardTab).sort((a,b)=>(+b.m||0)-(+a.m||0)),list=all.slice(0,25);
+ const sc=s=>s.p!=null?+s.p:(+s.m||0)/10,all=NET.scores.filter(s=>s.d===boardTab).sort((a,b)=>sc(b)-sc(a)),list=all.slice(0,25);
  const myId=key+"_"+(NET.uid||"x");
  const form=S.saved?`<p class="note">Vpisan si kot <b>${esc(store.get("brezno-name")||"")}</b>.</p>`:`<div class="row"><input id="nm" maxlength="24" placeholder="Tvoje ime ali vzdevek" value="${esc(prev)}" aria-label="Ime za lestvico"><button class="btn main" id="sv">Vpiši se z ${d.toLocaleString("sl-SI")} m</button></div>`;
- w.innerHTML=`${form}<div class="tabs"><button class="btn sm" id="tD" aria-pressed="${boardTab===DK}">Danes</button><button class="btn sm" id="tF" aria-pressed="${boardTab===FK}">Prosti spust, najboljši</button></div>
+ w.innerHTML=`${form}<div class="tabs"><button class="btn sm" id="tD" aria-pressed="${boardTab===DK}">Danes</button><button class="btn sm" id="tF" aria-pressed="${boardTab===FK}">Prosti ${TH.noun}, najboljši</button></div>
  <div class="lb">${list.length?list.map((s,i)=>`<div class="${s.id===myId?"me":""}"><b>${i+1}.</b><span>${esc(s.n||"Neznanec")}</span><small>${esc(s.sq||"")}</small><b>${Math.round(+s.m||0).toLocaleString("sl-SI")} m</b></div>`).join(""):`<p class="note">Še nihče se ni vpisal. Bodi prvi!</p>`}</div><p class="note" id="lbn"></p>`;
  $("tD").addEventListener("click",()=>{boardTab=DK;drawBoard()});$("tF").addEventListener("click",()=>{boardTab=FK;drawBoard()});
  if($("sv"))$("sv").addEventListener("click",async()=>{
@@ -439,7 +603,7 @@ function drawBoard(){
   if(!NET.uid){$("lbn").textContent="Za vpis se moraš prijaviti.";return}
   const ref=NET.db.doc("scores/"+myId);$("sv").disabled=true;
   try{const old=await ref.get();const ov=old.exists?old.data():null;
-   if(!ov||!((+ov.m||0)>=d))await ref.set({n,d:key,m:d,sq:grid(),at:Date.now()});
+   if(!ov||!(sc(ov)>=pp))await ref.set({n,d:key,m:d,p:pp,sq:grid(),at:Date.now()});
    else await ref.update({n});
    S.saved=true;if(S.mode==="daily")store.set(KEY,{res:S.res,cats:S.cats,saved:true});drawBoard();
   }catch(e){$("sv").disabled=false;$("lbn").textContent=e&&e.code==="invalid_argument"?"Nimaš dovoljenja za vpis. Lastnik igre te mora povabiti z dovoljenjem za urejanje.":"Vpis ni uspel, poskusi znova."}
@@ -450,27 +614,28 @@ function openSheet(html,bare){$("sheetBox").innerHTML=html+(bare?"":`<div class=
 $("sheet").addEventListener("click",e=>{if(e.target.id==="sheet")$("sheet").classList.remove("open")});
 addEventListener("keydown",e=>{if(e.key==="Escape")$("sheet").classList.remove("open")});
 $("bStats").addEventListener("click",()=>{
- const st=store.get("brezno3-stats")||{plays:0,best:0,sum:0,days:[]};let streak=0;const ds=new Set(st.days);const dt=new Date(today+"T12:00:00Z");while(ds.has(dt.toISOString().slice(0,10))){streak++;dt.setUTCDate(dt.getUTCDate()-1)}
- let html=`<h2>Tvoja statistika</h2><div class="stats"><div><b>${st.plays}</b><span>spustov</span></div><div><b>${st.best.toLocaleString("sl-SI")} m</b><span>najgloblje</span></div><div><b>${(st.plays?Math.round(st.sum/st.plays):0).toLocaleString("sl-SI")} m</b><span>povprečje</span></div><div><b>${streak}</b><span>dni zapored</span></div></div>
+ const st=store.get(TH.stats)||{plays:0,best:0,sum:0,days:[]};let streak=0;const ds=new Set(st.days);const dt=new Date(today+"T12:00:00Z");while(ds.has(dt.toISOString().slice(0,10))){streak++;dt.setUTCDate(dt.getUTCDate()-1)}
+ let html=`<h2>Tvoja statistika: ${TH.title}</h2><div class="stats"><div><b>${st.plays}</b><span>${TH.nounPl}</span></div><div><b>${st.best.toLocaleString("sl-SI")} m</b><span>${TH.bestL}</span></div><div><b>${(st.plays?Math.round(st.sum/st.plays):0).toLocaleString("sl-SI")} m</b><span>povprečje</span></div><div><b>${streak}</b><span>dni zapored</span></div></div>
  <p class="note">Igra pozna ${CATS.length} kategorij in ${ANS.reduce((s,c)=>s+c.reduce((a,r)=>a+r.length,0),0)} odgovorov.${NET.players?` Odgovore je doslej prispevalo ${NET.players} igralcev.`:""}</p>`;
  if(NET.owner){const rows=CATS.map(c=>[c.q,Object.entries(NET.unknown[c.id]||{}).sort((a,b)=>b[1]-a[1])]).filter(x=>x[1].length);
   html+=`<details open><summary>Neprepoznani odgovori igralcev (to vidiš samo ti kot lastnik)</summary>${rows.length?rows.map(([q,l])=>`<p class="note"><b>${esc(q)}:</b> ${l.slice(0,40).map(([t,n])=>esc(t)+(n>1?` ×${n}`:"")).join(", ")}</p>`).join(""):`<p class="note">Zaenkrat jih ni.</p>`}</details>`}
  openSheet(html);
 });
-const HELP=[
- ["Sedem vprašanj, en spust","Vsak dan dobiš sedem kategorij, enake za vse igralce. Za vsako imaš 25 sekund. Vpiši odgovor in pritisni Potopi ali Enter."],
- ["Redkost je vse","Pravilni odgovori so razdeljeni na pet plasti. Kapljica je odgovor, ki ga pozna vsak (10 točk). Človeška ribica je odgovor, ki se ga skoraj nihče ne spomni (100 točk). Vsaka točka je 10 m globine."],
+const HELP=()=>[
+ [`Sedem vprašanj, en ${TH.noun}`,`Vsak dan dobiš sedem kategorij, enake za vse igralce. Za vsako imaš 25 sekund. Vpiši odgovor in pritisni ${TH.verb} ali Enter. Izbereš lahko dva svetova: Brezno (spust v kraško podzemlje) ali Na Triglav (vzpon z Zlatorogom).`],
+ ["Redkost je vse","Pravilni odgovori so razdeljeni na pet plasti. "+TH.help2],
  ["Zgrešiš? Poskusi znova","Če igra odgovora ne pozna, ga prečrta in poskusiš znova, ura pa teče naprej. Lahko tudi preskočiš, a dobiš 0 točk. Šumniki in drobne tipkarske napake niso problem."],
- ["Niz in ozki rov","Zaporedni odgovori Kapnik ali redkejši dajo bonus +10, +20, +30 točk. Pri enem vprašanju je ozki rov: odgovor se mora začeti na dano črko. Na koncu dobiš naziv in se vpišeš na lestvico."]];
-function help(i=0){const [t,d]=HELP[i];openSheet(`<div class="tut"><div class="tstep">${HELP.map((_,k)=>`<i class="${k===i?"on":""}"></i>`).join("")}</div>${gem(TIERS[Math.min(4,i+1)].c,54)}<h2>${t}</h2><p class="rule">${d}</p>${i===1?`<div class="ladder">${TIERS.map(x=>`<div>${gem(x.c,22)}<b style="color:${x.c}">${x.n}</b><span>${x.p} točk</span></div>`).join("")}</div>`:""}<div class="row">${i>0?`<button class="btn" id="tPrev">Nazaj</button>`:""}<button class="btn main" id="tNext">${i<HELP.length-1?"Naprej":"Gremo v globino"}</button></div></div>`,true);
- $("tNext").addEventListener("click",()=>{SFX.click();if(i<HELP.length-1)help(i+1);else{$("sheet").classList.remove("open");store.set("brezno-seen",1)}});if($("tPrev"))$("tPrev").addEventListener("click",()=>help(i-1));$("tNext").focus()}
+ [`Niz in ${TH.narrowN.toLowerCase()}`,`Zaporedni odgovori ${TIERS[2].n} ali redkejši dajo bonus +10, +20, +30 točk. Pri enem vprašanju je ${TH.narrowN.toLowerCase()}: odgovor se mora začeti na dano črko. Na koncu dobiš naziv in se vpišeš na lestvico.`]];
+function help(i=0){const H=HELP(),[t,d]=H[i];openSheet(`<div class="tut"><div class="tstep">${H.map((_,k)=>`<i class="${k===i?"on":""}"></i>`).join("")}</div>${gem(TIERS[Math.min(4,i+1)].c,54)}<h2>${t}</h2><p class="rule">${d}</p>${i===1?`<div class="ladder">${TIERS.map(x=>`<div>${gem(x.c,22)}<b style="color:${x.c}">${x.n}</b><span>${x.p} točk</span></div>`).join("")}</div>`:""}<div class="row">${i>0?`<button class="btn" id="tPrev">Nazaj</button>`:""}<button class="btn main" id="tNext">${i<H.length-1?"Naprej":"Gremo"}</button></div></div>`,true);
+ $("tNext").addEventListener("click",()=>{SFX.click();if(i<H.length-1)help(i+1);else{$("sheet").classList.remove("open");store.set("brezno-seen",1)}});if($("tPrev"))$("tPrev").addEventListener("click",()=>help(i-1));$("tNext").focus()}
 $("bHelp").addEventListener("click",()=>{actx();help(0)});
 $("bSound").addEventListener("click",()=>{AU.on=!AU.on;store.set("brezno-sound",AU.on);soundBtn();SFX.click()});soundBtn();
 $("mDaily").addEventListener("click",()=>newGame("daily"));
+$("bWorld").addEventListener("click",()=>{SFX.click();setWorld(TH.id==="jama"?"gora":"jama")});
 $("mFree").addEventListener("click",()=>newGame("free"));
 const ro=new ResizeObserver(()=>layout());ro.observe(document.body);
 const hot=window.claude?.hot;hot?.snapshot(()=>S);
-const start=d=>{layout();if(d&&d.cats&&d.res){S=d;if(S.phase==="ask")S.left=Math.max(S.left,5);render();camera()}else newGame("daily");initNet();if(!store.get("brezno-seen"))setTimeout(()=>help(0),400)};
+const start=d=>{applyTheme();if(d&&d.cats&&d.res){S=d;if(S.phase==="ask")S.left=Math.max(S.left,5);render();camera()}else newGame("daily");initNet();if(!store.get("brezno-seen"))setTimeout(()=>help(0),400)};
 hot?.ready?hot.ready(start):start(hot?.data);
 }
 </script>

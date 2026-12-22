@@ -1,7 +1,7 @@
 {
   "name": "Brezno",
   "short_name": "Brezno",
-  "description": "Slovenska igra redkih odgovorov: spusti človeško ribico čim globlje v kraško brezno.",
+  "description": "Slovenska igra redkih odgovorov: spusti človeško ribico v kraško brezno ali z Zlatorogom prilezi na Triglav.",
   "lang": "sl",
   "start_url": "./",
   "scope": "./",
