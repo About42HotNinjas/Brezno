@@ -16,7 +16,7 @@
 <link rel="artifact-thumbnail" href="thumb.png">
 <meta name="claude:search" content="Brezno je slovenska kvizna igra redkih odgovorov: vsak dan sedem kategorij, 25 sekund za vsako in čim redkejši pravilen odgovor. Človeška ribica se z vsakim odgovorom animirano spusti globlje v kraško brezno s kapniki, podzemno reko in kristali. Vsaka točka je 10 m globine, niz redkih odgovorov da bonus, eno vprašanje zahteva začetno črko; po spustu se vpišeš na lestvico. Drugi svet Na Triglav: Zlatorog z vsakim odgovorom pleza od Aljaževega doma v Vratih mimo Kredarice do Aljaževega stolpa na 2.864 m. Podobno dnevnim trivia ugankam.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--ink:#eef3ef;--mute:#9fb7b3;--stone:#ecdfc2;--pink:#ffadb1;--red:#ec5563;--teal:#3aa6a3;--deep:#050b0e;--card:rgba(6,18,21,.82);--line:rgba(160,210,205,.16)}
 *{box-sizing:border-box;min-width:0}
@@ -29,14 +29,14 @@ button,input{font:inherit;color:inherit}
 .river{animation:shim 4s ease-in-out infinite}@keyframes shim{50%{opacity:.55}}
 #scene::after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;background:#fff;opacity:0;transition:opacity .7s}
 #scene.flash::after{opacity:.35;transition:none}
-.banner{position:fixed;z-index:8;pointer-events:none;transform:translateX(-50%);white-space:nowrap;font:700 clamp(30px,5vw,54px)/1 'Pixelify Sans',monospace;animation:ban 2.3s cubic-bezier(.2,1.4,.4,1) forwards}
+.banner{position:fixed;z-index:8;pointer-events:none;transform:translateX(-50%);white-space:nowrap;font:700 clamp(30px,5vw,54px)/1 Fredoka,Nunito,sans-serif;animation:ban 2.3s cubic-bezier(.2,1.4,.4,1) forwards}
 .banner.epic{color:#fff;text-shadow:0 0 30px #ffadb1,0 0 60px #b9a3ff}
 .banner.zone{font-size:clamp(18px,2.6vw,26px);color:var(--stone);text-shadow:0 2px 20px #000;animation-name:zone}
 @keyframes ban{0%{opacity:0;transform:translateX(-50%) scale(.4)}15%{opacity:1;transform:translateX(-50%) scale(1.1)}70%{opacity:1;transform:translateX(-50%) scale(1)}100%{opacity:0;transform:translateX(-50%) translateY(-40px) scale(1)}}
 @keyframes zone{0%{opacity:0;letter-spacing:8px}25%,75%{opacity:1;letter-spacing:1px}100%{opacity:0}}
 #world svg{display:block}
 #olm{position:absolute;width:150px;height:60px;margin:-30px 0 0 -75px;z-index:3;filter:drop-shadow(0 0 18px rgba(255,173,177,.5))}
-#olm img{display:block;width:100%;height:100%;image-rendering:pixelated;animation:swim 2.6s steps(5) infinite}
+#olm img{display:block;width:100%;height:100%;animation:swim 2.6s ease-in-out infinite}
 #olm .tail{transform-origin:85px 20px;animation:tail 1.3s ease-in-out infinite}
 #olm .gill{transform-origin:22px 20px;animation:gill 1.6s ease-in-out infinite}
 @keyframes swim{50%{transform:translateY(-7px)}}
@@ -48,11 +48,11 @@ button,input{font:inherit;color:inherit}
 .drip{position:absolute;top:0;width:2px;height:9px;border-radius:2px;background:rgba(190,230,232,.55);z-index:1;animation:drip linear infinite}
 @keyframes drip{from{transform:translateY(-20px)}to{transform:translateY(105vh)}}
 #hud{position:fixed;z-index:5;pointer-events:none}
-#hud b{display:block;font:700 clamp(40px,7vw,70px)/1 'Pixelify Sans',monospace;color:var(--stone);text-shadow:0 4px 30px rgba(0,0,0,.6)}
+#hud b{display:block;font:700 clamp(40px,7vw,70px)/1 Fredoka,Nunito,sans-serif;color:var(--stone);text-shadow:0 4px 30px rgba(0,0,0,.6)}
 #hud span{font-size:14px;color:var(--mute)}
-#zone{font:500 14px 'Pixelify Sans',monospace;color:var(--pink);margin-top:6px;opacity:.9}
+#zone{font:500 14px Fredoka,Nunito,sans-serif;color:var(--pink);margin-top:6px;opacity:.9}
 header{position:fixed;top:0;left:0;right:0;z-index:6;display:flex;align-items:center;gap:8px;padding:12px 16px;background:linear-gradient(#0a1b1fee,#0a1b1f00);flex-wrap:wrap}
-h1{font:700 26px/1 'Pixelify Sans',monospace;margin:0 auto 0 0;color:var(--stone);letter-spacing:.5px}
+h1{font:700 26px/1 Fredoka,Nunito,sans-serif;margin:0 auto 0 0;color:var(--stone);letter-spacing:.5px}
 .btn{min-height:44px;padding:9px 16px;border-radius:12px;border:1px solid var(--line);background:rgba(16,40,44,.85);cursor:pointer;font-weight:600;transition:transform .15s,background .2s}
 .btn:hover{background:rgba(30,70,74,.95)}
 .btn:active{transform:scale(.97)}
@@ -66,17 +66,17 @@ h1{font:700 26px/1 'Pixelify Sans',monospace;margin:0 auto 0 0;color:var(--stone
 .dots{display:flex;gap:6px}
 .dots i{width:13px;height:13px;border-radius:50%;background:rgba(255,255,255,.12);display:block;transition:background .4s}
 .dots i.nar{box-shadow:0 0 0 2px #3aa6a3}
-.narrow{margin-top:14px;display:inline-block;padding:6px 12px;border-radius:10px;background:rgba(58,166,163,.18);border:1px solid rgba(58,166,163,.5);font-size:14px}.narrow b{font:700 18px 'Pixelify Sans',monospace;color:var(--stone)}
+.narrow{margin-top:14px;display:inline-block;padding:6px 12px;border-radius:10px;background:rgba(58,166,163,.18);border:1px solid rgba(58,166,163,.5);font-size:14px}.narrow b{font:700 18px Fredoka,Nunito,sans-serif;color:var(--stone)}
 .share{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:16px 0 4px;padding:14px;border-radius:14px;background:rgba(255,255,255,.05)}.share .sq{font-size:26px;letter-spacing:2px}
 .dots i.on{outline:2px solid var(--stone);outline-offset:1px}
-h2{font:700 clamp(24px,3.6vw,34px)/1.12 'Pixelify Sans',monospace;margin:16px 0 6px;animation:fin .5s ease-out}@keyframes fin{from{opacity:0;transform:translateY(8px)}}
+h2{font:700 clamp(24px,3.6vw,34px)/1.12 Fredoka,Nunito,sans-serif;margin:16px 0 6px;animation:fin .5s ease-out}@keyframes fin{from{opacity:0;transform:translateY(8px)}}
 .rule{color:var(--mute);margin:0 0 16px}
 .timer{height:8px;border-radius:6px;background:rgba(255,255,255,.1);overflow:hidden;margin-bottom:14px}
 .timer b{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--pink));width:100%;transition:width .2s linear}
 .timer.low b{background:var(--red)}
 form{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 form input{flex:1 1 220px;min-height:54px;font-size:19px;padding:10px 16px;border-radius:14px;border:2px solid var(--teal);background:rgba(2,10,11,.9)}
-.secs{font:700 26px 'Pixelify Sans',monospace;color:var(--stone);min-width:1.8em;text-align:right}
+.secs{font:700 26px Fredoka,Nunito,sans-serif;color:var(--stone);min-width:1.8em;text-align:right}
 .tries{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .tries span{background:rgba(236,85,99,.16);color:#ffb3ba;border:1px solid rgba(236,85,99,.4);border-radius:20px;padding:3px 10px;font-size:14px;text-decoration:line-through}
 .hint{font-size:14px;color:var(--mute);margin-top:8px;min-height:21px}
@@ -88,7 +88,7 @@ form input{flex:1 1 220px;min-height:54px;font-size:19px;padding:10px 16px;borde
 .tier.top{background:linear-gradient(120deg,rgba(255,173,177,.18),rgba(185,163,255,.18),rgba(255,173,177,.18));background-size:200% 100%;animation:pop .5s cubic-bezier(.3,1.6,.5,1),sheen 3s linear infinite}@keyframes sheen{to{background-position:200% 0}}
 .tier strong{font-size:20px;display:block}
 .tier span{color:var(--mute);font-size:15px}
-.tier .pts{font:700 32px 'Pixelify Sans',monospace;color:var(--pink);margin-left:auto;white-space:nowrap}
+.tier .pts{font:700 32px Fredoka,Nunito,sans-serif;color:var(--pink);margin-left:auto;white-space:nowrap}
 .gem{flex:none}
 .calc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
 .calc span{background:rgba(255,255,255,.06);border-radius:10px;padding:4px 10px;font-size:14px;color:var(--mute)}
@@ -101,7 +101,7 @@ form input{flex:1 1 220px;min-height:54px;font-size:19px;padding:10px 16px;borde
 .ladder{display:grid;gap:7px;margin:8px 0 18px}
 .ladder div{display:grid;grid-template-columns:30px 140px minmax(0,1fr);gap:10px;align-items:center;font-size:15px}
 .ladder span{color:var(--mute)}
-.big{font:700 clamp(54px,10vw,84px)/1 'Pixelify Sans',monospace;color:var(--pink)}
+.big{font:700 clamp(54px,10vw,84px)/1 Fredoka,Nunito,sans-serif;color:var(--pink)}
 .rows{display:grid;gap:7px;margin:16px 0}
 .rows div{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:15px}
 .rows em{color:var(--mute);font-style:normal}
@@ -110,7 +110,7 @@ form input{flex:1 1 220px;min-height:54px;font-size:19px;padding:10px 16px;borde
 .lb div{display:grid;grid-template-columns:34px minmax(0,1fr) auto auto;gap:10px;padding:7px 10px;border-radius:10px;background:rgba(255,255,255,.04);font-size:15px;align-items:center}
 .lb .me{background:rgba(255,173,177,.16);outline:1px solid var(--pink)}
 .lb small{color:var(--mute);letter-spacing:-1px}
-.lb b{font-family:'Pixelify Sans',monospace;font-weight:700}
+.lb b{font-family:Fredoka,Nunito,sans-serif;font-weight:700}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
 .row input{flex:1 1 180px;min-height:46px;padding:8px 14px;border-radius:12px;border:1px solid var(--teal);background:rgba(2,10,11,.9);font-size:16px}
 .note{color:var(--mute);font-size:14px}
@@ -124,9 +124,9 @@ summary{cursor:pointer;font-weight:600;min-height:32px}
 #sheet .box{background:#0b1d21;border:1px solid var(--line);border-radius:20px;max-width:620px;width:100%;max-height:86vh;overflow:auto;padding:24px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:14px 0}
 .stats div{background:rgba(255,255,255,.05);border-radius:14px;padding:12px}
-.stats b{display:block;font:700 26px 'Pixelify Sans',monospace;color:var(--stone)}
+.stats b{display:block;font:700 26px Fredoka,Nunito,sans-serif;color:var(--stone)}
 .stats span{font-size:13px;color:var(--mute)}
-.burst{position:fixed;z-index:8;pointer-events:none;font:700 40px 'Pixelify Sans',monospace;color:var(--pink);text-shadow:0 0 24px rgba(255,173,177,.8);animation:burst 1.6s ease-out forwards}
+.burst{position:fixed;z-index:8;pointer-events:none;font:700 40px Fredoka,Nunito,sans-serif;color:var(--pink);text-shadow:0 0 24px rgba(255,173,177,.8);animation:burst 1.6s ease-out forwards}
 @keyframes burst{0%{opacity:0;transform:translate(-50%,0) scale(.6)}20%{opacity:1;transform:translate(-50%,-20px) scale(1.1)}100%{opacity:0;transform:translate(-50%,-110px) scale(1)}}
 @media(min-width:900px){#panel{top:76px;right:20px;bottom:20px;width:min(540px,46vw);border-radius:24px}#hud{left:24px;bottom:24px}}
 @media(max-width:520px){.wide{display:none}}
@@ -138,7 +138,7 @@ summary{cursor:pointer;font-weight:600;min-height:32px}
 @keyframes rise2{from{opacity:0;transform:translateY(12px)}}
 .secs.beat{animation:beat .4s ease-out;color:var(--red)}@keyframes beat{30%{transform:scale(1.35)}}
 .timer.low{animation:glow 1s ease-in-out infinite}@keyframes glow{50%{box-shadow:0 0 16px rgba(236,85,99,.7)}}
-.next{margin:4px 0 0;color:var(--mute);font-size:14px}.next b{font:700 16px 'Pixelify Sans',monospace;color:var(--stone);font-variant-numeric:tabular-nums}
+.next{margin:4px 0 0;color:var(--mute);font-size:14px}.next b{font:700 16px Fredoka,Nunito,sans-serif;color:var(--stone);font-variant-numeric:tabular-nums}
 .tut{text-align:left}.tut h2{margin-top:10px}.tstep{display:flex;gap:6px;margin-bottom:14px}.tstep i{height:5px;flex:1;border-radius:3px;background:rgba(255,255,255,.12)}.tstep i.on{background:var(--pink)}
 #sheet .box{animation:rise2 .35s cubic-bezier(.2,.8,.3,1)}
 .btn,.btn:focus{-webkit-tap-highlight-color:transparent}
@@ -183,7 +183,7 @@ body.gora .banner.epic{text-shadow:0 0 30px #f3c34a,0 0 60px #fff3c4}
 .wcard:active{transform:scale(.97)}
 .wcard[aria-pressed=true]{border-color:var(--pink);box-shadow:0 0 34px -10px var(--pink);background:rgba(255,255,255,.08)}
 .wcard svg{position:absolute;right:-4px;bottom:-4px;opacity:.85;pointer-events:none}
-.wcard b{display:block;font:700 16px/1.2 'Pixelify Sans',monospace;position:relative}
+.wcard b{display:block;font:700 16px/1.2 Fredoka,Nunito,sans-serif;position:relative}
 .wcard span{position:relative;display:block;font-size:13px;color:var(--mute);max-width:68%;margin-top:4px;line-height:1.35}
 .combo{display:inline-flex;align-items:center;gap:4px;padding:2px 10px;border-radius:20px;background:linear-gradient(90deg,#ff7a3d,#ffcf4a);color:#2a1100;font-weight:700;font-size:13px;animation:pulse 1.2s ease-in-out infinite}@keyframes pulse{50%{transform:scale(1.08)}}
 .trip{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
@@ -193,13 +193,12 @@ body.gora .banner.epic{text-shadow:0 0 30px #f3c34a,0 0 60px #fff3c4}
 .summit{margin:10px 0;padding:12px 14px;border-radius:14px;background:linear-gradient(120deg,rgba(243,195,74,.25),rgba(255,255,255,.06));border:1px solid rgba(243,195,74,.5);font-weight:600}
 .reveal-sq{display:inline-block;animation:flip .6s cubic-bezier(.3,1.4,.5,1) both}@keyframes flip{from{transform:rotateY(90deg) scale(.6)}}
 /* ---- arcade look ---- */
-canvas.pix,#fx{image-rendering:pixelated;image-rendering:crisp-edges}
-#olm{width:138px!important;height:60px!important;margin:-30px 0 0 -69px!important;filter:drop-shadow(3px 3px 0 rgba(0,0,0,.45))!important}#olm.goat{width:126px!important;height:114px!important;margin:-90px 0 0 -63px!important}#olm.goat img{animation:none}
-.gem{image-rendering:pixelated}
-.wcard img.wart{position:absolute;right:0;bottom:0;width:128px;height:88px;image-rendering:pixelated;opacity:.95;pointer-events:none;border-radius:0 0 4px 0}
+#olm{width:140px!important;height:58px!important;margin:-29px 0 0 -70px!important;filter:drop-shadow(3px 3px 0 rgba(0,0,0,.45))!important}#olm.goat{width:126px!important;height:114px!important;margin:-90px 0 0 -63px!important}#olm.goat img{animation:none}
+.gem{flex:none}
+.wcard img.wart{position:absolute;right:0;bottom:0;width:120px;height:82px;opacity:.95;pointer-events:none;border-radius:0 0 4px 0}
 @media(max-width:520px){.wcard img.wart{position:static;display:block;width:100%;height:auto;aspect-ratio:64/44;margin-top:8px;opacity:1;border-radius:4px}}
-h1,h2,.big,#hud b,.tier strong,.tier .pts,.secs,.banner,.burst,.stats b,.lb b,.wcard b,.ladder b,.next b,.narrow b{font-family:'Pixelify Sans',monospace;letter-spacing:.5px}
-h1{font-size:30px;text-shadow:3px 3px 0 #000}@media(max-width:899px){h1{font-size:23px}}
+h1,h2,.big,#hud b,.tier strong,.tier .pts,.secs,.banner,.burst,.stats b,.lb b,.wcard b,.ladder b,.next b,.narrow b{font-family:Fredoka,Nunito,sans-serif;letter-spacing:.5px}
+h1{font-size:28px;text-shadow:0 2px 0 rgba(0,0,0,.5)}@media(max-width:899px){h1{font-size:23px}}
 h2{text-shadow:2px 2px 0 rgba(0,0,0,.6);line-height:1.15}
 #hud b{text-shadow:4px 4px 0 rgba(0,0,0,.65);font-weight:700}
 .big{text-shadow:4px 4px 0 rgba(0,0,0,.55)}
@@ -208,14 +207,14 @@ body{font-weight:600}
 #panel{border-radius:10px!important;border:3px solid rgba(255,255,255,.14);box-shadow:0 0 0 3px #02060a,8px 8px 0 rgba(0,0,0,.45);backdrop-filter:none;-webkit-backdrop-filter:none;background:#0a1d22!important}
 body.gora #panel{background:#111d36!important}
 #sheet .box{border-radius:10px;border:3px solid rgba(255,255,255,.14);box-shadow:0 0 0 3px #02060a,8px 8px 0 rgba(0,0,0,.45)}
-.btn{border-radius:8px;border:2px solid rgba(255,255,255,.12);box-shadow:0 4px 0 rgba(0,0,0,.5);font-family:'Pixelify Sans',monospace;font-weight:600;letter-spacing:.3px;transition:transform .08s,box-shadow .08s}
+.btn{border-radius:8px;border:2px solid rgba(255,255,255,.12);box-shadow:0 4px 0 rgba(0,0,0,.5);font-family:Fredoka,Nunito,sans-serif;font-weight:600;letter-spacing:.3px;transition:transform .08s,box-shadow .08s}
 .btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.5)}
 .btn.main{box-shadow:0 4px 0 #b05a62;border-color:#ffd0d3}body.gora .btn.main{box-shadow:0 4px 0 #a2760f;border-color:#ffe39a}
 .btn.main:active{box-shadow:0 1px 0 #b05a62}body.gora .btn.main:active{box-shadow:0 1px 0 #a2760f}
 form input,.row input{border-radius:8px;border-width:3px;font-family:Nunito,sans-serif;font-weight:700}
 .timer{height:12px;border-radius:3px;border:2px solid rgba(255,255,255,.18);background:rgba(0,0,0,.35)}
-.timer b{background:repeating-linear-gradient(90deg,var(--pink) 0 10px,transparent 10px 13px)!important;border-radius:0}
-.timer.low b{background:repeating-linear-gradient(90deg,var(--red) 0 10px,transparent 10px 13px)!important}
+.timer b{border-radius:4px}
+
 .tier{border-radius:10px;border-width:2px;box-shadow:4px 4px 0 rgba(0,0,0,.4)!important}
 .tier .pts{text-shadow:2px 2px 0 rgba(0,0,0,.5)}
 .dots i{border-radius:2px}
@@ -228,10 +227,32 @@ form input,.row input{border-radius:8px;border-width:3px;font-family:Nunito,sans
 .banner.zone{text-shadow:3px 3px 0 #000!important}
 .burst{text-shadow:3px 3px 0 #000}
 header{background:none!important}
-#zone{font-family:'Pixelify Sans',monospace;font-size:16px;text-shadow:2px 2px 0 #000}
+#zone{font-family:Fredoka,Nunito,sans-serif;font-size:16px;text-shadow:2px 2px 0 #000}
 #hud span,#meter small{text-shadow:1px 1px 0 #000}
-#meter .tr{height:10px;border-radius:2px;border:2px solid rgba(0,0,0,.5)}#meter .tr i{border-radius:0;background:repeating-linear-gradient(90deg,var(--pink) 0 6px,transparent 6px 8px)}
+#meter .tr{height:10px;border-radius:2px;border:2px solid rgba(0,0,0,.5)}
 .summit{border-radius:8px;box-shadow:4px 4px 0 rgba(0,0,0,.35)}
+.sub{color:var(--mute);font-size:14px;margin:0 0 10px;line-height:1.35}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}.chips span{display:inline-flex;align-items:center;gap:4px;padding:3px 9px 3px 5px;border-radius:20px;background:rgba(255,255,255,.06);font-size:14px}
+.rules summary,.rowsd summary{font-size:14px;color:var(--mute);min-height:28px}.rules,.rowsd{border-top:0;padding-top:0;margin:0 0 10px}
+.lnk{background:none;border:0;color:var(--mute);text-decoration:underline;font-size:14px;cursor:pointer;padding:4px 6px;margin-left:auto;font-family:Nunito,sans-serif}
+.tries{align-items:center}
+.endtop{display:flex;align-items:flex-end;gap:12px;margin-top:8px}.endtop .big{line-height:1}.endtop .sub{margin:4px 0 0;font-size:15px;color:var(--stone);font-weight:700}
+h1,h2,.big,#hud b,.banner,.burst,.tier .pts,.secs{font-family:Fredoka,Nunito,sans-serif!important;letter-spacing:0!important}
+.btn{font-family:Fredoka,Nunito,sans-serif!important;font-weight:600}
+@media(max-width:899px){
+ h2{font-size:21px;margin:6px 0 2px}.meta{font-size:12px}.worlds{gap:8px;margin:8px 0}.wcard{min-height:0!important;padding:8px 10px!important}
+ .wcard b{font-size:14px}.wcard span{font-size:12px}.wcard img.wart{position:absolute!important;width:64px!important;height:44px!important;aspect-ratio:auto!important;margin:0!important;right:4px;bottom:4px;opacity:.95}
+ .wcard span{max-width:58%!important}
+ #panel{padding:12px 14px 16px!important;max-height:56vh}
+ .tier{padding:10px;margin:6px 0;gap:10px}.tier strong{font-size:17px}.tier span{font-size:13px}.tier .pts{font-size:22px}
+ .calc{margin:0 0 6px}.calc span{font-size:12px;padding:2px 8px}
+ .bars{margin:2px 0 8px}.bars div{font-size:12px;padding:2px 8px}
+ .timer{margin-bottom:8px}.hint{min-height:0;margin-top:4px;font-size:13px}
+ .big{font-size:46px!important}.share{padding:8px;margin:8px 0 2px}.share .sq{font-size:20px}
+ .trip span{font-size:12px;padding:2px 8px}
+ #hud b{font-size:28px!important}#hud span{font-size:12px}#meter{width:38vw}
+ .lb div{font-size:13px;padding:5px 8px}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -249,6 +270,7 @@ header{background:none!important}
 {
 const THEMES={
  jama:{id:"jama",title:"Brezno",noun:"spust",nounG:"spusta",nounPl:"spustov",verb:"Potopi",goBtn:"Začni spust",endBtn:"Na dno",introH:"Spusti se v brezno",hud:"globina",bestL:"najgloblje",
+  short:"Vpiši pravilen odgovor, ki se ga drugi ne spomnijo. Redkejši je, globlje greš.",
   miss:"Tega ni v jami. Poskusi znova, ura teče.",noMove:"Brez spusta, niz se prekine.",rareL:"Iz najglobljih plasti",narrowN:"Ozki rov",narrowIn:"V ozkem rovu",
   tiers:[{n:"Kapljica",p:10,c:"#9fd8db",d:"Odgovor, ki ga pozna vsak."},{n:"Kamenček",p:30,c:"#d6c9a2",d:"Znano, a ne prvo na misli."},{n:"Kapnik",p:60,c:"#f1e3c0",d:"Lepo, to ni vsakdanje."},{n:"Kristal",p:85,c:"#b9a3ff",d:"Redek odgovor iz globin."},{n:"Človeška ribica",p:100,c:"#ffadb1",d:"Ena v milijonu."}],
   zones:[[0,"Vhod v brezno"],[100,"Kapniška dvorana"],[250,"Podzemna reka"],[400,"Kristalna dvorana"],[600,"Dom človeške ribice"],[780,"Neznano dno"]],
@@ -257,15 +279,16 @@ const THEMES={
   key:"brezno3-",db:"v3-",stats:"brezno3-stats",seed:"",
   scoring:"Vsaka točka je 10 m globine, največ 7.000 m. <b>Niz:</b> zaporedni odgovori Kapnik ali redkejši dajo bonus +10, +20, +30 … točk, tako da lahko prideš do 9.100 m.",
   help2:"Kapljica je odgovor, ki ga pozna vsak (10 točk). Človeška ribica je odgovor, ki se ga skoraj nihče ne spomni (100 točk). Vsaka točka je 10 m globine."},
- gora:{id:"gora",title:"Na Triglav",noun:"vzpon",nounG:"vzpona",nounPl:"vzponov",verb:"Plezaj",goBtn:"Začni vzpon",endBtn:"Na vrh",introH:"Prilezi na Triglav",hud:"nadmorska višina",bestL:"najviše",
-  miss:"Tega ni na zemljevidu. Poskusi znova, ura teče.",noMove:"Zlatorog stoji, niz se prekine.",rareL:"Najredkejši odgovori",narrowN:"Ozka polica",narrowIn:"Na ozki polici",
-  tiers:[{n:"Kamen",p:10,c:"#b3bec8",d:"Odgovor, ki ga pozna vsak."},{n:"Rušje",p:30,c:"#86c06c",d:"Znano, a ne prvo na misli."},{n:"Encijan",p:60,c:"#5b8cff",d:"Lepo, to ni vsakdanje."},{n:"Planika",p:85,c:"#f4efe0",d:"Redek kot planika v skali."},{n:"Zlatorog",p:100,c:"#f3c34a",d:"Legendarno. Skoraj nihče se ne spomni."}],
+ gora:{id:"gora",title:"Na Triglav",noun:"vzpon",nounG:"vzpona",nounPl:"vzponov",verb:"Plezaj",goBtn:"Začni vzpon",endBtn:"Na vrh",introH:"Kaj bi rekli vsi?",hud:"nadmorska višina",bestL:"najviše",
+  short:"Vpiši odgovor, ki bi ga rekla večina. Bolj očiten odgovor te dvigne višje.",
+  miss:"Tega ni na zemljevidu. Poskusi znova, ura teče.",noMove:"Zlatorog stoji, niz se prekine.",rareL:"Najpogostejši odgovori",narrowN:"Ozka polica",narrowIn:"Na ozki polici",common:true,
+  tiers:[{n:"Zlatorog",p:100,c:"#f3c34a",d:"To bi rekel skoraj vsak."},{n:"Planika",p:85,c:"#f4efe0",d:"Zelo pogost odgovor."},{n:"Encijan",p:60,c:"#5b8cff",d:"Kar pogost odgovor."},{n:"Rušje",p:30,c:"#86c06c",d:"Redkejši odgovor."},{n:"Kamen",p:10,c:"#b3bec8",d:"Na to se spomni malokdo."}],
   zones:[[0,"Vrata, Aljažev dom"],[100,"Pod severno steno"],[230,"Prag"],[410,"Nad rušjem"],[560,"Triglavski ledenik"],[680,"Kredarica"],[775,"Mali Triglav"],[840,"Vrh Triglava"]],
   ranks:[[0,"Nedeljski sprehajalec"],[150,"Planinec"],[300,"Gornik"],[450,"Alpinist"],[600,"Gorski vodnik"],[680,"Gost na Kredarici"],[840,"Krščen na Triglavu"]],
-  sq:["🪨","🌿","💙","🤍","⭐"],metres:p=>Math.min(2864,Math.round(1015+p*2.2)),inc:p=>Math.round(p*2.2),
-  key:"triglav1-",db:"g1-",stats:"triglav1-stats",seed:"triglav-",
-  scoring:"Začneš v Vratih na 1.015 m. Vsaka točka te dvigne za 2,2 m, vrh Triglava (2.864 m) je pri 840 točkah. <b>Niz:</b> zaporedni odgovori Encijan ali redkejši dajo bonus +10, +20, +30 … točk, brez niza vrha ne boš videl.",
-  help2:"Kamen je odgovor, ki ga pozna vsak (10 točk). Zlatorog je odgovor, ki se ga skoraj nihče ne spomni (100 točk). Vsaka točka te dvigne za 2,2 m proti vrhu Triglava."}
+  sq:["⭐","🤍","💙","🌿","🪨"],metres:p=>Math.min(2864,Math.round(1015+p*2.2)),inc:p=>Math.round(p*2.2),
+  key:"triglav2-",db:"g2-",stats:"triglav2-stats",seed:"triglav-",
+  scoring:"Začneš v Vratih na 1.015 m, vsaka točka je 2,2 m. Vrh (2.864 m) je pri 840 točkah. <b>Niz:</b> zaporedni odgovori Encijan ali pogostejši dajo +10, +20, +30 … točk.",
+  help2:"Tu je obratno kot v Breznu: Zlatorog (100 točk) je odgovor, ki bi ga rekel skoraj vsak, Kamen (10 točk) pa redek odgovor. Vsaka točka te dvigne za 2,2 m proti vrhu Triglava."}
 };
 let TH=THEMES[store0("brezno-world")==="gora"?"gora":"jama"],TIERS=TH.tiers,ZONES=TH.zones;
 function store0(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
@@ -309,7 +332,7 @@ async function initNet(){
     for(const c in v.u||{})(v.u[c]||[]).forEach(x=>{unk[c]=unk[c]||{};unk[c][x]=(unk[c][x]||0)+1})});
    NET.counts=counts;NET.unknown=unk;NET.learned=learned;NET.players=s.size;if(!s.metadata.fromCache){NET.mine=mine||{};NET.ready=true}
   },e=>{});
-  db.collection("scores").where("d","in",["v3-"+today,"v3-free","g1-"+today,"g1-free"]).onSnapshot(s=>{NET.scores=s.docs.map(d=>({id:d.id,...d.data()}));if(S&&S.phase==="end")drawBoard()},e=>{});
+  db.collection("scores").where("d","in",["v3-"+today,"v3-free","g2-"+today,"g2-free"]).onSnapshot(s=>{NET.scores=s.docs.map(d=>({id:d.id,...d.data()}));if(S&&S.phase==="end")drawBoard()},e=>{});
   if(S&&S.phase==="end")drawBoard();
  }catch(e){}
 }
@@ -332,7 +355,7 @@ function layout(){
  if(kb||(W===lastW&&Math.abs(H-lastH)<lastH*.15&&lastH)){lastH=H;return}lastW=W;lastH=H;
  const desk=W>=900;visW=desk?W-Math.min(540,W*.46)-40:W;
  olmX=visW*.5;olmY=TH.id==="gora"?(desk?H*.6:Math.max(H*.355,205)):(desk?H*.40:Math.max(H*.31,170));PXM=Math.max(6,H/100);$("olm").style.left=olmX+"px";
- const c=$("fx");c.width=Math.ceil(W/2);c.height=Math.ceil(H/2);c.style.width=W+"px";c.style.height=H+"px";
+ const c=$("fx");c.width=W*devicePixelRatio;c.height=H*devicePixelRatio;c.style.width=W+"px";c.style.height=H+"px";
  drawWorld();if(!diving)camM=S?depth():0;place();
 }
 function drawWorld(){if(TH.id==="gora")drawMountain();else drawCave()}
@@ -350,8 +373,8 @@ function drawCave(){
   else{const col=m>600?"#ffadb1":"#b9a3ff",s=len*.5;deco+=`<path d="M${x} ${y-s}L${x+s*.35} ${y}L${x} ${y+s*.7}L${x-s*.35} ${y}Z" fill="${col}" opacity="${(.4+r()*.4).toFixed(2)}"/><path d="M${x} ${y-s}L${x+s*.12} ${y}L${x} ${y+s*.7}Z" fill="#fff" opacity=".35"/><circle cx="${x}" cy="${y}" r="${Math.min(26,s*.9)}" fill="${col}" opacity=".07"/>`}}
  for(let i=0;i<40;i++){const y=(600+r()*350)*PXM+y0,x=cx+(r()-.5)*visW*.5;deco+=`<circle cx="${x}" cy="${y}" r="${2+r()*3}" fill="#ffadb1" opacity=".45"/>`}
  const ry=250*PXM+y0;
- let marks="";for(let m=50;m<=MAXD;m+=50){const yy=m*PXM+y0,xr=cx+half(yy),big=m%100===0;marks+=`<line x1="${xr-(big?16:8)}" x2="${xr}" y1="${yy}" y2="${yy}" stroke="#9fb7b3" opacity=".5"/>${big?`<text x="${xr-22}" y="${yy+4}" text-anchor="end" fill="#9fb7b3" font-size="13" font-family="Inter" opacity=".75">${(m*10).toLocaleString("sl-SI")} m</text>`:""}`}
- const zl=ZONES.slice(1).map(([m,n])=>`<text x="${cx}" y="${m*PXM+y0-24}" text-anchor="middle" fill="#ecdfc2" font-size="${W<900?15:22}" font-family="Unbounded" font-weight="700" opacity="${W<900?.14:.22}">${n}</text>`).join("");
+ let marks="";for(let m=50;m<=MAXD;m+=50){const yy=m*PXM+y0,xr=cx+half(yy),big=m%100===0;marks+=`<line x1="${xr-(big?16:8)}" x2="${xr}" y1="${yy}" y2="${yy}" stroke="#9fb7b3" opacity=".5"/>${big?`<text x="${xr-22}" y="${yy+4}" text-anchor="end" fill="#9fb7b3" font-size="13" font-family="Nunito" opacity=".75">${(m*10).toLocaleString("sl-SI")} m</text>`:""}`}
+ const zl=ZONES.slice(1).map(([m,n])=>`<text x="${cx}" y="${m*PXM+y0-24}" text-anchor="middle" fill="#ecdfc2" font-size="${W<900?15:22}" font-family="Fredoka" font-weight="700" opacity="${W<900?.14:.22}">${n}</text>`).join("");
  const hw=half(y0)+10,hills=`M0 ${y0-40} C ${W*.15} ${y0-130} ${W*.3} ${y0-60} ${W*.45} ${y0-100} S ${W*.8} ${y0-160} ${W} ${y0-70} V ${y0} H0Z`;
  const hills2=`M0 ${y0-90} C ${W*.2} ${y0-170} ${W*.4} ${y0-120} ${W*.6} ${y0-180} S ${W*.9} ${y0-140} ${W} ${y0-190} V ${y0} H0Z`;
  const stars=Array.from({length:90},()=>`<circle cx="${(r()*W).toFixed(0)}" cy="${(r()*(y0-180)).toFixed(0)}" r="${(r()*1.4+.3).toFixed(1)}" fill="#fff" opacity="${(r()*.6+.2).toFixed(2)}"/>`).join("");
@@ -363,7 +386,7 @@ function drawCave(){
  <rect y="${y0-10}" width="${W}" height="${wh-y0+10}" fill="url(#sh)"/>${rays}<rect class="river" y="${ry-90}" width="${W}" height="180" fill="url(#riv)"/>
  <path class="river" d="M0 ${ry} Q ${W/4} ${ry-12} ${W/2} ${ry} T ${W} ${ry}" stroke="#8fe8ef" stroke-opacity=".45" fill="none" stroke-width="2"/>
  <path d="${L}" fill="url(#rock)"/><path d="${R}" fill="url(#rock2)"/><path d="${L2}" fill="#02060a" opacity=".55"/><path d="${R2}" fill="#02060a" opacity=".55"/>${deco}${marks}${zl}
- <path d="${ground}" fill="#1f3f3a"/><path d="M0 ${y0-28} Q ${W*.2} ${y0-40} ${cx-hw-30} ${y0-26}M${W} ${y0-30} Q ${W*.8} ${y0-44} ${cx+hw+30} ${y0-24}" stroke="#4f7f5a" stroke-width="4" fill="none"/><text x="${cx}" y="${y0-70}" text-anchor="middle" fill="#ecdfc2" font-size="15" font-family="Unbounded" opacity=".6">Kraški svet</text></svg>`,wh);
+ <path d="${ground}" fill="#1f3f3a"/><path d="M0 ${y0-28} Q ${W*.2} ${y0-40} ${cx-hw-30} ${y0-26}M${W} ${y0-30} Q ${W*.8} ${y0-44} ${cx+hw+30} ${y0-24}" stroke="#4f7f5a" stroke-width="4" fill="none"/><text x="${cx}" y="${y0-70}" text-anchor="middle" fill="#ecdfc2" font-size="15" font-family="Fredoka" opacity=".6">Kraški svet</text></svg>`,wh);
 }
 
 /* ---------- mountain scene: Triglav from Vrata ---------- */
@@ -397,12 +420,12 @@ function drawMountain(){
  let cab="";for(let m=700;m<PK;m+=2)cab+=(m===700?"M":"L")+`${(cx+trailX(m)+9).toFixed(1)} ${(Y(m)-6).toFixed(1)} `;
  let pegs="";for(let m=702;m<PK;m+=10)pegs+=`<line x1="${cx+trailX(m)+9}" y1="${Y(m)-6}" x2="${cx+trailX(m)+9}" y2="${Y(m)+4}" stroke="#7d868d" stroke-width="2"/>`;
  const hx=cx-Math.min(150,visW*.32),hy=Y(-22);
- const house=(x,y,w,h,label)=>`<g><rect x="${x-w/2}" y="${y-h}" width="${w}" height="${h}" fill="#ece3cf" stroke="#8a7c62"/><path d="M${x-w/2-6} ${y-h}L${x} ${y-h-h*.75}L${x+w/2+6} ${y-h}Z" fill="#b8382d"/>${Array.from({length:Math.floor(w/16)},(_,k)=>`<rect x="${x-w/2+6+k*16}" y="${y-h*.62}" width="7" height="8" fill="#ffd98a" opacity=".85"/>`).join("")}<text x="${x}" y="${y+16}" text-anchor="middle" fill="#f6f1e3" font-size="12" font-family="Inter" font-weight="600" opacity=".85">${label}</text></g>`;
+ const house=(x,y,w,h,label)=>`<g><rect x="${x-w/2}" y="${y-h}" width="${w}" height="${h}" fill="#ece3cf" stroke="#8a7c62"/><path d="M${x-w/2-6} ${y-h}L${x} ${y-h-h*.75}L${x+w/2+6} ${y-h}Z" fill="#b8382d"/>${Array.from({length:Math.floor(w/16)},(_,k)=>`<rect x="${x-w/2+6+k*16}" y="${y-h*.62}" width="7" height="8" fill="#ffd98a" opacity=".85"/>`).join("")}<text x="${x}" y="${y+16}" text-anchor="middle" fill="#f6f1e3" font-size="12" font-family="Nunito" font-weight="600" opacity=".85">${label}</text></g>`;
  const kx=cx+Math.min(115,visW*.28),ky=Y(678);
  const kred=house(kx,ky,84*sc,24*sc,"Triglavski dom na Kredarici")+`<rect x="${kx-70*sc}" y="${ky-30*sc}" width="16" height="${30*sc}" fill="#ece3cf" stroke="#8a7c62"/><path d="M${kx-70*sc-3} ${ky-30*sc}L${kx-62*sc} ${ky-46*sc}L${kx-70*sc+19} ${ky-30*sc}Z" fill="#7a2b24"/>`+flag(kx+48*sc,ky-24*sc,30);
  const tower=`<g><circle cx="${peakX}" cy="${yp-30}" r="90" fill="#ffe08a" opacity=".12"/><rect x="${peakX-8}" y="${yp-44}" width="16" height="28" fill="#cbd2d8" stroke="#7f8a92"/><path d="M${peakX-10} ${yp-44}L${peakX} ${yp-58}L${peakX+10} ${yp-44}Z" fill="#9aa5ad"/><rect x="${peakX-3}" y="${yp-36}" width="6" height="8" fill="#39424a"/>${flag(peakX,yp-58,22)}</g>`;
- let marks="";const xr=Math.min(W-8,cx+visW*.47);for(let a=1100;a<=2800;a+=100){const m=(a-1015)/2.2,yy=Y(m),big=a%500===0||a===2800;marks+=`<line x1="${xr-(big?16:8)}" x2="${xr}" y1="${yy}" y2="${yy}" stroke="#dfe8f2" opacity=".45"/>${a%200===0||big?`<text x="${xr-22}" y="${yy+4}" text-anchor="end" fill="#dfe8f2" font-size="12" font-family="Inter" opacity=".7">${a.toLocaleString("sl-SI")} m</text>`:""}`}
- const zl=ZONES.slice(1,-1).map(([m,n])=>`<text x="${cx-Math.min(visW*.42,hw(m)*.8)}" y="${Y(m)+5}" fill="#f6f1e3" font-size="${W<900?13:18}" font-family="Unbounded" font-weight="700" opacity="${W<900?.22:.3}">${n}</text>`).join("");
+ let marks="";const xr=Math.min(W-8,cx+visW*.47);for(let a=1100;a<=2800;a+=100){const m=(a-1015)/2.2,yy=Y(m),big=a%500===0||a===2800;marks+=`<line x1="${xr-(big?16:8)}" x2="${xr}" y1="${yy}" y2="${yy}" stroke="#dfe8f2" opacity=".45"/>${a%200===0||big?`<text x="${xr-22}" y="${yy+4}" text-anchor="end" fill="#dfe8f2" font-size="12" font-family="Nunito" opacity=".7">${a.toLocaleString("sl-SI")} m</text>`:""}`}
+ const zl=ZONES.slice(1,-1).map(([m,n])=>`<text x="${cx-Math.min(visW*.42,hw(m)*.8)}" y="${Y(m)+5}" fill="#f6f1e3" font-size="${W<900?13:18}" font-family="Fredoka" font-weight="700" opacity="${W<900?.22:.3}">${n}</text>`).join("");
  const cloud=(m,n,op,cls)=>{let c="";for(let i=0;i<n;i++){const x=r()*W,y=Y(m)+(r()-.5)*40*PXM/8,w=(60+r()*140)*sc;c+=`<g class="cloud ${r()<.5?"b":""}" style="animation-delay:-${(r()*20).toFixed(1)}s"><ellipse cx="${x}" cy="${y}" rx="${w}" ry="${w*.28}" fill="#fff" opacity="${op}"/><ellipse cx="${x+w*.3}" cy="${y-w*.15}" rx="${w*.5}" ry="${w*.25}" fill="#fff" opacity="${op}"/></g>`}return c};
  const stars=Array.from({length:110},()=>{const y=r()*Y(PK+60);return`<circle class="${r()<.25?"twk":""}" cx="${(r()*W).toFixed(0)}" cy="${y.toFixed(0)}" r="${(r()*1.4+.3).toFixed(1)}" fill="#fff" opacity="${(r()*.6+.25).toFixed(2)}"/>`}).join("");
  const birds=Array.from({length:5},(_,i)=>`<g transform="translate(${(cx+(r()-.2)*visW*.6).toFixed(0)} ${(Y(640+r()*120)).toFixed(0)})"><path class="bird" style="animation-delay:-${(r()).toFixed(2)}s" d="M-9 0Q-4 -6 0 0Q4 -6 9 0" stroke="#10151b" stroke-width="2.2" fill="none"/></g>`).join("");
@@ -420,8 +443,8 @@ function drawMountain(){
  <path d="${cab}" stroke="#dfe6eb" stroke-width="1.6" fill="none"/>${pegs}
  ${trees.map(t=>t[1]).join("")}
  ${house(hx,hy,70*sc,30*sc,"Aljažev dom v Vratih")}${kred}${tower}${birds}
- <text x="${peakX-20}" y="${yp-30}" text-anchor="end" fill="#fff6dc" font-size="${W<900?14:18}" font-family="Unbounded" font-weight="700">Triglav 2.864 m</text>
- <text x="${cx+trailX(775)-50}" y="${Y(775)+4}" text-anchor="end" fill="#f6f1e3" font-size="12" font-family="Inter" opacity=".7">Mali Triglav</text>
+ <text x="${peakX-20}" y="${yp-30}" text-anchor="end" fill="#fff6dc" font-size="${W<900?14:18}" font-family="Fredoka" font-weight="700">Triglav 2.864 m</text>
+ <text x="${cx+trailX(775)-50}" y="${Y(775)+4}" text-anchor="end" fill="#f6f1e3" font-size="12" font-family="Nunito" opacity=".7">Mali Triglav</text>
  ${marks}${zl}${cloud(300,9,.42)}${cloud(420,5,.3)}</svg>`,wh);
 }
 function flag(x,y,h){return`<line x1="${x}" y1="${y}" x2="${x}" y2="${y-h}" stroke="#d8dde1" stroke-width="2"/><g class="flag"><rect x="${x}" y="${y-h}" width="18" height="4" fill="#fff"/><rect x="${x}" y="${y-h+4}" width="18" height="4" fill="#1b55c4"/><rect x="${x}" y="${y-h+8}" width="18" height="4" fill="#e0262f"/></g>`}
@@ -435,19 +458,7 @@ setInterval(()=>{if(!OLMF)return;olmT++;const g=TH.id==="gora",im=$("olmImg");le
  if(g)f=diving?1+(olmT%2):0;else f=Math.floor(olmT/(diving?1:3))%2;
  const src=OLMF[f];if(im.getAttribute("src")!==src)im.src=src},110);
 let worldGen=0;const PXS=()=>W<600?2.5:3;
-function setWorldSVG(svg,wh){
- const gen=++worldGen,k=PXS(),texts=[];
- svg=svg.replace(/<text([^>]*)>([^<]*)<\/text>/g,(m,a,t)=>{const g=n=>{const r=a.match(new RegExp(" "+n+'="([^"]*)"'));return r?r[1]:null};texts.push({x:+g("x"),y:+g("y"),an:g("text-anchor")||"start",fill:g("fill")||"#fff",size:+(g("font-size")||14),op:+(g("opacity")||1),t});return""});
- svg=svg.replace("<svg ",'<svg xmlns="http://www.w3.org/2000/svg" ');
- const c=document.createElement("canvas");c.width=Math.ceil(W/k);c.height=Math.ceil(wh/k);c.style.width=W+"px";c.style.height=wh+"px";c.className="pix";
- const img=new Image();
- img.onload=async()=>{if(gen!==worldGen)return;try{await document.fonts.load('10px "Pixelify Sans"')}catch(e){}
-  const g=c.getContext("2d");g.imageSmoothingEnabled=false;g.drawImage(img,0,0,c.width,c.height);
-  for(const T of texts){const fs=Math.max(7,Math.round(T.size/k*1.15));g.font=`600 ${fs}px "Pixelify Sans",monospace`;g.textAlign=T.an==="middle"?"center":T.an==="end"?"right":"left";
-   g.globalAlpha=Math.min(1,T.op*1.5);g.fillStyle="rgba(0,0,0,.55)";g.fillText(T.t,T.x/k+1,T.y/k+1);g.fillStyle=T.fill;g.fillText(T.t,T.x/k,T.y/k)}
-  g.globalAlpha=1;$("world").replaceChildren(c)};
- img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
-}
+function setWorldSVG(svg,wh){worldGen++;$("world").innerHTML=svg}
 let shown=0,zoneShown="";
 function place(){
  const sx=shake?(Math.random()-.5)*shake:0,sy=shake?(Math.random()-.5)*shake:0;
@@ -468,17 +479,17 @@ function banner(t,kind,force){const b=document.createElement("div");b.className=
 // pts decide speed and length of the dive: more metres, longer and faster dive with more effects
 function dive(pts,ti){
  const from=camM,to=S?depth():from,dist=to-from;if(dist<=0){camera();return}
- const dur=Math.min(5200,1100+pts*26),t0=performance.now(),wind=220,epic=ti>=3;
+ const dur=Math.min(5200,1100+pts*26),t0=performance.now(),wind=220,q=Q(ti),epic=q>=3;
  diving=true;const up=TH.id==="gora";if(up){SFX.climb((dur+wind)/1000);$("olm").classList.add("walk")}else SFX.dive((dur+wind)/1000);
  if(epic){$("scene").classList.add("flash");setTimeout(()=>$("scene").classList.remove("flash"),700)}
- if(ti>=3){banner(TIERS[ti].n+"!","epic");setTimeout(()=>{sparks(TIERS[ti].c,ti===4?110:60);sparks("#ffffff",ti===4?50:25)},120)}
+ if(q>=3){banner(TIERS[ti].n+"!","epic");setTimeout(()=>{sparks(TIERS[ti].c,q===4?110:60);sparks("#ffffff",q===4?50:25)},120)}
  const pop=document.createElement("div");pop.className="burst";pop.textContent="+"+fmtI(pts);pop.style.left=olmX+"px";pop.style.top=olmY-70+"px";if(W>=900)document.body.appendChild(pop);setTimeout(()=>pop.remove(),1700);
  let lastM=from,lastT=t0;
  const step=t=>{const e=t-t0;let m;
   if(e<wind){m=from-Math.sin(e/wind*Math.PI)*(.6+pts/60);olmDy=(up?1:-1)*Math.sin(e/wind*Math.PI)*12}
   else{const k=Math.min(1,(e-wind)/dur),ease=k<.5?4*k*k*k:1-((-2*k+2)**3)/2;m=from+dist*ease+(k>.85?Math.sin((k-.85)/.15*Math.PI)*Math.min(8,dist*.05):0);olmDy=up?-Math.sin(k*Math.PI)*Math.min(H*.1,24+pts*.6)-Math.abs(Math.sin(e/85))*7*(1-k):Math.sin(k*Math.PI)*Math.min(H*.18,40+pts*1.2)}
   const dt=Math.max(1,t-lastT);vel=(m-lastM)/dt*1000*PXM/40;lastM=m;lastT=t;camM=m;
-  shake=epic&&e>wind?Math.sin(Math.min(1,(e-wind)/dur)*Math.PI)*(ti===4?9:5):0;
+  shake=epic&&e>wind?Math.sin(Math.min(1,(e-wind)/dur)*Math.PI)*(q===4?9:5):0;
   if(Math.random()<Math.min(.9,Math.abs(vel)/60))spawnBubble();
   place();
   if(e<wind+dur)requestAnimationFrame(step);else{diving=false;shake=0;vel=0;olmDy=0;camM=to;$("olm").classList.remove("walk");place()}};
@@ -492,7 +503,7 @@ function sparks(col,n){const x=olmPX(),y=olmY+olmDy;for(let i=0;i<n;i++){const a
 function spawnBubble(burst){if(TH.id==="gora"){const x=olmPX();B.push({x:x+(Math.random()-.5)*(burst?70:30),y:olmY+olmDy+26,r:1.5+Math.random()*(burst?4:2.5),vy:-(30+Math.random()*120),vx:(Math.random()-.5)*(burst?160:70),life:1,g:1,c:["#8e979e","#b9a98a","#6d767d"][Math.floor(Math.random()*3)]});return}B.push({x:olmX+(Math.random()-.5)*(burst?90:40),y:olmY+olmDy+(Math.random()-.5)*20,r:2+Math.random()*(burst?7:4),vy:-(40+Math.random()*80),vx:(Math.random()-.5)*(burst?120:40),life:1,c:['rgba(150,112,80,A)','rgba(205,180,140,A)','rgba(110,85,70,A)'][Math.floor(Math.random()*3)]})}
 let lastF=performance.now();
 function fx(t){const c=$("fx"),g=c.getContext("2d"),dpr=devicePixelRatio,dt=Math.min(.05,(t-lastF)/1000);lastF=t;
- g.setTransform(.5,0,0,.5,0,0);g.imageSmoothingEnabled=false;g.clearRect(0,0,W,H);
+ g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);
  const sv=vel,up=TH.id==="gora";
  if(up){for(const p of P){p.y+=(sv*.012*p.z+.0035*p.z)*dt*6;p.x+=(Math.sin(t/2200+p.z*9)*.0004+.0002)*p.z;if(p.y>1.05){p.y=-.05;p.x=Math.random()}if(p.x>1.02)p.x=-.02;
   const x=p.x*W,y=p.y*H,len=Math.min(140,Math.abs(sv)*p.z*1.4);g.fillStyle=g.strokeStyle=`rgba(255,255,255,${.25+.5*p.z})`;
@@ -514,8 +525,8 @@ function meterTicks(){const last=TH.id==="gora"?PK:910;$("mtr").innerHTML=`<i id
 const WICON={jama:`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 20V12a9 9 0 0 1 18 0v8"/><path d="M8 20v-5a4 4 0 0 1 8 0v5"/><path d="M11 9l1 3 1-3"/></svg>`,gora:`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 20L9.5 7l4 6 2.5-3.5L22 20Z"/><path d="M7.4 10.6l2.1 1.4 2-1.6"/></svg>`};
 function worldCard(id){const T=THEMES[id],done=store.get(T.key+today),pts=done&&done.res?done.res.reduce((s,x)=>s+((x&&x.pts)||0),0):null;
  const art=`<img class="wart" alt="" data-card="${id}">`;
- return`<button class="wcard" data-w="${id}" aria-pressed="${TH.id===id}"><b>${T.title}</b><span>${id==="jama"?"Spust v kraško podzemlje s človeško ribico":"Vzpon z Zlatorogom od Vrat do Aljaževega stolpa"}${pts!=null?`<br><em style="color:var(--stone);font-style:normal">Danes: ${T.metres(pts).toLocaleString("sl-SI")} m ✓</em>`:""}</span>${art}</button>`}
-function trip(d){const z=ZONES;return`<div class="trip">${z.map((x,k)=>`<span class="${d>=x[0]?"ok":""}" style="animation-delay:${.2+k*.08}s">${x[1]}</span>`).join("")}</div>${TH.id==="gora"&&d>=840?`<div class="summit">⛰️ Bil si na vrhu Triglava! Po stari navadi te zdaj čaka krst z vrvjo.</div>`:TH.id==="jama"&&d>=780?`<div class="summit">🦎 Prišel si do neznanega dna, kjer živi človeška ribica.</div>`:""}`}
+ return`<button class="wcard" data-w="${id}" aria-pressed="${TH.id===id}"><b>${T.title}</b><span>${id==="jama"?"Redki odgovori":"Pogosti odgovori"}${pts!=null?`<br><em style="color:var(--stone);font-style:normal">Danes: ${T.metres(pts).toLocaleString("sl-SI")} m ✓</em>`:""}</span>${art}</button>`}
+function trip(d){const z=ZONES.filter((x,k)=>d>=x[0]||(k>0&&d>=ZONES[k-1][0]));return`<div class="trip">${z.map((x,k)=>`<span class="${d>=x[0]?"ok":""}" style="animation-delay:${.2+k*.08}s">${x[1]}</span>`).join("")}</div>${TH.id==="gora"&&d>=840?`<div class="summit">⛰️ Bil si na vrhu Triglava! Po stari navadi te zdaj čaka krst z vrvjo.</div>`:TH.id==="jama"&&d>=780?`<div class="summit">🦎 Prišel si do neznanega dna, kjer živi človeška ribica.</div>`:""}`}
 function applyTheme(){document.body.classList.toggle("gora",TH.id==="gora");$("ttl").textContent=TH.title;document.title=TH.title==="Brezno"?"Brezno":"Na Triglav · Brezno";
  document.querySelectorAll(".vb").forEach(e=>e.textContent=" "+TH.noun);$("hudl").textContent=TH.hud;
  const o=$("olm");OLMF=BREZNO_SPR.frames(TH.id==="gora"?"goat":"olm");$("olmImg").src=OLMF[0];o.classList.toggle("goat",TH.id==="gora");if(TH.id!=="gora")o.style.left=olmX+"px";
@@ -546,6 +557,7 @@ function soundBtn(){const b=$("bSound");b.setAttribute("aria-pressed",AU.on);b.s
 let S=null,timerId=null;
 let KEY,DK,FK;const setKeys=()=>{KEY=TH.key+today;DK=TH.db+today;FK=TH.db+"free"};setKeys();
 const fmt=p=>TH.metres(p).toLocaleString("sl-SI")+" m",fmtI=p=>TH.inc(p).toLocaleString("sl-SI")+" m";
+const Q=ti=>ti<0?-1:TH.common?4-ti:ti;
 const rankOf=p=>TH.ranks.filter(r=>p>=r[0]).pop()[1];
 function depth(){return S.res.reduce((s,x)=>s+((x&&x.pts)||0),0)}
 function narrowPick(r,cats){ // one question per run where the answer must start with a given letter
@@ -561,8 +573,8 @@ function newGame(mode){
  boardTab=null;render();camera();
 }
 const isNarrow=i=>S.narrow&&S.narrow.qi===i;
-function comboBefore(i){let n=0;for(let k=i-1;k>=0;k--){if(S.res[k]&&S.res[k].ti>=2)n++;else break}return n}
-const ICONS={jama:["drop","pebble","stal","crystal","olmi"],gora:["rock","pine","gentian","edel","horn"]};
+function comboBefore(i){let n=0;for(let k=i-1;k>=0;k--){if(S.res[k]&&Q(S.res[k].ti)>=2)n++;else break}return n}
+const ICONS={jama:["drop","pebble","stal","crystal","olmi"],gora:["horn","edel","gentian","pine","rock"]};
 function gem(c,sz=46){const ti=TIERS.findIndex(t=>t.c===c),n=ti>=0?ICONS[TH.id][ti]:"miss";return`<img class="gem" width="${sz}" height="${sz}" alt="" src="${BREZNO_SPR.icon(n)}">`}
 function dots(){return`<div class="dots">${S.cats.map((_,k)=>{const r=S.res[k];return`<i class="${k===S.i&&S.phase!=="end"?"on":""} ${isNarrow(k)?"nar":""}" style="${r?`background:${r.ti>=0?TIERS[r.ti].c:"#5a2a30"}`:""}"></i>`}).join("")}</div>`}
 const label=()=>S.mode==="daily"?`Dnevni ${TH.noun} · ${today.split("-").reverse().join(". ")}`:`Prosti ${TH.noun}`;
@@ -572,20 +584,19 @@ function render(){
  const p=$("panel");p.scrollTop=0;
  if(S.phase==="intro"){
   p.innerHTML=`<div class="meta"><span>${label()}</span>${dots()}</div><div class="worlds">${worldCard("jama")}${worldCard("gora")}</div><h2>${TH.introH}</h2>
-  <p class="rule">Sedem kategorij, za vsako ${SECS} sekund. Vpiši pravilen odgovor, ki se ga drugi ne spomnijo. Če igra odgovora ne pozna, poskusiš znova, a ura teče naprej.${S.mode==="daily"?` Dnevni ${TH.noun} lahko odigraš enkrat na dan.`:""}</p>
-  <div class="ladder">${TIERS.map(t=>`<div>${gem(t.c,26)}<b style="color:${t.c}">${t.n}</b><span>${t.p} točk · ${t.d}</span></div>`).join("")}</div>
-  <p class="note">${TH.scoring} <b>${TH.narrowN}:</b> pri enem vprašanju se mora odgovor začeti na dano črko. Lahko tudi preskočiš, a dobiš 0 točk.</p>
+  <p class="rule">${TH.short}</p>
+  <div class="chips">${[...TIERS].sort((a,b)=>b.p-a.p).map(t=>`<span title="${t.n}: ${t.d}">${gem(t.c,22)}<b>${t.p}</b></span>`).join("")}</div>
+  <details class="rules"><summary>Pravila</summary><p class="note">7 kategorij, ${SECS} s za vsako. Napačen odgovor lahko popraviš, ura teče naprej. ${TIERS.map(t=>`<b>${t.n}</b> ${t.p}`).join(" · ")}. ${TH.scoring} <b>${TH.narrowN}:</b> pri enem vprašanju se odgovor začne na dano črko.${S.mode==="daily"?` Dnevni ${TH.noun} je enkrat na dan.`:""}</p></details>
   <div class="row"><button class="btn main" id="go">${TH.goBtn}</button></div>`;
   $("go").addEventListener("click",()=>{SFX.click();S.phase="ask";S.left=SECS;S.tries=[];render()});
   p.querySelectorAll(".wcard").forEach(b=>b.addEventListener("click",()=>{SFX.click();setWorld(b.dataset.w)}));
   p.querySelectorAll("img.wart").forEach(im=>BREZNO_SPR.card(im.dataset.card).then(u=>im.src=u));
  } else if(S.phase==="ask"){
   const c=CATS[S.cats[S.i]],cb=comboBefore(S.i),nar=isNarrow(S.i);
-  p.innerHTML=`<div class="meta"><span>${label()} · ${S.i+1}/7 ${cb>0?`<span class="combo">🔥 niz ${cb}</span>`:""}</span>${dots()}</div>${nar?`<div class="narrow">${TH.narrowN}: odgovor se mora začeti na črko <b>${S.narrow.letter.toUpperCase()}</b></div>`:""}<h2>${esc(c.q)}</h2><p class="rule">${esc(c.r)}</p>
+  p.innerHTML=`<div class="meta"><span>${label()} · ${S.i+1}/7 ${cb>0?`<span class="combo">🔥 niz ${cb}</span>`:""}</span>${dots()}</div>${nar?`<div class="narrow">${TH.narrowN}: odgovor se mora začeti na črko <b>${S.narrow.letter.toUpperCase()}</b></div>`:""}<h2>${esc(c.q)}</h2><p class="sub">${esc(c.r)}</p>
   <div class="timer" id="tm"><b id="bar"></b></div>
   <form id="f" autocomplete="off"><input id="a" aria-label="Tvoj odgovor" placeholder="${nar?S.narrow.letter.toUpperCase()+"…":"Vpiši odgovor…"}" enterkeyhint="go" autocapitalize="off" spellcheck="false"><span class="secs" id="secs">${Math.ceil(S.left)}</span><button class="btn main">${TH.verb}</button></form>
-  <div class="hint" id="hint">${cb>0?`Niz ${cb}: redek odgovor zdaj prinese še +${cb*10} točk`:""}</div><div class="tries" id="tries">${S.tries.map(t=>`<span>${esc(t)}</span>`).join("")}</div>
-  <div class="row"><button class="btn sm" id="pass" type="button">Preskoči</button></div>`;
+  <div class="hint" id="hint">${cb>0?`Niz ${cb}: še +${cb*10} točk`:""}</div><div class="tries" id="tries">${S.tries.map(t=>`<span>${esc(t)}</span>`).join("")}<button class="lnk" id="pass" type="button">Preskoči</button></div>`;
   const inp=$("a");inp.focus();
   $("f").addEventListener("submit",e=>{e.preventDefault();if(!S.checking)attempt(inp,false)});
   $("pass").addEventListener("click",()=>finish(null,true));
@@ -595,16 +606,16 @@ function render(){
   tick();timerId=setInterval(tick,200);
  } else if(S.phase==="reveal"){
   const ci=S.cats[S.i],r=S.res[S.i],cid=CATS[ci].id,T=r.ti>=0?TIERS[r.ti]:null;
-  const rare=[4,3].flatMap(t=>ANS[ci][t].map(a=>a.show)).sort(()=>Math.random()-.5).slice(0,5);
+  const rare=(TH.common?[0,1]:[4,3]).flatMap(t=>ANS[ci][t].map(a=>a.show)).sort(()=>Math.random()-.5).slice(0,5);
   const cm=NET.counts[cid]||{},tot=catTotal(cid);
   const top=Object.entries(cm).sort((a,b)=>b[1]-a[1]).slice(0,5);
   const nameOf=k=>{for(const row of ANS[ci])for(const a of row)if(a.id===k)return a.show;return k};
   p.innerHTML=`<div class="meta"><span>${label()} · ${S.i+1}/7</span>${dots()}</div><h2>${esc(CATS[ci].q)}</h2>
-  <div class="tier ${T?"":"shake"} ${r.ti===4?"top":""}" style="--tc:${T?T.c:"#ec5563"}">${gem(T?T.c:"#5a2a30")}<div><strong>${T?esc(r.show):r.pass?"Preskočeno":"Čas je potekel"}</strong><span>${T?`${T.n}${r.src==="data"?" (po odgovorih igralcev)":r.src==="ai"?" · preveril Claude":""}`:TH.noMove}</span></div><span class="pts">+${fmtI(r.pts||0)}</span></div>
+  <div class="tier ${T?"":"shake"} ${Q(r.ti)===4?"top":""}" style="--tc:${T?T.c:"#ec5563"}">${gem(T?T.c:"#5a2a30")}<div><strong>${T?esc(r.show):r.pass?"Preskočeno":"Čas je potekel"}</strong><span>${T?`${T.n}${r.src==="data"?" (po odgovorih igralcev)":r.src==="ai"?" · preveril Claude":""}`:TH.noMove}</span></div><span class="pts">+${fmtI(r.pts||0)}</span></div>
   ${T?`<div class="calc"><span>${esc(T.n)} <b>${r.base} točk</b></span>${r.bonus?`<span>niz <b>+${r.bonus}</b></span>`:""}<span>skupaj <b>${fmt(depth())}</b></span></div>`:""}
-  ${r.share!=null&&tot?`<p class="note">Enako je odgovorilo ${Math.round(r.share*100)} % igralcev (${tot} odgovorov doslej).</p>`:""}
-  ${top.length?`<p class="note">Najpogostejši odgovori igralcev:</p><div class="bars">${top.map(([k,n])=>`<div class="${r.id===k?"me":""}"><i style="width:${(n/top[0][1]*100).toFixed(0)}%"></i><span>${esc(nameOf(k))}</span><span>${Math.round(n/tot*100)} %</span></div>`).join("")}</div>`:""}
-  <p class="rule">${TH.rareL}: <b>${rare.map(esc).join(", ")}</b></p>
+  ${r.share!=null&&tot?`<p class="note">Enako je odgovorilo ${Math.round(r.share*100)} % igralcev.</p>`:""}
+  ${top.length>=3?`<div class="bars">${top.slice(0,3).map(([k,n])=>`<div class="${r.id===k?"me":""}"><i style="width:${(n/top[0][1]*100).toFixed(0)}%"></i><span>${esc(nameOf(k))}</span><span>${Math.round(n/tot*100)} %</span></div>`).join("")}</div>`:""}
+  <p class="sub">${TH.rareL}: ${rare.slice(0,4).map(esc).join(", ")}</p>
   <div class="row"><button class="btn main" id="nx">${S.i<6?"Naprej":TH.endBtn}</button></div>`;
   $("nx").addEventListener("click",()=>{SFX.click();next()});setTimeout(()=>$("nx")&&$("nx").focus(),50);
   const pe=p.querySelector(".tier .pts"),tgt=TH.inc(r.pts||0),t0=performance.now();if(pe&&tgt){const f=t=>{const k=Math.min(1,(t-t0)/900);pe.textContent="+"+Math.round(tgt*(1-(1-k)**3)).toLocaleString("sl-SI")+" m";if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
@@ -644,11 +655,11 @@ function finish(b,pass){
  clearInterval(timerId);const ci=S.cats[S.i],cid=CATS[ci].id;
  if(b){
   const dt=dataTier(cid,b.a.id),ti=dt?dt.ti:b.ti,tot=catTotal(cid);
-  const base=TIERS[ti].p,bonus=ti>=2?comboBefore(S.i)*10:0,pts=base+bonus;
+  const base=TIERS[ti].p,bonus=Q(ti)>=2?comboBefore(S.i)*10:0,pts=base+bonus;
   S.res[S.i]={ti,show:b.a.show,id:b.a.id,pts,base,bonus,src:dt?"data":b.ai||b.learned?"ai":"list",share:tot?((NET.counts[cid]||{})[b.a.id]||0)/tot:null};
   recordAnswer(cid,b.a.id);
  } else S.res[S.i]={ti:-1,pts:0,pass:!!pass};
- S.phase="reveal";render();if(b){SFX.right(S.res[S.i].ti);dive(S.res[S.i].pts,S.res[S.i].ti)}else SFX.miss();
+ S.phase="reveal";render();if(b){SFX.right(Q(S.res[S.i].ti));dive(S.res[S.i].pts,S.res[S.i].ti)}else SFX.miss();
 }
 function next(){
  S.checking=false;S.i++;S.left=SECS;S.tries=[];
@@ -659,11 +670,10 @@ function addStats(){const st=store.get(TH.stats)||{plays:0,best:0,sum:0,days:[]}
 const grid=()=>S.res.map(r=>r&&r.ti>=0?TH.sq[r.ti]:"⬛").join("");
 function endScreen(){
  const d=depth(),p=$("panel");
- p.innerHTML=`<div class="meta"><span>${label()}</span>${dots()}</div><p class="rule" style="margin:14px 0 0">Tvoj naziv</p><h2 style="margin-top:2px">${rankOf(d)}</h2>
- <div class="big" id="bigN">${fmt(0)}</div><p class="note">${d} točk od največ 910</p>${trip(d)}
- <div class="rows">${S.res.map((r,k)=>{const T=r&&r.ti>=0?TIERS[r.ti]:null;return`<div><span class="dot" style="background:${T?T.c:"#5a2a30"}"></span><span>${esc(CATS[S.cats[k]].q)}: <b>${T?esc(r.show):r&&r.pass?"preskočeno":"—"}</b> <em>${T?T.n:""}${r&&r.bonus?` · niz +${r.bonus}`:""}</em></span><b>${fmtI((r&&r.pts)||0)}</b></div>`}).join("")}</div>
+ p.innerHTML=`<div class="meta"><span>${label()}</span>${dots()}</div><div class="endtop"><div><div class="big" id="bigN">${fmt(0)}</div><p class="sub">${rankOf(d)} · ${d} točk</p></div></div>${trip(d)}
+ <details class="rowsd"><summary>Tvoji odgovori</summary><div class="rows">${S.res.map((r,k)=>{const T=r&&r.ti>=0?TIERS[r.ti]:null;return`<div><span class="dot" style="background:${T?T.c:"#5a2a30"}"></span><span>${esc(CATS[S.cats[k]].q)}: <b>${T?esc(r.show):r&&r.pass?"preskočeno":"—"}</b> <em>${T?T.n:""}${r&&r.bonus?` · niz +${r.bonus}`:""}</em></span><b>${fmtI((r&&r.pts)||0)}</b></div>`}).join("")}</div></details>
  <div class="share"><div class="sq">${S.res.map((r,k)=>`<span class="reveal-sq" style="animation-delay:${.3+k*.12}s">${r&&r.ti>=0?TH.sq[r.ti]:"⬛"}</span>`).join("")}</div><button class="btn main" id="cp">Deli rezultat</button></div><p class="note" id="cpn"></p><p class="next">Nov dnevni ${TH.noun} čez <b id="cd">--:--:--</b></p>
- <h2 style="font-size:22px">Lestvica</h2>
+ <h2 style="font-size:20px;margin-top:10px">Lestvica</h2>
  <div id="lbWrap"></div>
  <div class="row"><button class="btn" id="again">${S.mode==="daily"?`Prosti ${TH.noun}`:`Nov ${TH.noun}`}</button><button class="btn" id="other">${TH.id==="jama"?"Poskusi še Triglav":"Poskusi še Brezno"}</button></div>
  <details class="all"><summary>Vsi pravilni odgovori teh kategorij</summary>${S.cats.map(ci=>`<p><b>${esc(CATS[ci].q)}</b><br>${ANS[ci].map((row,ti)=>`<span style="color:${TIERS[ti].c}">${TIERS[ti].n}:</span> ${row.map(a=>esc(a.show)).join(", ")}`).join("<br>")}</p>`).join("")}</details>`;
@@ -708,10 +718,10 @@ $("bStats").addEventListener("click",()=>{
  openSheet(html);
 });
 const HELP=()=>[
- [`Sedem vprašanj, en ${TH.noun}`,`Vsak dan dobiš sedem kategorij, enake za vse igralce. Za vsako imaš 25 sekund. Vpiši odgovor in pritisni ${TH.verb} ali Enter. Izbereš lahko dva svetova: Brezno (spust v kraško podzemlje) ali Na Triglav (vzpon z Zlatorogom).`],
+ [`Sedem vprašanj, en ${TH.noun}`,`Vsak dan dobiš sedem kategorij, enake za vse igralce. Za vsako imaš 25 sekund. Vpiši odgovor in pritisni ${TH.verb} ali Enter. Izbereš lahko dva svetova: Brezno, kjer štejejo redki odgovori, ali Na Triglav, kjer štejejo pogosti.`],
  ["Redkost je vse","Pravilni odgovori so razdeljeni na pet plasti. "+TH.help2],
  ["Zgrešiš? Poskusi znova","Če igra odgovora ne pozna, ga prečrta in poskusiš znova, ura pa teče naprej. Lahko tudi preskočiš, a dobiš 0 točk. Šumniki in drobne tipkarske napake niso problem."],
- [`Niz in ${TH.narrowN.toLowerCase()}`,`Zaporedni odgovori ${TIERS[2].n} ali redkejši dajo bonus +10, +20, +30 točk. Pri enem vprašanju je ${TH.narrowN.toLowerCase()}: odgovor se mora začeti na dano črko. Na koncu dobiš naziv in se vpišeš na lestvico.`]];
+ [`Niz in ${TH.narrowN.toLowerCase()}`,`Zaporedni odgovori ${TIERS[2].n} ali ${TH.common?"pogostejši":"redkejši"} dajo bonus +10, +20, +30 točk. Pri enem vprašanju je ${TH.narrowN.toLowerCase()}: odgovor se mora začeti na dano črko. Na koncu dobiš naziv in se vpišeš na lestvico.`]];
 function help(i=0){const H=HELP(),[t,d]=H[i];openSheet(`<div class="tut"><div class="tstep">${H.map((_,k)=>`<i class="${k===i?"on":""}"></i>`).join("")}</div>${gem(TIERS[Math.min(4,i+1)].c,54)}<h2>${t}</h2><p class="rule">${d}</p>${i===1?`<div class="ladder">${TIERS.map(x=>`<div>${gem(x.c,22)}<b style="color:${x.c}">${x.n}</b><span>${x.p} točk</span></div>`).join("")}</div>`:""}<div class="row">${i>0?`<button class="btn" id="tPrev">Nazaj</button>`:""}<button class="btn main" id="tNext">${i<H.length-1?"Naprej":"Gremo"}</button></div></div>`,true);
  $("tNext").addEventListener("click",()=>{SFX.click();if(i<H.length-1)help(i+1);else{$("sheet").classList.remove("open");store.set("brezno-seen",1)}});if($("tPrev"))$("tPrev").addEventListener("click",()=>help(i-1));$("tNext").focus()}
 $("bHelp").addEventListener("click",()=>{actx();help(0)});
