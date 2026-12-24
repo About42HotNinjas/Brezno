@@ -611,7 +611,7 @@ function render(){
   const top=Object.entries(cm).sort((a,b)=>b[1]-a[1]).slice(0,5);
   const nameOf=k=>{for(const row of ANS[ci])for(const a of row)if(a.id===k)return a.show;return k};
   p.innerHTML=`<div class="meta"><span>${label()} · ${S.i+1}/7</span>${dots()}</div><h2>${esc(CATS[ci].q)}</h2>
-  <div class="tier ${T?"":"shake"} ${Q(r.ti)===4?"top":""}" style="--tc:${T?T.c:"#ec5563"}">${gem(T?T.c:"#5a2a30")}<div><strong>${T?esc(r.show):r.pass?"Preskočeno":"Čas je potekel"}</strong><span>${T?`${T.n}${r.src==="data"?" (po odgovorih igralcev)":r.src==="ai"?" · preveril Claude":""}`:TH.noMove}</span></div><span class="pts">+${fmtI(r.pts||0)}</span></div>
+  <div class="tier ${T?"":"shake"} ${Q(r.ti)===4?"top":""}" style="--tc:${T?T.c:"#ec5563"}">${gem(T?T.c:"#5a2a30")}<div><strong>${T?esc(r.show):r.pass?"Preskočeno":"Čas je potekel"}</strong><span>${T?`${T.n}${r.src==="data"?" (po odgovorih igralcev)":r.src==="ai"?" · preveril AI":r.src==="wiki"?" · preverjeno na Wikipodatkih":""}`:TH.noMove}</span></div><span class="pts">+${fmtI(r.pts||0)}</span></div>
   ${T?`<div class="calc"><span>${esc(T.n)} <b>${r.base} točk</b></span>${r.bonus?`<span>niz <b>+${r.bonus}</b></span>`:""}<span>skupaj <b>${fmt(depth())}</b></span></div>`:""}
   ${r.share!=null&&tot?`<p class="note">Enako je odgovorilo ${Math.round(r.share*100)} % igralcev.</p>`:""}
   ${top.length>=3?`<div class="bars">${top.slice(0,3).map(([k,n])=>`<div class="${r.id===k?"me":""}"><i style="width:${(n/top[0][1]*100).toFixed(0)}%"></i><span>${esc(nameOf(k))}</span><span>${Math.round(n/tot*100)} %</span></div>`).join("")}</div>`:""}
@@ -627,36 +627,85 @@ function attempt(inp,silent){
  const b=badLetter?null:judge(ci,v);
  if(b){finish(b);return true}
  const ck=CATS[ci].id+"|"+norm(v).replace(/ /g,"");
- if(!silent&&!badLetter&&NET.sample&&!S.checking&&!(ck in AIC)&&norm(v).length>=2){aiCheck(inp,v,ci,ck);return false}
+ if(!silent&&!badLetter&&checker(CATS[ci].id)&&!S.checking&&!(ck in AIC)&&norm(v).length>=2){aiCheck(inp,v,ci,ck);return false}
  if(!silent){if(!S.tries.some(t=>norm(t)===norm(v))){S.tries.push(v);if(!badLetter)recordUnknown(CATS[ci].id,v)}
   $("tries").innerHTML=S.tries.map(t=>`<span>${esc(t)}</span>`).join("");inp.value="";inp.classList.remove("shake");void inp.offsetWidth;inp.classList.add("shake");SFX.wrong();
   $("hint").textContent=badLetter?`${TH.narrowIn} se mora odgovor začeti na ${S.narrow.letter.toUpperCase()}.`:TH.miss}
  return false;
 }
+/* ---------- checking unknown answers: Claude (on claude.ai), own AI server (if set), or Wikidata ---------- */
+const AI_URL=window.BREZNO_AI_URL||"";
+const WD={
+ reke:"?item wdt:P31/wdt:P279* wd:Q4022; wdt:P17 wd:Q215.",
+ gore:"{?item wdt:P31/wdt:P279* wd:Q8502} UNION {?item wdt:P31/wdt:P279* wd:Q54050} ?item wdt:P17 wd:Q215.",
+ pisatelji:"?item wdt:P31 wd:Q5; wdt:P106/wdt:P279* ?o; wdt:P1412 wd:Q9063. VALUES ?o {wd:Q36180 wd:Q49757}",
+ sportniki:"?item wdt:P31 wd:Q5; wdt:P27 wd:Q215; wdt:P106/wdt:P279* wd:Q2066131.",
+ jezera:"{?item wdt:P31/wdt:P279* wd:Q23397} UNION {?item wdt:P31/wdt:P279* wd:Q131681} ?item wdt:P17 wd:Q215.",
+ regije:"?item wdt:P31/wdt:P279* wd:Q82794; wdt:P17 wd:Q215.",
+ glasba:"{?item wdt:P31 wd:Q5; wdt:P106/wdt:P279* wd:Q639669} UNION {?item wdt:P31/wdt:P279* wd:Q215380} ?item (wdt:P27|wdt:P495) wd:Q215.",
+ ptice:"?item wdt:P171* wd:Q5113.",
+ instrumenti:"?item (wdt:P31|wdt:P279)/wdt:P279* wd:Q34379.",
+ kraji:"?item wdt:P31/wdt:P279* wd:Q486972; wdt:P17 wd:Q215.",
+ jame:"?item wdt:P31/wdt:P279* wd:Q35509; wdt:P17 wd:Q215.",
+ slapovi:"?item wdt:P31/wdt:P279* wd:Q34038; wdt:P17 wd:Q215.",
+ gradovi:"{?item wdt:P31/wdt:P279* wd:Q23413} UNION {?item wdt:P31/wdt:P279* wd:Q879050} ?item wdt:P17 wd:Q215.",
+ zivali:"?item wdt:P171* ?t. VALUES ?t {wd:Q7377 wd:Q10811 wd:Q10908 wd:Q127282}",
+ sadje:"?item (wdt:P31|wdt:P279)/wdt:P279* ?t. VALUES ?t {wd:Q1364 wd:Q3314483}",
+ zelenjava:"?item (wdt:P31|wdt:P279)/wdt:P279* wd:Q11004.",
+ barve:"?item (wdt:P31|wdt:P279)/wdt:P279* wd:Q1075.",
+ sporti:"?item (wdt:P31|wdt:P279)/wdt:P279* ?t. VALUES ?t {wd:Q349 wd:Q31629}",
+ psi:"?item wdt:P31 wd:Q39367.",
+ avti:"?item wdt:P31/wdt:P279* wd:Q786820.",
+ bogovi:"?item wdt:P31/wdt:P279* wd:Q178885.",
+ moska:"?item wdt:P31 ?t. VALUES ?t {wd:Q12308941 wd:Q3409032}",
+ zenska:"?item wdt:P31 ?t. VALUES ?t {wd:Q11879590 wd:Q3409032}",
+ cvetlice:"?item wdt:P171* wd:Q25314.",
+ ribe:"?item wdt:P171* ?t. VALUES ?t {wd:Q127282 wd:Q25439}",
+ zuzelke:"?item wdt:P171* wd:Q1390.",
+ zacimbe:"?item (wdt:P31|wdt:P279)/wdt:P279* ?t. VALUES ?t {wd:Q42527 wd:Q207123}",
+ poklici:"?item (wdt:P31|wdt:P279)/wdt:P279* ?t. VALUES ?t {wd:Q28640 wd:Q12737077}",
+ oblacila:"?item (wdt:P31|wdt:P279)/wdt:P279* wd:Q11460."
+};
+const checker=cid=>NET.sample?"claude":AI_URL?"server":WD[cid]?"wiki":null;
+const fetchT=(u,o={},ms=7000)=>{const a=new AbortController(),t=setTimeout(()=>a.abort(),ms);return fetch(u,{...o,signal:a.signal}).finally(()=>clearTimeout(t))};
+async function wikiCheck(cid,v){
+ const pat=WD[cid];if(!pat)return null;const q=v.trim().slice(0,60);
+ const srch=async lang=>{const j=await fetchT(`https://www.wikidata.org/w/api.php?action=wbsearchentities&search=${encodeURIComponent(q)}&language=${lang}&uselang=sl&type=item&limit=8&format=json&origin=*`).then(r=>r.json());return j.search||[]};
+ let res=await srch("sl");if(!res.length)res=await srch("en");if(!res.length)return{valid:false};
+ const ids=res.map(x=>x.id).filter(x=>/^Q\d+$/.test(x));
+ const sparql=`SELECT ?item ?sl WHERE { VALUES ?item { ${ids.map(i=>"wd:"+i).join(" ")} } ${pat} ?item wikibase:sitelinks ?sl. }`;
+ const j=await fetchT("https://query.wikidata.org/sparql?format=json&query="+encodeURIComponent(sparql),{headers:{Accept:"application/sparql-results+json"}},9000).then(r=>r.json());
+ const hit={};(j.results&&j.results.bindings||[]).forEach(b=>{hit[b.item.value.split("/").pop()]=+b.sl.value});
+ const best=res.find(x=>x.id in hit);if(!best)return{valid:false};
+ const sl=hit[best.id],name=(best.label&&norm(best.label)[0]===norm(q)[0]?best.label:(best.match&&best.match.text)||q);
+ return{valid:true,name:name.slice(0,60),rarity:sl>=100?1:sl>=40?2:sl>=10?3:4,src:"wiki"};
+}
+async function serverCheck(c,v){const r=await fetchT(AI_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({q:c.q,r:c.r,a:v.slice(0,60)})},12000);if(!r.ok)return null;return await r.json()}
 async function aiCheck(inp,v,ci,ck){
- const c=CATS[ci];S.checking=true;inp.disabled=true;$("hint").textContent="Claude preverja tvoj odgovor …";const myI=S.i;
+ const c=CATS[ci],how=checker(c.id);S.checking=true;inp.disabled=true;$("hint").textContent=how==="wiki"?"Preverjam odgovor na Wikipodatkih …":"AI preverja tvoj odgovor …";const myI=S.i;
  const prompt=`You are the strict but fair judge of a Slovenian trivia game. The player must name something that belongs to the category.
 Category (Slovenian): "${c.q}". Rule: "${c.r}".
 Player's answer: "${v.slice(0,60)}"
 Decide whether this answer is a real, correct member of the category. Accept typos, missing Slovenian diacritics, Slovenian case endings and common alternative or local names. Reject wrong items, things outside the rule, made-up names, jokes, generic words (like "slap" or "reka") and answers you are not reasonably sure about.
 Reply with JSON only: {"valid": true or false, "name": "the correct Slovenian name of the item, properly spelled", "rarity": 1-4}
 rarity: how few ordinary Slovenian players would think of this answer: 1 = fairly well known, 2 = less known, 3 = rare, 4 = very obscure.`;
- let r=null;try{r=await NET.sample.json(prompt,{modelTier:"default"})}catch(e){if(e&&e.code==="not_granted")NET.sample=null}
+ let r=null;try{r=how==="claude"?await NET.sample.json(prompt,{modelTier:"default"}):how==="server"?await serverCheck(c,v):await wikiCheck(c.id,v)}catch(e){if(e&&e.code==="not_granted")NET.sample=null}
+ if(r&&how==="wiki"&&!r.valid&&!WD[c.id])r=null;
  S.checking=false;if(S.i!==myI||S.phase!=="ask")return;inp.disabled=false;
  const ok=r&&r.valid===true&&typeof r.name==="string"&&r.name.trim().length>1;
- if(r){AIC[ck]=ok?{ok:true,s:r.name.trim().slice(0,60),t:Math.max(1,Math.min(4,Math.round(+r.rarity)||2)),id:norm(r.name).replace(/ /g,"")}:{ok:false};try{localStorage.setItem("brezno-ai",JSON.stringify(AIC))}catch(e){}}
+ if(r){AIC[ck]=ok?{ok:true,s:r.name.trim().slice(0,60),t:Math.max(1,Math.min(4,Math.round(+r.rarity)||2)),id:norm(r.name).replace(/ /g,""),w:how==="wiki"?1:0}:{ok:false};try{localStorage.setItem("brezno-ai",JSON.stringify(AIC))}catch(e){}}
  if(ok){const a=AIC[ck],nar=isNarrow(S.i);if(nar&&norm(a.s)[0]!==S.narrow.letter){inp.value=v;attempt(inp,false);return}
   const fromList=judge0(ci,a.s);if(fromList){finish(fromList);return}
   saveMine(m=>{m.l=m.l||{};(m.l[c.id]=m.l[c.id]||{})[a.id]={s:a.s,t:a.t}});
-  finish({d:0,ti:a.t,a:{show:a.s,id:a.id,keys:[a.id]},ai:true});return}
- inp.value=v;attempt(inp,false);inp.focus();if(r&&!ok)$("hint").textContent="Claude pravi, da to ne drži. Poskusi znova, ura teče.";
+  finish({d:0,ti:a.t,a:{show:a.s,id:a.id,keys:[a.id]},ai:true,wiki:!!a.w});return}
+ inp.value=v;attempt(inp,false);inp.focus();if(r&&!ok)$("hint").textContent=how==="wiki"?"Tega nisem našel. Poskusi znova, ura teče.":"AI pravi, da to ne drži. Poskusi znova, ura teče.";
 }
 function finish(b,pass){
  clearInterval(timerId);const ci=S.cats[S.i],cid=CATS[ci].id;
  if(b){
   const dt=dataTier(cid,b.a.id),ti=dt?dt.ti:b.ti,tot=catTotal(cid);
   const base=TIERS[ti].p,bonus=Q(ti)>=2?comboBefore(S.i)*10:0,pts=base+bonus;
-  S.res[S.i]={ti,show:b.a.show,id:b.a.id,pts,base,bonus,src:dt?"data":b.ai||b.learned?"ai":"list",share:tot?((NET.counts[cid]||{})[b.a.id]||0)/tot:null};
+  S.res[S.i]={ti,show:b.a.show,id:b.a.id,pts,base,bonus,src:dt?"data":b.wiki?"wiki":b.ai||b.learned?"ai":"list",share:tot?((NET.counts[cid]||{})[b.a.id]||0)/tot:null};
   recordAnswer(cid,b.a.id);
  } else S.res[S.i]={ti:-1,pts:0,pass:!!pass};
  S.phase="reveal";render();if(b){SFX.right(Q(S.res[S.i].ti));dive(S.res[S.i].pts,S.res[S.i].ti)}else SFX.miss();
