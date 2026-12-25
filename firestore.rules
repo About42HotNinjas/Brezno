@@ -1,0 +1,25 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /lestvica/{id} {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasOnly(['n', 'd', 'w', 'm', 'p', 'sq'])
+        && request.resource.data.keys().hasAll(['n', 'd', 'w', 'm', 'p', 'sq'])
+        && request.resource.data.n is string
+        && request.resource.data.n.size() >= 1 && request.resource.data.n.size() <= 24
+        && request.resource.data.d is string
+        && request.resource.data.d.matches('^(v3|g2)-[0-9a-z-]{4,20}$')
+        && request.resource.data.w in ['jama', 'gora']
+        && request.resource.data.m is int
+        && request.resource.data.m >= 0 && request.resource.data.m <= 10000
+        && request.resource.data.p is number
+        && request.resource.data.p >= 0 && request.resource.data.p <= 1000
+        && request.resource.data.sq is string
+        && request.resource.data.sq.size() <= 40;
+      allow update, delete: if false;
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

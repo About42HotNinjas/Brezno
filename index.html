@@ -187,6 +187,7 @@ body[data-faza=end] #qbar{top:60px}body[data-faza=end] header .pas{display:none}
 <script src="data2.js"></script>
 <script src="data3.js"></script>
 <script src="besede-q.js"></script>
+<script src="lestvica-config.js"></script>
 <script src="model/model.js"></script>
 <script src="sprites.js"></script>
 <script>
@@ -491,7 +492,7 @@ function render(){
   const nameOf=k=>{for(const row of ANS[ci])for(const a of row)if(a.id===k)return a.show;return k};
   qb.innerHTML=`${vrsta()}<h2>${T?T.n+(Q(r.ti)>=3?"!":""):r.pass?"Preskočeno":"Čas je potekel"}</h2><p class="sub">${esc(CATS[ci].q)}</p>`;koncaj();
   p.innerHTML=`<div class="no vstop">
-  <div class="tier ${T?"":"shake"} ${Q(r.ti)===4?"top":""}" style="--tc:${T?T.c:"#ec5563"}">${gem(T?T.c:"#8b97a3")}<div><strong>${T?esc(r.show):"Brez točk"}</strong><span>${T?`${T.d}${r.src==="data"?" (po odgovorih igralcev)":r.src==="ai"?" · preveril AI":r.src==="wiki"?" · preverjeno na Wikipodatkih":""}`:TH.noMove}</span></div><span class="pts">+${fmtI(r.pts||0)}</span></div>
+  <div class="tier ${T?"":"shake"} ${Q(r.ti)===4?"top":""}" style="--tc:${T?T.c:"#ec5563"}">${gem(T?T.c:"#8b97a3")}<div><strong>${T?esc(r.show):"Brez točk"}</strong><span>${T?`${T.d}${r.src==="data"?" (po odgovorih igralcev)":""}`:TH.noMove}</span></div><span class="pts">+${fmtI(r.pts||0)}</span></div>
   ${T?`<div class="calc"><span>odgovor <b>${r.base} točk</b></span>${r.bonus?`<span>niz <b>+${r.bonus}</b></span>`:""}<span>skupaj <b>${fmt(depth())}</b></span></div>`:""}
   ${r.share!=null&&tot?`<p class="note">Enako je odgovorilo ${Math.round(r.share*100)} % igralcev.</p>`:""}
   ${top.length>=3?`<div class="bars">${top.slice(0,3).map(([k,n])=>`<div class="${r.id===k?"me":""}"><i style="width:${(n/top[0][1]*100).toFixed(0)}%"></i><span>${esc(nameOf(k))}</span><span>${Math.round(n/tot*100)} %</span></div>`).join("")}</div>`:""}
@@ -507,7 +508,7 @@ function attempt(inp,silent){
  const b=badLetter?null:judge(ci,v);
  if(b){finish(b);return true}
  const ck=CATS[ci].id+"|"+norm(v).replace(/ /g,""),WK=CATS[ci].word,ww=WK?wordLook(v):null;
- if(WK&&!ww&&!SPELL&&!silent&&!badLetter){inp.disabled=true;$("hint").textContent="Preverjam v slovarju …";ensureSpell().then(()=>{if(!SPELL)SPELL={correct:()=>false};inp.disabled=false;if(S.phase!=="ask"||S.cats[S.i]!==ci)return;inp.value=v;attempt(inp,false);inp.focus()});return false}
+ if(WK&&!ww&&!SPELL&&!silent&&!badLetter){inp.disabled=true;$("hint").textContent="Preverjam …";ensureSpell().then(()=>{if(!SPELL)SPELL={correct:()=>false};inp.disabled=false;if(S.phase!=="ask"||S.cats[S.i]!==ci)return;inp.value=v;attempt(inp,false);inp.focus()});return false}
  if(!silent&&!badLetter&&(WK?!ww&&NET.sample:(checker(CATS[ci].id)||MDL))&&!S.checking&&!(ck in AIC)&&!NOCHK.has(ck)&&norm(v).length>=2){aiCheck(inp,v,ci,ck);return false}
  if(!silent){if(!S.tries.some(t=>norm(t)===norm(v))){S.tries.push(v);if(!badLetter)recordUnknown(CATS[ci].id,v)}
   $("tries").innerHTML=S.tries.map(t=>`<span>${esc(t)}</span>`).join("");inp.value="";inp.classList.remove("shake");void inp.offsetWidth;inp.classList.add("shake");SFX.wrong();
@@ -589,7 +590,7 @@ async function aiCheck(inp,v,ci,ck){
   AIC[ck]={ok:true,s:a.s,t:2,id:a.id,w:0};saveMine(m=>{m.l=m.l||{};(m.l[c0.id]=m.l[c0.id]||{})[a.id]={s:a.s,t:2}});
   finish({d:0,ti:2,a:{show:a.s,id:a.id,keys:[a.id]}});return}
  if(!checker(CATS[ci].id)){NOCHK.add(ck);inp.value=v;attempt(inp,false);return}
- const c=CATS[ci];let how=checker(c.id);S.checking=true;inp.disabled=true;$("hint").textContent=how==="wiki"?"Preverjam odgovor na Wikipodatkih …":"AI preverja tvoj odgovor …";const myI=S.i;
+ const c=CATS[ci];let how=checker(c.id);S.checking=true;inp.disabled=true;$("hint").textContent=how==="wiki"?"Preverjam …":"Preverjam …";const myI=S.i;
  const prompt=`You are the strict but fair judge of a Slovenian trivia game. The player must name something that belongs to the category.
 Category (Slovenian): "${c.q}". Rule: "${c.r}".
 Player's answer: "${v.slice(0,60)}"
@@ -597,7 +598,7 @@ Decide whether this answer is a real, correct member of the category. Accept typ
 Reply with JSON only: {"valid": true or false, "name": "the correct Slovenian name of the item, properly spelled", "rarity": 1-4}
 rarity: how few ordinary Slovenian players would think of this answer: 1 = fairly well known, 2 = less known, 3 = rare, 4 = very obscure.`;
  let r=null;try{r=how==="claude"?await NET.sample.json(prompt,{modelTier:"default"}):how==="server"?await serverCheck(c,v):await wikiCheck(c.id,v)}catch(e){if(e&&e.code==="not_granted")NET.sample=null}
- if(how==="server"&&!(r&&typeof r.valid==="boolean")&&WD[c.id]){how="wiki";$("hint").textContent="Preverjam odgovor na Wikipodatkih …";try{r=await wikiCheck(c.id,v)}catch(e){r=null}}
+ if(how==="server"&&!(r&&typeof r.valid==="boolean")&&WD[c.id]){how="wiki";$("hint").textContent="Preverjam …";try{r=await wikiCheck(c.id,v)}catch(e){r=null}}
  if(r&&how==="wiki"&&!r.valid&&!WD[c.id])r=null;
  if(!r)NOCHK.add(ck);
  S.checking=false;if(S.i!==myI||S.phase!=="ask")return;inp.disabled=false;
@@ -607,7 +608,7 @@ rarity: how few ordinary Slovenian players would think of this answer: 1 = fairl
   const fromList=judge0(ci,a.s);if(fromList){finish(fromList);return}
   saveMine(m=>{m.l=m.l||{};(m.l[c.id]=m.l[c.id]||{})[a.id]={s:a.s,t:a.t}});
   finish({d:0,ti:a.t,a:{show:a.s,id:a.id,keys:[a.id]},ai:true,wiki:!!a.w});return}
- inp.value=v;attempt(inp,false);inp.focus();if(r&&!ok)$("hint").textContent=mdlWhy(ci,v)||whyWrong(ci,v)||(how==="wiki"?"Tega nisem našel. Poskusi znova, ura teče.":"AI pravi, da to ne drži. Poskusi znova, ura teče.");
+ inp.value=v;attempt(inp,false);inp.focus();if(r&&!ok)$("hint").textContent=mdlWhy(ci,v)||whyWrong(ci,v)||(how==="wiki"?"Tega nisem našel. Poskusi znova, ura teče.":"Tega ne poznam. Poskusi znova, ura teče.");
 }
 function finish(b,pass){
  clearInterval(timerId);const ci=S.cats[S.i],cid=CATS[ci].id;
@@ -643,21 +644,29 @@ function endScreen(){
 }
 let cdT=null;function countdown(){clearInterval(cdT);const f=()=>{const el=$("cd");if(!el){clearInterval(cdT);return}const [h,m,s2]=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Ljubljana",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false}).format(new Date()).split(":").map(Number);let left=86400-((h%24)*3600+m*60+s2);const z=n=>String(n).padStart(2,"0");el.textContent=`${z(Math.floor(left/3600))}:${z(Math.floor(left%3600/60))}:${z(left%60)}`};f();cdT=setInterval(f,1000)}
 let boardTab=null;
+/* ---------- skupna lestvica prek Firestore REST (vklopi se z lestvica-config.js) ---------- */
+const FBP=(window.BREZNO_FB&&window.BREZNO_FB.projectId||"").replace(/[^a-z0-9-]/g,""),FBU=`https://firestore.googleapis.com/v1/projects/${FBP}/databases/(default)/documents`,FBS={},FBT={};
+const fbKey=k=>k.endsWith("free")?k+"-"+today.slice(0,7):k;
+function fbLoad(k){if(!FBP||FBT[k]>Date.now()-30000)return;FBT[k]=Date.now();
+ fetch(FBU+":runQuery",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({structuredQuery:{from:[{collectionId:"lestvica"}],where:{fieldFilter:{field:{fieldPath:"d"},op:"EQUAL",value:{stringValue:fbKey(k)}}},limit:150}})})
+ .then(r=>r.ok?r.json():Promise.reject()).then(a=>{const best={};for(const x of a){const f=x.document&&x.document.fields;if(!f)continue;const v=t=>t&&(t.stringValue??t.integerValue??t.doubleValue);const e={n:String(v(f.n)||""),d:k,m:+v(f.m)||0,p:+v(f.p)||0,sq:String(v(f.sq)||"")};const id=k+"_"+norm(e.n);e.id=id;if(!best[id]||best[id].p<e.p)best[id]=e}FBS[k]=Object.values(best);if(boardTab===k)drawBoard()}).catch(()=>{})}
+function fbSave(e){if(!FBP)return;const F={n:{stringValue:e.n},d:{stringValue:fbKey(e.d)},w:{stringValue:TH.id},m:{integerValue:String(Math.round(e.m))},p:{doubleValue:+e.p},sq:{stringValue:e.sq}};
+ fetch(FBU+"/lestvica",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({fields:F})}).then(()=>{FBT[e.d]=0;fbLoad(e.d)}).catch(()=>{})}
 function drawBoard(){
  const w=$("lbWrap");if(!w)return;const d=TH.metres(depth()),pp=depth(),key=S.mode==="daily"?DK:FK;boardTab=boardTab||key;
  if(!NET.db&&window.claude){w.innerHTML=`<p class="note">Lestvica se nalaga. Če se ne prikaže, v tem pogledu ni na voljo.</p>`;return}
- const LOC=!NET.db,LK="brezno-lb-"+TH.id,loc=()=>store.get(LK)||[];
+ const LOC=!NET.db,LK="brezno-lb-"+TH.id,FB=LOC&&!!FBP;if(FB)fbLoad(boardTab);const loc=()=>{const L=store.get(LK)||[];if(!FB)return L;const m={};for(const x of[...(FBS[boardTab]||[]),...L.filter(x=>x.d===boardTab)])if(!m[x.id]||(m[x.id].p||0)<(x.p||0))m[x.id]=x;return Object.values(m)};
  const prev=$("nm")?$("nm").value:(store.get("brezno-name")||"");
  const sc=s=>s.p!=null?+s.p:(+s.m||0)/10,all=(LOC?loc():NET.scores).filter(s=>s.d===boardTab).sort((a,b)=>sc(b)-sc(a)),list=all.slice(0,25);
  const myId=key+"_"+(LOC?norm(store.get("brezno-name")||"x"):(NET.uid||"x"));
  const form=S.saved?`<p class="note">Vpisan si kot <b>${esc(store.get("brezno-name")||"")}</b>.${LOC?` <button class="lnk" id="nmx" type="button">Vpiši še koga</button>`:""}</p>`:`<div class="row"><input id="nm" maxlength="24" placeholder="Tvoje ime ali vzdevek" value="${esc(prev)}" aria-label="Ime za lestvico"><button class="btn main" id="sv">Vpiši se z ${d.toLocaleString("sl-SI",{useGrouping:"always"})} m</button></div>`;
  w.innerHTML=`${form}<div class="tabs"><button class="btn sm" id="tD" aria-pressed="${boardTab===DK}">Danes</button><button class="btn sm" id="tF" aria-pressed="${boardTab===FK}">Prosti ${TH.noun}, najboljši</button></div>
- <div class="lb">${list.length?list.map((s,i)=>`<div class="${s.id===myId?"me":""}"><b>${i+1}.</b><span>${esc(s.n||"Neznanec")}</span><small>${esc(s.sq||"")}</small><b>${Math.round(+s.m||0).toLocaleString("sl-SI",{useGrouping:"always"})} m</b></div>`).join(""):`<p class="note">Še nihče se ni vpisal. Bodi prvi!</p>`}</div>${LOC?`<p class="note">Lestvica tega telefona.</p>`:""}<p class="note" id="lbn"></p>`;
+ <div class="lb">${list.length?list.map((s,i)=>`<div class="${s.id===myId?"me":""}"><b>${i+1}.</b><span>${esc(s.n||"Neznanec")}</span><small>${esc(s.sq||"")}</small><b>${Math.round(+s.m||0).toLocaleString("sl-SI",{useGrouping:"always"})} m</b></div>`).join(""):`<p class="note">Še nihče se ni vpisal. Bodi prvi!</p>`}</div>${LOC?`<p class="note">${FB?"Skupna lestvica: imena vidijo vsi igralci.":"Lestvica tega telefona."}</p>`:""}<p class="note" id="lbn"></p>`;
  if($("nmx"))$("nmx").addEventListener("click",()=>{S.saved=false;store.set("brezno-name","");drawBoard();$("nm")&&$("nm").focus()});
  $("tD").addEventListener("click",()=>{boardTab=DK;drawBoard()});$("tF").addEventListener("click",()=>{boardTab=FK;drawBoard()});
  if($("sv"))$("sv").addEventListener("click",async()=>{
   const n=$("nm").value.trim().slice(0,24);if(!n){$("nm").focus();return}store.set("brezno-name",n);
-  if(LOC){const id=key+"_"+norm(n),L=loc(),o=L.find(x=>x.id===id);if(!o)L.push({id,n,d:key,m:d,p:pp,sq:grid(),at:Date.now()});else if(!(sc(o)>=pp))Object.assign(o,{n,m:d,p:pp,sq:grid(),at:Date.now()});store.set(LK,L.slice(-300));
+  if(LOC){const id=key+"_"+norm(n),L=loc(),o=L.find(x=>x.id===id);if(!o)L.push({id,n,d:key,m:d,p:pp,sq:grid(),at:Date.now()});else if(!(sc(o)>=pp))Object.assign(o,{n,m:d,p:pp,sq:grid(),at:Date.now()});store.set(LK,L.slice(-300));if(FB)fbSave({n,d:key,m:d,p:pp,sq:grid()});
    S.saved=true;if(S.mode==="daily")store.set(KEY,{res:S.res,cats:S.cats,wk:S.cats.map(c=>CATS[c].word||null),saved:true});drawBoard();return}
   if(!NET.uid){$("lbn").textContent="Za vpis se moraš prijaviti.";return}
   const ref=NET.db.doc("scores/"+myId);$("sv").disabled=true;
