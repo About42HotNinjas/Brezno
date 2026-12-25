@@ -230,4 +230,4 @@ otoki:["","","","",""],
 moska:["","","","",""],
 zenska:["","","","",""]
 };
-(function(){const E=window.BREZNO_EXTRA;for(const c of window.BREZNO_CATS){const e=E[c.id];if(!e)continue;e.forEach((add,ti)=>{if(add&&add.trim())c.t[ti]=c.t[ti]+""+add})}})();
+(function(){const E=window.BREZNO_EXTRA;for(const c of window.BREZNO_CATS){const e=E[c.id];if(!e)continue;e.forEach((add,ti)=>{if(add&&add.trim())c.t[ti]=c.t[ti]+"|"+add})}})();
