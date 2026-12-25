@@ -14,5 +14,5 @@ Na telefonu odpri povezavo v Chromu in izberi *Dodaj na začetni zaslon* (ali *N
 ## Viri
 
 Model, ki prepozna odgovore zunaj seznamov, se je učil iz teh virov:
-slovenska Wikipedija in Wikislovar (CC BY-SA 4.0), Wikipodatki (CC0) in ConceptNet Numberbatch (CC BY-SA 4.0).
+slovenska Wikipedija in Wikislovar (CC BY-SA 4.0; iz Wikipedije so tudi kratke razlage v model/razlage.txt), Wikipodatki (CC0) in ConceptNet Numberbatch (CC BY-SA 4.0).
 Neznane odgovore igra preverja tudi na Wikipodatkih.
