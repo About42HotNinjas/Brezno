@@ -80,6 +80,7 @@ form input{flex:1 1 220px;min-height:54px;font-size:19px;padding:10px 16px;borde
 .tries{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .tries span{background:rgba(236,85,99,.16);color:#ffb3ba;border:1px solid rgba(236,85,99,.4);border-radius:20px;padding:3px 10px;font-size:14px;text-decoration:line-through}
 .hint{font-size:14px;color:var(--mute);margin-top:8px;min-height:21px}
+.sug{font:inherit;font-weight:800;color:var(--ink,#fff);background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.35);border-radius:999px;padding:2px 10px;margin:0 2px;cursor:pointer}
 .shake{animation:sh .35s}
 @keyframes sh{20%{transform:translateX(-8px)}60%{transform:translateX(8px)}}
 .tier{display:flex;align-items:center;gap:14px;padding:16px;border-radius:16px;background:rgba(255,255,255,.05);margin:12px 0;animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
@@ -632,9 +633,14 @@ function attempt(inp,silent){
  if(!silent&&!badLetter&&(checker(CATS[ci].id)||MDL)&&!S.checking&&!(ck in AIC)&&!NOCHK.has(ck)&&norm(v).length>=2){aiCheck(inp,v,ci,ck);return false}
  if(!silent){if(!S.tries.some(t=>norm(t)===norm(v))){S.tries.push(v);if(!badLetter)recordUnknown(CATS[ci].id,v)}
   $("tries").innerHTML=S.tries.map(t=>`<span>${esc(t)}</span>`).join("");inp.value="";inp.classList.remove("shake");void inp.offsetWidth;inp.classList.add("shake");SFX.wrong();
-  $("hint").textContent=badLetter?`${TH.narrowIn} se mora odgovor začeti na ${S.narrow.letter.toUpperCase()}.`:TH.miss}
+  $("hint").textContent=badLetter?`${TH.narrowIn} se mora odgovor začeti na ${S.narrow.letter.toUpperCase()}.`:(whyWrong(ci,v)||TH.miss)}
  return false;
 }
+function whyWrong(ci,v){const n=norm(v);if(n.length<3)return null;
+ for(let j=0;j<CATS.length;j++){if(j===ci)continue;const b=judge0(j,v);if(b&&b.d<=.5)return `${b.a.show}: to je ${CATS[j].q.charAt(0).toLowerCase()+CATS[j].q.slice(1)}.`}
+ if(MDL)for(let j=0;j<CATS.length;j++){if(j===ci)continue;try{const r=MDL.presodi(CATS[j].id,v);if(r&&r.tocno)return `${r.ime}: to je ${CATS[j].q.charAt(0).toLowerCase()+CATS[j].q.slice(1)}.`}catch(e){}}
+ return null}
+function suggest(inp,ci,name,onYes){const h=$("hint");h.innerHTML=`Si mislil <button class="sug" type="button">${esc(name)}</button>?`;h.querySelector(".sug").onclick=()=>{if(S.phase!=="ask"||S.cats[S.i]!==ci)return;onYes()}}
 /* ---------- checking unknown answers: Claude (on claude.ai), own AI server (if set), or Wikidata ---------- */
 const AI_URL=window.BREZNO_AI_URL||"";
 const WD={
@@ -690,7 +696,8 @@ const NOCHK=new Set();let MDL=null;try{window.BreznoModel&&BreznoModel.nalozi("m
 window.__bz={m:()=>MDL,s:()=>S,CATS,judge:(ci,x)=>judge(ci,x),isNarrow:i=>isNarrow(i)};
 function modelHit(ci,v){if(!MDL)return null;try{const r=MDL.presodi(CATS[ci].id,v.slice(0,60));return r&&r.ime?r:null}catch(e){return null}}
 async function aiCheck(inp,v,ci,ck){
- const mh=modelHit(ci,v);if(mh){const c0=CATS[ci],a={s:mh.ime.slice(0,60),t:2,id:norm(mh.ime).replace(/ /g,"")};
+ const mh=modelHit(ci,v);if(mh&&!mh.tocno&&!mh.ok){NOCHK.add(ck);inp.value=v;attempt(inp,false);inp.value="";suggest(inp,ci,mh.ime,()=>{mh.ok=1;aiCheck(inp,mh.ime,ci,ck)});return}
+ if(mh){const c0=CATS[ci],a={s:mh.ime.slice(0,60),t:2,id:norm(mh.ime).replace(/ /g,"")};
   if(isNarrow(S.i)&&norm(a.s)[0]!==S.narrow.letter){NOCHK.add(ck);inp.value=v;attempt(inp,false);return}
   const fl=judge0(ci,a.s);if(fl){finish(fl);return}
   AIC[ck]={ok:true,s:a.s,t:2,id:a.id,w:0};saveMine(m=>{m.l=m.l||{};(m.l[c0.id]=m.l[c0.id]||{})[a.id]={s:a.s,t:2}});
@@ -714,7 +721,7 @@ rarity: how few ordinary Slovenian players would think of this answer: 1 = fairl
   const fromList=judge0(ci,a.s);if(fromList){finish(fromList);return}
   saveMine(m=>{m.l=m.l||{};(m.l[c.id]=m.l[c.id]||{})[a.id]={s:a.s,t:a.t}});
   finish({d:0,ti:a.t,a:{show:a.s,id:a.id,keys:[a.id]},ai:true,wiki:!!a.w});return}
- inp.value=v;attempt(inp,false);inp.focus();if(r&&!ok)$("hint").textContent=how==="wiki"?"Tega nisem našel. Poskusi znova, ura teče.":"AI pravi, da to ne drži. Poskusi znova, ura teče.";
+ inp.value=v;attempt(inp,false);inp.focus();if(r&&!ok)$("hint").textContent=whyWrong(ci,v)||(how==="wiki"?"Tega nisem našel. Poskusi znova, ura teče.":"AI pravi, da to ne drži. Poskusi znova, ura teče.");
 }
 function finish(b,pass){
  clearInterval(timerId);const ci=S.cats[S.i],cid=CATS[ci].id;
