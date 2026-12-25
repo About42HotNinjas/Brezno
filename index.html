@@ -233,7 +233,8 @@ const WCI={};
 function wordCat(k){if(k in WCI)return WCI[k];const q=BQ.find(x=>x.k===k);if(!q||!WORDS)return null;const ok=wordRule(k),wl=[];for(const w of WORDS)if(w&&ok(w))wl.push(w);
  const rows=[[],[],[],[],[]];wl.forEach((w,i)=>{const t=wordTier(i,wl.length);if(rows[t].length<400)rows[t].push(w)});
  const c={id:"w-"+k,q:q.q,r:q.r,word:k,ok,n:wl.length,wi:new Map(wl.map((w,i)=>[w,i])),t:rows.map(r=>r.join("|"))};CATS.push(c);ANS.push(buildAns(c));return WCI[k]=CATS.length-1}
-function wordLook(v){if(!WRANK)return null;const lw=v.trim().toLowerCase();if(WRANK.has(lw))return lw;return WFOLD.get(norm(v).replace(/ /g,""))||null}
+let SPELL=null,SPELLP=null;const ensureSpell=()=>SPELLP||(SPELLP=new Promise(z=>{const sc=document.createElement("script");sc.src="slovar/crkovalnik.js";sc.onload=()=>window.BreznoCrkovalnik.nalozi("slovar/").then(sp=>{SPELL=sp;z()},()=>z());sc.onerror=()=>z();document.head.appendChild(sc)}));
+function wordLook(v){if(!WRANK)return null;const lw=v.trim().toLowerCase();if(WRANK.has(lw))return lw;const f=WFOLD.get(norm(v).replace(/ /g,""));if(f)return f;if(SPELL&&/^[a-zčšžćđ]{3,20}$/.test(lw)){try{if(SPELL.correct(lw))return lw}catch(e){}}return null}
 function lev(a,b){if(Math.abs(a.length-b.length)>2)return 9;let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[b.length]}
 const AIC=(()=>{try{return JSON.parse(localStorage.getItem("brezno-ai"))||{}}catch(e){return{}}})();
 function learnedOf(cid){const o=Object.assign({},NET.learned[cid]||{});for(const k in AIC){const [c,f]=k.split("|");if(c===cid&&AIC[k].ok&&!o[AIC[k].id])o[AIC[k].id]={show:AIC[k].s,ti:AIC[k].t,alias:f}}return o}
@@ -429,7 +430,7 @@ function narrowPick(r,cats){ // one question per run where the answer must start
  const ok=Object.keys(cnt).filter(l=>cnt[l]>=4).sort();if(!ok.length)return null;
  return{qi,letter:ok[Math.floor(r()*ok.length)]};
 }
-let WAITW=0;function newGame(mode,uvod){if(!WORDS&&BQ.length&&!WAITW){WAITW=1;const go=()=>newGame(mode,uvod);Promise.race([wordsP,new Promise(z=>setTimeout(z,6000))]).then(go);return}
+let WAITW=0;function newGame(mode,uvod){setTimeout(()=>{if(S&&S.cats.some(c=>CATS[c].word))(window.requestIdleCallback||setTimeout)(()=>ensureSpell())},4000);if(!WORDS&&BQ.length&&!WAITW){WAITW=1;const go=()=>newGame(mode,uvod);Promise.race([wordsP,new Promise(z=>setTimeout(z,6000))]).then(go);return}
  clearTimeout(ODP);ODP=0;
  const r=mode==="daily"?rng(TH.seed+today):Math.random,cats=pick(r,mode==="daily");
  S={mode,cats,i:0,res:[],phase:"intro",left:SECS,tries:[],saved:false,narrow:narrowPick(r,cats)};
@@ -506,6 +507,7 @@ function attempt(inp,silent){
  const b=badLetter?null:judge(ci,v);
  if(b){finish(b);return true}
  const ck=CATS[ci].id+"|"+norm(v).replace(/ /g,""),WK=CATS[ci].word,ww=WK?wordLook(v):null;
+ if(WK&&!ww&&!SPELL&&!silent&&!badLetter){inp.disabled=true;$("hint").textContent="Preverjam v slovarju …";ensureSpell().then(()=>{if(!SPELL)SPELL={correct:()=>false};inp.disabled=false;if(S.phase!=="ask"||S.cats[S.i]!==ci)return;inp.value=v;attempt(inp,false);inp.focus()});return false}
  if(!silent&&!badLetter&&(WK?!ww&&NET.sample:(checker(CATS[ci].id)||MDL))&&!S.checking&&!(ck in AIC)&&!NOCHK.has(ck)&&norm(v).length>=2){aiCheck(inp,v,ci,ck);return false}
  if(!silent){if(!S.tries.some(t=>norm(t)===norm(v))){S.tries.push(v);if(!badLetter)recordUnknown(CATS[ci].id,v)}
   $("tries").innerHTML=S.tries.map(t=>`<span>${esc(t)}</span>`).join("");inp.value="";inp.classList.remove("shake");void inp.offsetWidth;inp.classList.add("shake");SFX.wrong();
@@ -570,7 +572,7 @@ async function wikiCheck(cid,v){
 }
 async function serverCheck(c,v){const r=await fetchT(AI_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({q:c.q,r:c.r,a:v.slice(0,60)})},12000);if(!r.ok)return null;const j=await r.json();if(j&&j.valid)j.src="ai";return j}
 const NOCHK=new Set();let MDL=null;try{window.BreznoModel&&BreznoModel.nalozi("model/").then(m=>{MDL=m}).catch(()=>{})}catch(e){}
-window.__bz={m:()=>MDL,s:()=>S,ANS,wl:()=>!!WORDS,CATS,judge:(ci,x)=>judge(ci,x),isNarrow:i=>isNarrow(i)};
+window.__bz={m:()=>MDL,s:()=>S,ANS,wl:()=>!!WORDS,sp:()=>SPELL,es:()=>ensureSpell(),wc:k=>wordCat(k),WR:()=>WRANK,CATS,judge:(ci,x)=>judge(ci,x),isNarrow:i=>isNarrow(i)};
 function modelHit(ci,v){if(!MDL)return null;try{const r=MDL.razsodi(CATS[ci].id,v.slice(0,60));if(!r||!r.ime)return null;
  if(r.izid==="pravilno"||r.izid==="sklon")return{ime:r.ime,tocno:true};if(r.izid==="zatipkano"||r.izid==="prevod")return{ime:r.ime,tocno:false,en:r.izid==="prevod"};return null}catch(e){return null}}
 function mdlWhy(ci,v){if(!MDL)return null;try{const z=MDL.zakaj(CATS[ci].id,v.slice(0,60));return z?(/[.…?!]$/.test(z)?z:z+"."):null}catch(e){return null}}
