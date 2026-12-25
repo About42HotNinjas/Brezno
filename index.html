@@ -266,6 +266,7 @@ h1,h2,.big,#hud b,.banner,.burst,.tier .pts,.secs{font-family:Fredoka,Nunito,san
 <script src="data.js"></script>
 <script src="data2.js"></script>
 <script src="data3.js"></script>
+<script src="model/model.js"></script>
 <script src="sprites.js"></script>
 <script>
 {
@@ -628,7 +629,7 @@ function attempt(inp,silent){
  const b=badLetter?null:judge(ci,v);
  if(b){finish(b);return true}
  const ck=CATS[ci].id+"|"+norm(v).replace(/ /g,"");
- if(!silent&&!badLetter&&checker(CATS[ci].id)&&!S.checking&&!(ck in AIC)&&!NOCHK.has(ck)&&norm(v).length>=2){aiCheck(inp,v,ci,ck);return false}
+ if(!silent&&!badLetter&&(checker(CATS[ci].id)||MDL)&&!S.checking&&!(ck in AIC)&&!NOCHK.has(ck)&&norm(v).length>=2){aiCheck(inp,v,ci,ck);return false}
  if(!silent){if(!S.tries.some(t=>norm(t)===norm(v))){S.tries.push(v);if(!badLetter)recordUnknown(CATS[ci].id,v)}
   $("tries").innerHTML=S.tries.map(t=>`<span>${esc(t)}</span>`).join("");inp.value="";inp.classList.remove("shake");void inp.offsetWidth;inp.classList.add("shake");SFX.wrong();
   $("hint").textContent=badLetter?`${TH.narrowIn} se mora odgovor začeti na ${S.narrow.letter.toUpperCase()}.`:TH.miss}
@@ -685,8 +686,16 @@ async function wikiCheck(cid,v){
  return{valid:true,name:name.slice(0,60),rarity:sl>=100?1:sl>=40?2:sl>=10?3:4,src:"wiki"};
 }
 async function serverCheck(c,v){const r=await fetchT(AI_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({q:c.q,r:c.r,a:v.slice(0,60)})},12000);if(!r.ok)return null;const j=await r.json();if(j&&j.valid)j.src="ai";return j}
-const NOCHK=new Set();
+const NOCHK=new Set();let MDL=null;try{window.BreznoModel&&BreznoModel.nalozi("model/").then(m=>{MDL=m}).catch(()=>{})}catch(e){}
+window.__bz={m:()=>MDL,s:()=>S,CATS,judge:(ci,x)=>judge(ci,x),isNarrow:i=>isNarrow(i)};
+function modelHit(ci,v){if(!MDL)return null;try{const r=MDL.presodi(CATS[ci].id,v.slice(0,60));return r&&r.ime?r:null}catch(e){return null}}
 async function aiCheck(inp,v,ci,ck){
+ const mh=modelHit(ci,v);if(mh){const c0=CATS[ci],a={s:mh.ime.slice(0,60),t:2,id:norm(mh.ime).replace(/ /g,"")};
+  if(isNarrow(S.i)&&norm(a.s)[0]!==S.narrow.letter){NOCHK.add(ck);inp.value=v;attempt(inp,false);return}
+  const fl=judge0(ci,a.s);if(fl){finish(fl);return}
+  AIC[ck]={ok:true,s:a.s,t:2,id:a.id,w:0};saveMine(m=>{m.l=m.l||{};(m.l[c0.id]=m.l[c0.id]||{})[a.id]={s:a.s,t:2}});
+  finish({d:0,ti:2,a:{show:a.s,id:a.id,keys:[a.id]}});return}
+ if(!checker(CATS[ci].id)){NOCHK.add(ck);inp.value=v;attempt(inp,false);return}
  const c=CATS[ci];let how=checker(c.id);S.checking=true;inp.disabled=true;$("hint").textContent=how==="wiki"?"Preverjam odgovor na Wikipodatkih …":"AI preverja tvoj odgovor …";const myI=S.i;
  const prompt=`You are the strict but fair judge of a Slovenian trivia game. The player must name something that belongs to the category.
 Category (Slovenian): "${c.q}". Rule: "${c.r}".

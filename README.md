@@ -10,3 +10,9 @@ Na telefonu odpri povezavo v Chromu in izberi *Dodaj na začetni zaslon* (ali *N
 - `index.html` – igra
 - `data.js` – kategorije in odgovori (`|` loči odgovore, `/` sinonime, 5 stopenj redkosti od najpogostejših do najredkejših)
 - `manifest.webmanifest`, `sw.js`, `icon-*.png` – namestitev kot aplikacija
+
+## Viri
+
+Model, ki prepozna odgovore zunaj seznamov, se je učil iz teh virov:
+slovenska Wikipedija in Wikislovar (CC BY-SA 4.0), Wikipodatki (CC0) in ConceptNet Numberbatch (CC BY-SA 4.0).
+Neznane odgovore igra preverja tudi na Wikipodatkih.
