@@ -67,7 +67,10 @@ class Model{
     pravilno | sklon (drug sklon ali število, ime je pravilno) -> prizna se
     zatipkano | prevod -> ime je predlog, sporocilo je vprašanje za igralca
     napacno -> razlog: "drugje" | "opis" | "neznano", sporocilo pove zakaj */
- razsodi(kat,odgovor){const n=norm(odgovor),f=n.replace(/ /g,"");if(!f||!KAJ[kat])return{izid:"napacno",razlog:"neznano",sporocilo:"Vpiši odgovor."};
+ razsodi(kat,odgovor){const r=this.razsodi1(kat,odgovor);if(r.izid!=="napacno")return r;
+  // »na Triglavu«, »v Kolpi«: brez predloga
+  const b=String(odgovor).trim().replace(/^(v|na|pri|iz|z|s|k|h|ob|do|od|po) (?=\S{3})/i,"");if(b===String(odgovor).trim())return r;const q=this.razsodi1(kat,b);return q.izid==="pravilno"||q.izid==="sklon"?q:r}
+ razsodi1(kat,odgovor){const n=norm(odgovor),f=n.replace(/ /g,"");if(!f||!KAJ[kat])return{izid:"napacno",razlog:"neznano",sporocilo:"Vpiši odgovor."};
   const T=[this.g[kat],this.k[kat]].filter(Boolean),oseb=OSEBE.has(kat),vn=velika(String(odgovor).trim()),bg=brezGlave(kat,n);
   for(const t of T)for(const x of[f,bg.replace(/ /g,"")])if(t.m.has(x))return{izid:"pravilno",ime:velika(t.m.get(x))};
   const z=this.z[kat],zp=z&&(z.t.m.get(f)||f.length>3&&z.t.k.get(korenVsega(n)));if(zp)return{izid:"pravilno",ime:z.m.get(zp),pogovorno:true};

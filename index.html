@@ -573,11 +573,16 @@ async function wikiCheck(cid,v){
 async function serverCheck(c,v){const r=await fetchT(AI_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({q:c.q,r:c.r,a:v.slice(0,60)})},12000);if(!r.ok)return null;const j=await r.json();if(j&&j.valid)j.src="ai";return j}
 const NOCHK=new Set();let MDL=null;try{window.BreznoModel&&BreznoModel.nalozi("model/").then(m=>{MDL=m}).catch(()=>{})}catch(e){}
 window.__bz={m:()=>MDL,s:()=>S,ANS,wl:()=>!!WORDS,sp:()=>SPELL,es:()=>ensureSpell(),wc:k=>wordCat(k),WR:()=>WRANK,CATS,judge:(ci,x)=>judge(ci,x),isNarrow:i=>isNarrow(i)};
-function modelHit(ci,v){if(!MDL)return null;try{const r=MDL.razsodi(CATS[ci].id,v.slice(0,60));if(!r||!r.ime)return null;
+let MRZ=null,MRZP=null;const MRZK="brezno-mreza";
+function loadMreza(){if(MRZP)return MRZP;const js=src=>new Promise((z,f)=>{const sc=document.createElement("script");sc.src=src;sc.onload=z;sc.onerror=f;document.head.appendChild(sc)});
+ MRZP=js("model/ort/ort.wasm.min.js").then(()=>js("model/mreza.js")).then(()=>{ort.env.wasm.numThreads=1;ort.env.wasm.wasmPaths=new URL("model/ort/",location.href).href;return BreznoMreza.nalozi("model/mreza/",ort)}).then(n=>{MRZ=n}).catch(()=>{MRZP=null});return MRZP}
+if(store.get(MRZK))setTimeout(()=>{if(MDL||window.BreznoModel)loadMreza()},3000);
+function modelHit(ci,v,pre){if(!MDL)return null;try{const r=pre||MDL.razsodi(CATS[ci].id,v.slice(0,60));if(!r||!r.ime)return null;
  if(r.izid==="pravilno"||r.izid==="sklon")return{ime:r.ime,tocno:true};if(r.izid==="zatipkano"||r.izid==="prevod")return{ime:r.ime,tocno:false,en:r.izid==="prevod"};return null}catch(e){return null}}
 function mdlWhy(ci,v){if(!MDL)return null;try{const z=MDL.zakaj(CATS[ci].id,v.slice(0,60));return z?(/[.…?!]$/.test(z)?z:z+"."):null}catch(e){return null}}
 async function aiCheck(inp,v,ci,ck){
- const mh=modelHit(ci,v);if(mh&&!mh.tocno&&!mh.ok){NOCHK.add(ck);inp.value=v;attempt(inp,false);inp.value="";suggest(inp,ci,mh.ime,()=>{mh.ok=1;aiCheck(inp,mh.ime,ci,ck)},mh.en);return}
+ let pre=null;if(MRZ&&MDL&&!CATS[ci].word){S.checking=true;inp.disabled=true;const myI0=S.i;try{pre=await Promise.race([MRZ.razsodi(MDL,CATS[ci].id,v.slice(0,60)),new Promise(z=>setTimeout(()=>z(null),3000))])}catch(e){pre=null}S.checking=false;inp.disabled=false;if(S.i!==myI0||S.phase!=="ask")return}
+ const mh=modelHit(ci,v,pre);if(mh&&!mh.tocno&&!mh.ok){NOCHK.add(ck);inp.value=v;attempt(inp,false);inp.value="";suggest(inp,ci,mh.ime,()=>{mh.ok=1;aiCheck(inp,mh.ime,ci,ck)},mh.en);return}
  if(mh){const c0=CATS[ci],a={s:mh.ime.slice(0,60),t:2,id:norm(mh.ime).replace(/ /g,"")};
   if(isNarrow(S.i)&&norm(a.s)[0]!==S.narrow.letter){NOCHK.add(ck);inp.value=v;attempt(inp,false);return}
   const fl=judge0(ci,a.s);if(fl){finish(fl);return}
@@ -673,7 +678,9 @@ $("bStats").addEventListener("click",()=>{
  <p class="note">Igra pozna ${NK} kategorij in ${ANS.slice(0,NK).reduce((s,c)=>s+c.reduce((a,r)=>a+r.length,0),0)} odgovorov ter ${BQ.length} besednih vprašanj s ${WORDS?Math.round(WORDS.length/1000):200} tisoč besedami.${NET.players?` Odgovore je doslej prispevalo ${NET.players} igralcev.`:""}</p>`;
  if(NET.owner){const rows=CATS.map(c=>[c.q,Object.entries(NET.unknown[c.id]||{}).sort((a,b)=>b[1]-a[1])]).filter(x=>x[1].length);
   html+=`<details open><summary>Neprepoznani odgovori igralcev (to vidiš samo ti kot lastnik)</summary>${rows.length?rows.map(([q,l])=>`<p class="note"><b>${esc(q)}:</b> ${l.slice(0,40).map(([t,n])=>esc(t)+(n>1?` ×${n}`:"")).join(", ")}</p>`).join(""):`<p class="note">Zaenkrat jih ni.</p>`}</details>`}
+html+=`<p class="note"><button class="lnk" id="aiT" type="button">${store.get(MRZK)?(MRZ?"AI presoja je vklopljena. Izklopi":"AI presoja se nalaga … Izklopi"):"Vklopi AI presojo (prenos 62 MB)"}</button></p>`;
  openSheet(html);
+ $("aiT").addEventListener("click",()=>{const on=!store.get(MRZK);store.set(MRZK,on);if(on){$("aiT").textContent="AI presoja se nalaga …";loadMreza().then(()=>{if($("aiT"))$("aiT").textContent=MRZ?"AI presoja je vklopljena. Izklopi":"Nalaganje ni uspelo. Poskusi znova"})}else{MRZ=null;MRZP=null;$("aiT").textContent="Vklopi AI presojo (prenos 62 MB)";caches&&caches.delete("brezno-mreza-1").catch(()=>{})}});
 });
 const HELP=()=>[
  [`Sedem vprašanj, en ${TH.noun}`,`Vsak dan dobiš sedem kategorij, enake za vse igralce. Za vsako imaš 25 sekund. Vpiši odgovor in pritisni ${TH.verb} ali Enter. Izbereš lahko dva svetova: Brezno, kjer štejejo redki odgovori, ali Na Triglav, kjer štejejo pogosti.`],

@@ -18,3 +18,5 @@ slovenska Wikipedija in Wikislovar (CC BY-SA 4.0; iz Wikipedije so tudi kratke r
 Neznane odgovore igra preverja tudi na Wikipodatkih.
 
 Besedna vprašanja: besede preverja slovenski slovar za črkovanje sl_SI (Amebis, T. Erjavec, A. Košir, P. Peterlin; GNU LGPL/GPL), pogostost besed pa je iz seznama FrequencyWords (Hermit Dave, CC BY-SA 4.0) na podlagi OpenSubtitles. Za razlago besede igra ponudi povezavo na Fran (fran.si), iz katerega ne kopira vsebine.
+
+Izbirna AI presoja (vklop v statistiki, prenos 62 MB): skrčen jezikovni model cjvt/t5-sl-small (CC BY-SA 4.0), doučen za Brezno, teče z onnxruntime-web (MIT).
