@@ -629,7 +629,7 @@ function endScreen(){
  <div id="lbWrap"></div>
  <div class="row"><button class="btn" id="again">${S.mode==="daily"?`Prosti ${TH.noun}`:`Nov ${TH.noun}`}</button><button class="btn" id="other">${TH.id==="jama"?"Poskusi še Triglav":"Poskusi še Brezno"}</button></div>
  <details class="all"><summary>Vsi pravilni odgovori teh kategorij</summary>${S.cats.map(ci=>`<p><b>${esc(CATS[ci].q)}</b><br>${ANS[ci].map((row,ti)=>`<i class="dot" style="background:${TIERS[ti].c}"></i><b>${TIERS[ti].n}:</b> ${(CATS[ci].word?row.slice(0,25):row).map(a=>esc(a.show)).join(", ")}`).join("<br>")}</p>`).join("")}</details></div>`;
- $("cp").addEventListener("click",async()=>{const txt=`${TH.title} ${S.mode==="daily"?today.split("-").reverse().join(". "):`(prosti ${TH.noun})`}\n${grid()}\n${fmt(d)} · ${rankOf(d)}`;try{await navigator.clipboard.writeText(txt);$("cpn").textContent="Rezultat je kopiran, prilepi ga prijateljem."}catch(e){$("cpn").textContent=txt}});
+ $("cp").addEventListener("click",async()=>{const nmS=store.get("brezno-name");const txt=`${nmS?nmS+" · ":""}${TH.title} ${S.mode==="daily"?today.split("-").reverse().join(". "):`(prosti ${TH.noun})`}\n${grid()}\n${fmt(d)} · ${rankOf(d)}`;try{await navigator.clipboard.writeText(txt);$("cpn").textContent="Rezultat je kopiran, prilepi ga prijateljem."}catch(e){$("cpn").textContent=txt}});
  $("again").addEventListener("click",()=>newGame("free"));$("other").addEventListener("click",()=>setWorld(TH.id==="jama"?"gora":"jama"));
  drawBoard();countdown();
  {const el=$("bigN"),t0=performance.now(),go=t=>{if(!el.isConnected)return;const k=Math.min(1,(t-t0)/1400),e=1-(1-k)**3;el.textContent=fmt(d*e);if(k<1)requestAnimationFrame(go)};requestAnimationFrame(go)}
@@ -638,16 +638,20 @@ let cdT=null;function countdown(){clearInterval(cdT);const f=()=>{const el=$("cd
 let boardTab=null;
 function drawBoard(){
  const w=$("lbWrap");if(!w)return;const d=TH.metres(depth()),pp=depth(),key=S.mode==="daily"?DK:FK;boardTab=boardTab||key;
- if(!NET.db){w.innerHTML=`<p class="note">${window.claude?"Lestvica se nalaga. Če se ne prikaže, v tem pogledu ni na voljo.":"Skupna lestvica v tej različici še ni na voljo. Deli mrežo kvadratkov in primerjaj rezultat s prijatelji."}</p>`;return}
+ if(!NET.db&&window.claude){w.innerHTML=`<p class="note">Lestvica se nalaga. Če se ne prikaže, v tem pogledu ni na voljo.</p>`;return}
+ const LOC=!NET.db,LK="brezno-lb-"+TH.id,loc=()=>store.get(LK)||[];
  const prev=$("nm")?$("nm").value:(store.get("brezno-name")||"");
- const sc=s=>s.p!=null?+s.p:(+s.m||0)/10,all=NET.scores.filter(s=>s.d===boardTab).sort((a,b)=>sc(b)-sc(a)),list=all.slice(0,25);
- const myId=key+"_"+(NET.uid||"x");
- const form=S.saved?`<p class="note">Vpisan si kot <b>${esc(store.get("brezno-name")||"")}</b>.</p>`:`<div class="row"><input id="nm" maxlength="24" placeholder="Tvoje ime ali vzdevek" value="${esc(prev)}" aria-label="Ime za lestvico"><button class="btn main" id="sv">Vpiši se z ${d.toLocaleString("sl-SI",{useGrouping:"always"})} m</button></div>`;
+ const sc=s=>s.p!=null?+s.p:(+s.m||0)/10,all=(LOC?loc():NET.scores).filter(s=>s.d===boardTab).sort((a,b)=>sc(b)-sc(a)),list=all.slice(0,25);
+ const myId=key+"_"+(LOC?norm(store.get("brezno-name")||"x"):(NET.uid||"x"));
+ const form=S.saved?`<p class="note">Vpisan si kot <b>${esc(store.get("brezno-name")||"")}</b>.${LOC?` <button class="lnk" id="nmx" type="button">Vpiši še koga</button>`:""}</p>`:`<div class="row"><input id="nm" maxlength="24" placeholder="Tvoje ime ali vzdevek" value="${esc(prev)}" aria-label="Ime za lestvico"><button class="btn main" id="sv">Vpiši se z ${d.toLocaleString("sl-SI",{useGrouping:"always"})} m</button></div>`;
  w.innerHTML=`${form}<div class="tabs"><button class="btn sm" id="tD" aria-pressed="${boardTab===DK}">Danes</button><button class="btn sm" id="tF" aria-pressed="${boardTab===FK}">Prosti ${TH.noun}, najboljši</button></div>
- <div class="lb">${list.length?list.map((s,i)=>`<div class="${s.id===myId?"me":""}"><b>${i+1}.</b><span>${esc(s.n||"Neznanec")}</span><small>${esc(s.sq||"")}</small><b>${Math.round(+s.m||0).toLocaleString("sl-SI",{useGrouping:"always"})} m</b></div>`).join(""):`<p class="note">Še nihče se ni vpisal. Bodi prvi!</p>`}</div><p class="note" id="lbn"></p>`;
+ <div class="lb">${list.length?list.map((s,i)=>`<div class="${s.id===myId?"me":""}"><b>${i+1}.</b><span>${esc(s.n||"Neznanec")}</span><small>${esc(s.sq||"")}</small><b>${Math.round(+s.m||0).toLocaleString("sl-SI",{useGrouping:"always"})} m</b></div>`).join(""):`<p class="note">Še nihče se ni vpisal. Bodi prvi!</p>`}</div>${LOC?`<p class="note">Lestvica tega telefona.</p>`:""}<p class="note" id="lbn"></p>`;
+ if($("nmx"))$("nmx").addEventListener("click",()=>{S.saved=false;store.set("brezno-name","");drawBoard();$("nm")&&$("nm").focus()});
  $("tD").addEventListener("click",()=>{boardTab=DK;drawBoard()});$("tF").addEventListener("click",()=>{boardTab=FK;drawBoard()});
  if($("sv"))$("sv").addEventListener("click",async()=>{
   const n=$("nm").value.trim().slice(0,24);if(!n){$("nm").focus();return}store.set("brezno-name",n);
+  if(LOC){const id=key+"_"+norm(n),L=loc(),o=L.find(x=>x.id===id);if(!o)L.push({id,n,d:key,m:d,p:pp,sq:grid(),at:Date.now()});else if(!(sc(o)>=pp))Object.assign(o,{n,m:d,p:pp,sq:grid(),at:Date.now()});store.set(LK,L.slice(-300));
+   S.saved=true;if(S.mode==="daily")store.set(KEY,{res:S.res,cats:S.cats,wk:S.cats.map(c=>CATS[c].word||null),saved:true});drawBoard();return}
   if(!NET.uid){$("lbn").textContent="Za vpis se moraš prijaviti.";return}
   const ref=NET.db.doc("scores/"+myId);$("sv").disabled=true;
   try{const old=await ref.get();const ov=old.exists?old.data():null;
