@@ -627,7 +627,7 @@ function attempt(inp,silent){
  const b=badLetter?null:judge(ci,v);
  if(b){finish(b);return true}
  const ck=CATS[ci].id+"|"+norm(v).replace(/ /g,"");
- if(!silent&&!badLetter&&checker(CATS[ci].id)&&!S.checking&&!(ck in AIC)&&norm(v).length>=2){aiCheck(inp,v,ci,ck);return false}
+ if(!silent&&!badLetter&&checker(CATS[ci].id)&&!S.checking&&!(ck in AIC)&&!NOCHK.has(ck)&&norm(v).length>=2){aiCheck(inp,v,ci,ck);return false}
  if(!silent){if(!S.tries.some(t=>norm(t)===norm(v))){S.tries.push(v);if(!badLetter)recordUnknown(CATS[ci].id,v)}
   $("tries").innerHTML=S.tries.map(t=>`<span>${esc(t)}</span>`).join("");inp.value="";inp.classList.remove("shake");void inp.offsetWidth;inp.classList.add("shake");SFX.wrong();
   $("hint").textContent=badLetter?`${TH.narrowIn} se mora odgovor začeti na ${S.narrow.letter.toUpperCase()}.`:TH.miss}
@@ -664,7 +664,10 @@ const WD={
  zuzelke:"?item wdt:P171* wd:Q1390.",
  zacimbe:"?item (wdt:P31|wdt:P279)/wdt:P279* ?t. VALUES ?t {wd:Q42527 wd:Q207123}",
  poklici:"?item (wdt:P31|wdt:P279)/wdt:P279* ?t. VALUES ?t {wd:Q28640 wd:Q12737077}",
- oblacila:"?item (wdt:P31|wdt:P279)/wdt:P279* wd:Q11460."
+ oblacila:"?item (wdt:P31|wdt:P279)/wdt:P279* wd:Q11460.",
+ jedi:"?item (wdt:P31|wdt:P279)/wdt:P279* wd:Q2095; wdt:P495 wd:Q215.",
+ otoki:"?item wdt:P31/wdt:P279* wd:Q23442; wdt:P206 wd:Q13924.",
+ liki:"?item wdt:P31/wdt:P279* wd:Q95074; wdt:P1441 ?w. ?w (wdt:P407|wdt:P364) wd:Q9063."
 };
 const checker=cid=>NET.sample?"claude":AI_URL?"server":WD[cid]?"wiki":null;
 const fetchT=(u,o={},ms=7000)=>{const a=new AbortController(),t=setTimeout(()=>a.abort(),ms);return fetch(u,{...o,signal:a.signal}).finally(()=>clearTimeout(t))};
@@ -680,9 +683,10 @@ async function wikiCheck(cid,v){
  const sl=hit[best.id],name=(best.label&&norm(best.label)[0]===norm(q)[0]?best.label:(best.match&&best.match.text)||q);
  return{valid:true,name:name.slice(0,60),rarity:sl>=100?1:sl>=40?2:sl>=10?3:4,src:"wiki"};
 }
-async function serverCheck(c,v){const r=await fetchT(AI_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({q:c.q,r:c.r,a:v.slice(0,60)})},12000);if(!r.ok)return null;return await r.json()}
+async function serverCheck(c,v){const r=await fetchT(AI_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({q:c.q,r:c.r,a:v.slice(0,60)})},12000);if(!r.ok)return null;const j=await r.json();if(j&&j.valid)j.src="ai";return j}
+const NOCHK=new Set();
 async function aiCheck(inp,v,ci,ck){
- const c=CATS[ci],how=checker(c.id);S.checking=true;inp.disabled=true;$("hint").textContent=how==="wiki"?"Preverjam odgovor na Wikipodatkih …":"AI preverja tvoj odgovor …";const myI=S.i;
+ const c=CATS[ci];let how=checker(c.id);S.checking=true;inp.disabled=true;$("hint").textContent=how==="wiki"?"Preverjam odgovor na Wikipodatkih …":"AI preverja tvoj odgovor …";const myI=S.i;
  const prompt=`You are the strict but fair judge of a Slovenian trivia game. The player must name something that belongs to the category.
 Category (Slovenian): "${c.q}". Rule: "${c.r}".
 Player's answer: "${v.slice(0,60)}"
@@ -690,7 +694,9 @@ Decide whether this answer is a real, correct member of the category. Accept typ
 Reply with JSON only: {"valid": true or false, "name": "the correct Slovenian name of the item, properly spelled", "rarity": 1-4}
 rarity: how few ordinary Slovenian players would think of this answer: 1 = fairly well known, 2 = less known, 3 = rare, 4 = very obscure.`;
  let r=null;try{r=how==="claude"?await NET.sample.json(prompt,{modelTier:"default"}):how==="server"?await serverCheck(c,v):await wikiCheck(c.id,v)}catch(e){if(e&&e.code==="not_granted")NET.sample=null}
+ if(how==="server"&&!(r&&typeof r.valid==="boolean")&&WD[c.id]){how="wiki";$("hint").textContent="Preverjam odgovor na Wikipodatkih …";try{r=await wikiCheck(c.id,v)}catch(e){r=null}}
  if(r&&how==="wiki"&&!r.valid&&!WD[c.id])r=null;
+ if(!r)NOCHK.add(ck);
  S.checking=false;if(S.i!==myI||S.phase!=="ask")return;inp.disabled=false;
  const ok=r&&r.valid===true&&typeof r.name==="string"&&r.name.trim().length>1;
  if(r){AIC[ck]=ok?{ok:true,s:r.name.trim().slice(0,60),t:Math.max(1,Math.min(4,Math.round(+r.rarity)||2)),id:norm(r.name).replace(/ /g,""),w:how==="wiki"?1:0}:{ok:false};try{localStorage.setItem("brezno-ai",JSON.stringify(AIC))}catch(e){}}
