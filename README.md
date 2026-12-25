@@ -9,7 +9,7 @@ Na telefonu odpri povezavo v Chromu in izberi *Dodaj na začetni zaslon* (ali *N
 ## Datoteke
 - `index.html` – igra
 - `data.js` – kategorije in odgovori (`|` loči odgovore, `/` sinonime, 5 stopenj redkosti od najpogostejših do najredkejših)
-- `manifest.webmanifest`, `sw.js`, `icon-*.png` – namestitev kot aplikacija
+- `manifest.webmanifest`, `sw.js`, `ribica-*.png` – namestitev kot aplikacija
 
 ## Viri
 
