@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
-<meta name="theme-color" content="#0b1830">
+<meta name="theme-color" content="#10243e">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -16,253 +16,172 @@
 <link rel="artifact-thumbnail" href="thumb.png">
 <meta name="claude:search" content="Brezno je slovenska kvizna igra redkih odgovorov: vsak dan sedem kategorij, 25 sekund za vsako in čim redkejši pravilen odgovor. Človeška ribica se z vsakim odgovorom animirano spusti globlje v kraško brezno s kapniki, podzemno reko in kristali. Vsaka točka je 10 m globine, niz redkih odgovorov da bonus, eno vprašanje zahteva začetno črko; po spustu se vpišeš na lestvico. Drugi svet Na Triglav: Zlatorog z vsakim odgovorom pleza od Aljaževega doma v Vratih mimo Kredarice do Aljaževega stolpa na 2.864 m. Podobno dnevnim trivia ugankam.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Righteous&family=Outfit:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--ink:#eef3ef;--mute:#9fb7b3;--stone:#ecdfc2;--pink:#ffadb1;--red:#ec5563;--teal:#3aa6a3;--deep:#050b0e;--card:rgba(6,18,21,.82);--line:rgba(160,210,205,.16)}
+:root{color-scheme:dark;--n:#10243e;--b:#fff4dc;--r:#d92f2b;--rd:#9c1f2a;--y:#ffc23d;--ink:#10243e;--mute:#4f6076;--line:#10243e2e;--naslov:Righteous,"Trebuchet MS",sans-serif;--besedilo:Outfit,system-ui,sans-serif;--ph:200px}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html,body{height:100%}
-body{margin:0;background:var(--deep);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow:hidden}
+body{margin:0;background:var(--n);color:var(--b);font:500 16px/1.4 var(--besedilo);overflow:hidden}
 button,input{font:inherit;color:inherit}
-#scene{position:fixed;inset:0;overflow:hidden;background:#0b1830}
-#world{position:absolute;left:0;top:0;width:100%;will-change:transform}
-#fx{position:absolute;inset:0;z-index:4;pointer-events:none}
-.river{animation:shim 4s ease-in-out infinite}@keyframes shim{50%{opacity:.55}}
-#scene::after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;background:#fff;opacity:0;transition:opacity .7s}
-#scene.flash::after{opacity:.35;transition:none}
-.banner{position:fixed;z-index:8;pointer-events:none;transform:translateX(-50%);white-space:nowrap;font:700 clamp(30px,5vw,54px)/1 Fredoka,Nunito,sans-serif;animation:ban 2.3s cubic-bezier(.2,1.4,.4,1) forwards}
-.banner.epic{color:#fff;text-shadow:0 0 30px #ffadb1,0 0 60px #b9a3ff}
-.banner.zone{font-size:clamp(18px,2.6vw,26px);color:var(--stone);text-shadow:0 2px 20px #000;animation-name:zone}
-@keyframes ban{0%{opacity:0;transform:translateX(-50%) scale(.4)}15%{opacity:1;transform:translateX(-50%) scale(1.1)}70%{opacity:1;transform:translateX(-50%) scale(1)}100%{opacity:0;transform:translateX(-50%) translateY(-40px) scale(1)}}
-@keyframes zone{0%{opacity:0;letter-spacing:8px}25%,75%{opacity:1;letter-spacing:1px}100%{opacity:0}}
-#world svg{display:block}
-#olm{position:absolute;width:150px;height:60px;margin:-30px 0 0 -75px;z-index:3;filter:drop-shadow(0 0 18px rgba(255,173,177,.5))}
-#olm img{display:block;width:100%;height:100%;animation:swim 2.6s ease-in-out infinite}
-#olm .tail{transform-origin:85px 20px;animation:tail 1.3s ease-in-out infinite}
-#olm .gill{transform-origin:22px 20px;animation:gill 1.6s ease-in-out infinite}
-@keyframes swim{50%{transform:translateY(-7px)}}
-@keyframes tail{50%{transform:skewY(9deg)}}
-@keyframes gill{50%{transform:scale(1.15)}}
-#lamp{position:absolute;inset:0;pointer-events:none;z-index:2;transition:background 2s}
-.bub{position:absolute;border:1.5px solid rgba(200,240,240,.7);border-radius:50%;z-index:4;pointer-events:none;animation:rise 1.8s ease-out forwards}
-@keyframes rise{from{opacity:.9;transform:translate(0,0)}to{opacity:0;transform:translate(var(--dx),-170px)}}
-.drip{position:absolute;top:0;width:2px;height:9px;border-radius:2px;background:rgba(190,230,232,.55);z-index:1;animation:drip linear infinite}
-@keyframes drip{from{transform:translateY(-20px)}to{transform:translateY(105vh)}}
-#hud{position:fixed;z-index:5;pointer-events:none}
-#hud b{display:block;font:700 clamp(40px,7vw,70px)/1 Fredoka,Nunito,sans-serif;color:var(--stone);text-shadow:0 4px 30px rgba(0,0,0,.6)}
-#hud span{font-size:14px;color:var(--mute)}
-#zone{font:500 14px Fredoka,Nunito,sans-serif;color:var(--pink);margin-top:6px;opacity:.9}
-header{position:fixed;top:0;left:0;right:0;z-index:6;display:flex;align-items:center;gap:8px;padding:12px 16px;background:linear-gradient(#0a1b1fee,#0a1b1f00);flex-wrap:wrap}
-h1{font:700 26px/1 Fredoka,Nunito,sans-serif;margin:0 auto 0 0;color:var(--stone);letter-spacing:.5px}
-.btn{min-height:44px;padding:9px 16px;border-radius:12px;border:1px solid var(--line);background:rgba(16,40,44,.85);cursor:pointer;font-weight:600;transition:transform .15s,background .2s}
-.btn:hover{background:rgba(30,70,74,.95)}
-.btn:active{transform:scale(.97)}
-.btn.main{background:var(--pink);color:#2a0d12;border-color:var(--pink)}
-.btn.main:hover{background:#ffc2c5}
-.btn[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#03201f}
-.btn:focus-visible,input:focus-visible{outline:3px solid var(--stone);outline-offset:2px}
-.btn.sm{min-height:40px;padding:6px 12px;font-size:14px}
-#panel{position:fixed;z-index:6;background:linear-gradient(160deg,rgba(14,34,38,.86),rgba(5,14,17,.9));border:1px solid var(--line);box-shadow:0 30px 80px -30px #000,inset 0 1px 0 rgba(255,255,255,.06);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);overflow:auto;padding:24px}
-.meta{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--mute);font-size:14px;flex-wrap:wrap}
-.dots{display:flex;gap:6px}
-.dots i{width:13px;height:13px;border-radius:50%;background:rgba(255,255,255,.12);display:block;transition:background .4s}
-.dots i.nar{box-shadow:0 0 0 2px #3aa6a3}
-.narrow{margin-top:14px;display:inline-block;padding:6px 12px;border-radius:10px;background:rgba(58,166,163,.18);border:1px solid rgba(58,166,163,.5);font-size:14px}.narrow b{font:700 18px Fredoka,Nunito,sans-serif;color:var(--stone)}
-.share{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:16px 0 4px;padding:14px;border-radius:14px;background:rgba(255,255,255,.05)}.share .sq{font-size:26px;letter-spacing:2px}
-.dots i.on{outline:2px solid var(--stone);outline-offset:1px}
-h2{font:700 clamp(24px,3.6vw,34px)/1.12 Fredoka,Nunito,sans-serif;margin:16px 0 6px;animation:fin .5s ease-out}@keyframes fin{from{opacity:0;transform:translateY(8px)}}
-.rule{color:var(--mute);margin:0 0 16px}
-.timer{height:8px;border-radius:6px;background:rgba(255,255,255,.1);overflow:hidden;margin-bottom:14px}
-.timer b{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--pink));width:100%;transition:width .2s linear}
-.timer.low b{background:var(--red)}
-form{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-form input{flex:1 1 220px;min-height:54px;font-size:19px;padding:10px 16px;border-radius:14px;border:2px solid var(--teal);background:rgba(2,10,11,.9)}
-.secs{font:700 26px Fredoka,Nunito,sans-serif;color:var(--stone);min-width:1.8em;text-align:right}
-.tries{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.tries span{background:rgba(236,85,99,.16);color:#ffb3ba;border:1px solid rgba(236,85,99,.4);border-radius:20px;padding:3px 10px;font-size:14px;text-decoration:line-through}
-.hint{font-size:14px;color:var(--mute);margin-top:8px;min-height:21px}
-.sug{font:inherit;font-weight:800;color:var(--ink,#fff);background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.35);border-radius:999px;padding:2px 10px;margin:0 2px;cursor:pointer}
-.shake{animation:sh .35s}
-@keyframes sh{20%{transform:translateX(-8px)}60%{transform:translateX(8px)}}
-.tier{display:flex;align-items:center;gap:14px;padding:16px;border-radius:16px;background:rgba(255,255,255,.05);margin:12px 0;animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
-@keyframes pop{from{transform:scale(.85);opacity:0}}
-.tier{border:1px solid color-mix(in srgb,var(--tc) 45%,transparent);box-shadow:0 0 50px -14px var(--tc),inset 0 0 30px -20px var(--tc)}
-.tier.top{background:linear-gradient(120deg,rgba(255,173,177,.18),rgba(185,163,255,.18),rgba(255,173,177,.18));background-size:200% 100%;animation:pop .5s cubic-bezier(.3,1.6,.5,1),sheen 3s linear infinite}@keyframes sheen{to{background-position:200% 0}}
-.tier strong{font-size:20px;display:block}
-.tier span{color:var(--mute);font-size:15px}
-.tier .pts{font:700 32px Fredoka,Nunito,sans-serif;color:var(--pink);margin-left:auto;white-space:nowrap}
-.gem{flex:none}
-.calc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
-.calc span{background:rgba(255,255,255,.06);border-radius:10px;padding:4px 10px;font-size:14px;color:var(--mute)}
-.calc b{color:var(--ink)}
-.bars{display:grid;gap:5px;margin:4px 0 14px}
-.bars div{position:relative;padding:4px 10px;border-radius:8px;background:rgba(255,255,255,.05);font-size:14px;overflow:hidden;display:flex;justify-content:space-between}
-.bars i{position:absolute;inset:0 auto 0 0;background:rgba(58,166,163,.28)}
-.bars span{position:relative}
-.bars .me{outline:1px solid var(--pink)}
-.ladder{display:grid;gap:7px;margin:8px 0 18px}
-.ladder div{display:grid;grid-template-columns:30px 140px minmax(0,1fr);gap:10px;align-items:center;font-size:15px}
-.ladder span{color:var(--mute)}
-.big{font:700 clamp(54px,10vw,84px)/1 Fredoka,Nunito,sans-serif;color:var(--pink)}
-.rows{display:grid;gap:7px;margin:16px 0}
-.rows div{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:15px}
-.rows em{color:var(--mute);font-style:normal}
-.dot{width:16px;height:16px;border-radius:50%;display:inline-block}
-.lb{display:grid;gap:4px;margin:10px 0}
-.lb div{display:grid;grid-template-columns:34px minmax(0,1fr) auto auto;gap:10px;padding:7px 10px;border-radius:10px;background:rgba(255,255,255,.04);font-size:15px;align-items:center}
-.lb .me{background:rgba(255,173,177,.16);outline:1px solid var(--pink)}
-.lb small{color:var(--mute);letter-spacing:-1px}
-.lb b{font-family:Fredoka,Nunito,sans-serif;font-weight:700}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
-.row input{flex:1 1 180px;min-height:46px;padding:8px 14px;border-radius:12px;border:1px solid var(--teal);background:rgba(2,10,11,.9);font-size:16px}
-.note{color:var(--mute);font-size:14px}
-.tabs{display:flex;gap:6px;margin:12px 0 6px;flex-wrap:wrap}
-details{margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
-summary{cursor:pointer;font-weight:600;min-height:32px}
-.all p{margin:6px 0;font-size:14px;color:var(--mute)}
-.all b{color:var(--ink)}
-#sheet{position:fixed;inset:0;z-index:9;background:rgba(2,6,8,.7);display:none;align-items:center;justify-content:center;padding:16px}
-#sheet.open{display:flex}
-#sheet .box{background:#0b1d21;border:1px solid var(--line);border-radius:20px;max-width:620px;width:100%;max-height:86vh;overflow:auto;padding:24px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:14px 0}
-.stats div{background:rgba(255,255,255,.05);border-radius:14px;padding:12px}
-.stats b{display:block;font:700 26px Fredoka,Nunito,sans-serif;color:var(--stone)}
-.stats span{font-size:13px;color:var(--mute)}
-.burst{position:fixed;z-index:8;pointer-events:none;font:700 40px Fredoka,Nunito,sans-serif;color:var(--pink);text-shadow:0 0 24px rgba(255,173,177,.8);animation:burst 1.6s ease-out forwards}
-@keyframes burst{0%{opacity:0;transform:translate(-50%,0) scale(.6)}20%{opacity:1;transform:translate(-50%,-20px) scale(1.1)}100%{opacity:0;transform:translate(-50%,-110px) scale(1)}}
-@media(min-width:900px){#panel{top:76px;right:20px;bottom:20px;width:min(540px,46vw);border-radius:24px}#hud{left:24px;bottom:24px}}
-@media(max-width:520px){.wide{display:none}}
-@media(max-width:899px){header{gap:6px;padding:10px 12px}.btn.sm{padding:6px 10px;font-size:13px}#panel{left:0;right:0;bottom:0;max-height:60vh;border-radius:24px 24px 0 0;padding:18px 16px 22px}#hud{right:16px;top:110px;text-align:right}#hud b{font-size:32px}h1{font-size:21px}.ladder div{grid-template-columns:26px 112px minmax(0,1fr)}}
-.btn.ic{width:42px;padding:0;display:grid;place-items:center}
-.btn.ic[aria-pressed=false]{color:var(--mute)}
-#panel>*{animation:rise2 .4s cubic-bezier(.2,.8,.3,1) both}
-#panel>*:nth-child(2){animation-delay:.04s}#panel>*:nth-child(3){animation-delay:.08s}#panel>*:nth-child(4){animation-delay:.12s}#panel>*:nth-child(5){animation-delay:.16s}#panel>*:nth-child(n+6){animation-delay:.2s}
-@keyframes rise2{from{opacity:0;transform:translateY(12px)}}
-.secs.beat{animation:beat .4s ease-out;color:var(--red)}@keyframes beat{30%{transform:scale(1.35)}}
-.timer.low{animation:glow 1s ease-in-out infinite}@keyframes glow{50%{box-shadow:0 0 16px rgba(236,85,99,.7)}}
-.next{margin:4px 0 0;color:var(--mute);font-size:14px}.next b{font:700 16px Fredoka,Nunito,sans-serif;color:var(--stone);font-variant-numeric:tabular-nums}
-.tut{text-align:left}.tut h2{margin-top:10px}.tstep{display:flex;gap:6px;margin-bottom:14px}.tstep i{height:5px;flex:1;border-radius:3px;background:rgba(255,255,255,.12)}.tstep i.on{background:var(--pink)}
-#sheet .box{animation:rise2 .35s cubic-bezier(.2,.8,.3,1)}
-.btn,.btn:focus{-webkit-tap-highlight-color:transparent}
-input{caret-color:var(--pink)}
-@media(max-width:899px){h2{font-size:22px;margin:10px 0 4px}.rule{font-size:15px;margin-bottom:10px}form input{min-height:50px;font-size:18px}.tier .pts{font-size:24px}.tier strong{font-size:18px}.big{font-size:56px}#panel{padding-bottom:max(22px,env(safe-area-inset-bottom))}h1{font-size:19px}.btn.ic{width:38px;min-height:38px}}
-body.gora{--pink:#f3c34a;--stone:#f6f1e3;--teal:#4f8fd6;--deep:#0b1424;--mute:#aebdd0;--line:rgba(170,195,230,.18);--red:#e8505b}
-body.gora #scene{background:#0d1430}
-body.gora #panel{background:linear-gradient(160deg,rgba(20,32,56,.86),rgba(8,14,30,.92))}
-body.gora header{background:linear-gradient(#0d1730ee,#0d173000)}
-body.gora .btn{background:rgba(24,38,66,.85)}body.gora .btn:hover{background:rgba(38,58,96,.95)}
-body.gora .btn.main{background:var(--pink);color:#2a1d02}body.gora .btn.main:hover{background:#ffd770}
-body.gora .btn[aria-pressed=true]{background:var(--teal);color:#041027}
-body.gora #sheet .box{background:#0f1b30}
-body.gora form input,body.gora .row input{background:rgba(4,10,24,.9)}
-body.gora .narrow{background:rgba(79,143,214,.18);border-color:rgba(79,143,214,.55)}
-body.gora .tier.top{background:linear-gradient(120deg,rgba(243,195,74,.22),rgba(255,255,255,.08),rgba(243,195,74,.22));background-size:200% 100%}
-body.gora .banner.epic{text-shadow:0 0 30px #f3c34a,0 0 60px #fff3c4}
-#olm.goat{width:112px;height:90px;margin:-70px 0 0 -56px;filter:drop-shadow(0 0 14px rgba(243,195,74,.55));transition:left .25s linear}
-#olm.goat svg{animation:none;overflow:visible}
-#olm .leg{transform-box:fill-box;transform-origin:50% 0;animation:leg .9s ease-in-out infinite alternate}
-#olm .leg.b{animation-delay:-.45s}
-#olm.walk .leg{animation-duration:.22s}
-@keyframes leg{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}
-#olm .head{transform-box:fill-box;transform-origin:90% 90%;animation:nod 3.2s ease-in-out infinite}
-@keyframes nod{40%,60%{transform:rotate(-7deg)}}
-#olm .horn{animation:hornglow 2.4s ease-in-out infinite}@keyframes hornglow{50%{filter:drop-shadow(0 0 5px #ffe08a)}}
-.flag{transform-box:fill-box;transform-origin:0 50%;animation:flag 1.1s ease-in-out infinite}@keyframes flag{50%{transform:skewY(7deg) scaleX(.92)}}
-.cloud{animation:drift 30s ease-in-out infinite alternate}.cloud.b{animation-duration:22s;animation-direction:alternate-reverse}@keyframes drift{to{transform:translateX(70px)}}
-.bird{transform-box:fill-box;transform-origin:50% 50%;animation:flap .45s ease-in-out infinite alternate}@keyframes flap{to{transform:scaleY(-.5)}}
-.twk{animation:twk 3s ease-in-out infinite}@keyframes twk{50%{opacity:.2}}
-#meter{margin-top:10px;width:min(230px,44vw)}
-#meter .tr{position:relative;height:7px;border-radius:5px;background:rgba(255,255,255,.14)}
-#meter .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:linear-gradient(90deg,var(--teal),var(--pink));width:0;transition:width .25s}
-#meter .tr u{position:absolute;top:-3px;width:2px;height:13px;border-radius:1px;background:rgba(255,255,255,.4)}
-#meter small{display:block;font-size:12px;color:var(--mute);margin-top:6px;line-height:1.35}
-#meter small em{font-style:normal;color:var(--stone);font-weight:600}
-@media(max-width:899px){#meter{margin-left:auto}#zone{font-size:12px}}
-@media(max-width:420px){header{gap:5px!important;padding:10px!important}.btn.ic{width:35px!important}h1{font-size:20px!important}}
-@media(max-width:520px){#bWorld{display:none}.wcard svg{width:84px;height:63px;opacity:.55}.wcard span{max-width:100%}.wcard{min-height:104px;padding:12px}}
-.worlds{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
-.wcard{position:relative;border-radius:18px;padding:14px;border:2px solid var(--line);background:rgba(255,255,255,.04);cursor:pointer;text-align:left;overflow:hidden;min-height:112px;transition:transform .2s,border-color .2s,box-shadow .3s}
-.wcard:active{transform:scale(.97)}
-.wcard[aria-pressed=true]{border-color:var(--pink);box-shadow:0 0 34px -10px var(--pink);background:rgba(255,255,255,.08)}
-.wcard svg{position:absolute;right:-4px;bottom:-4px;opacity:.85;pointer-events:none}
-.wcard b{display:block;font:700 16px/1.2 Fredoka,Nunito,sans-serif;position:relative}
-.wcard span{position:relative;display:block;font-size:13px;color:var(--mute);max-width:68%;margin-top:4px;line-height:1.35}
-.combo{display:inline-flex;align-items:center;gap:4px;padding:2px 10px;border-radius:20px;background:linear-gradient(90deg,#ff7a3d,#ffcf4a);color:#2a1100;font-weight:700;font-size:13px;animation:pulse 1.2s ease-in-out infinite}@keyframes pulse{50%{transform:scale(1.08)}}
-.trip{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
-.trip span{font-size:13px;padding:4px 10px;border-radius:20px;background:rgba(255,255,255,.05);color:var(--mute);border:1px solid transparent}
-.trip span.ok{background:color-mix(in srgb,var(--pink) 20%,transparent);border-color:color-mix(in srgb,var(--pink) 50%,transparent);color:var(--ink);animation:pop .45s cubic-bezier(.3,1.6,.5,1) both}
-.trip span.ok::before{content:"✓ ";color:var(--pink)}
-.summit{margin:10px 0;padding:12px 14px;border-radius:14px;background:linear-gradient(120deg,rgba(243,195,74,.25),rgba(255,255,255,.06));border:1px solid rgba(243,195,74,.5);font-weight:600}
-.reveal-sq{display:inline-block;animation:flip .6s cubic-bezier(.3,1.4,.5,1) both}@keyframes flip{from{transform:rotateY(90deg) scale(.6)}}
-/* ---- arcade look ---- */
-#olm{width:140px!important;height:58px!important;margin:-29px 0 0 -70px!important;filter:drop-shadow(3px 3px 0 rgba(0,0,0,.45))!important}#olm.goat{width:126px!important;height:114px!important;margin:-90px 0 0 -63px!important}#olm.goat img{animation:none}
-.gem{flex:none}
-.wcard img.wart{position:absolute;right:0;bottom:0;width:120px;height:82px;opacity:.95;pointer-events:none;border-radius:0 0 4px 0}
-@media(max-width:520px){.wcard img.wart{position:static;display:block;width:100%;height:auto;aspect-ratio:64/44;margin-top:8px;opacity:1;border-radius:4px}}
-h1,h2,.big,#hud b,.tier strong,.tier .pts,.secs,.banner,.burst,.stats b,.lb b,.wcard b,.ladder b,.next b,.narrow b{font-family:Fredoka,Nunito,sans-serif;letter-spacing:.5px}
-h1{font-size:28px;text-shadow:0 2px 0 rgba(0,0,0,.5)}@media(max-width:899px){h1{font-size:23px}}
-h2{text-shadow:2px 2px 0 rgba(0,0,0,.6);line-height:1.15}
-#hud b{text-shadow:4px 4px 0 rgba(0,0,0,.65);font-weight:700}
-.big{text-shadow:4px 4px 0 rgba(0,0,0,.55)}
-body{font-weight:600}
-.rule,.note{font-weight:600}
-#panel{border-radius:10px!important;border:3px solid rgba(255,255,255,.14);box-shadow:0 0 0 3px #02060a,8px 8px 0 rgba(0,0,0,.45);backdrop-filter:none;-webkit-backdrop-filter:none;background:#0a1d22!important}
-body.gora #panel{background:#111d36!important}
-#sheet .box{border-radius:10px;border:3px solid rgba(255,255,255,.14);box-shadow:0 0 0 3px #02060a,8px 8px 0 rgba(0,0,0,.45)}
-.btn{border-radius:8px;border:2px solid rgba(255,255,255,.12);box-shadow:0 4px 0 rgba(0,0,0,.5);font-family:Fredoka,Nunito,sans-serif;font-weight:600;letter-spacing:.3px;transition:transform .08s,box-shadow .08s}
-.btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.5)}
-.btn.main{box-shadow:0 4px 0 #b05a62;border-color:#ffd0d3}body.gora .btn.main{box-shadow:0 4px 0 #a2760f;border-color:#ffe39a}
-.btn.main:active{box-shadow:0 1px 0 #b05a62}body.gora .btn.main:active{box-shadow:0 1px 0 #a2760f}
-form input,.row input{border-radius:8px;border-width:3px;font-family:Nunito,sans-serif;font-weight:700}
-.timer{height:12px;border-radius:3px;border:2px solid rgba(255,255,255,.18);background:rgba(0,0,0,.35)}
-.timer b{border-radius:4px}
-
-.tier{border-radius:10px;border-width:2px;box-shadow:4px 4px 0 rgba(0,0,0,.4)!important}
-.tier .pts{text-shadow:2px 2px 0 rgba(0,0,0,.5)}
-.dots i{border-radius:2px}
-.dot{border-radius:3px}
-.calc span,.tries span,.trip span,.narrow,.combo,.share,.stats div,.lb div,.bars div,.wcard{border-radius:6px}
-.wcard{border-width:3px;box-shadow:4px 4px 0 rgba(0,0,0,.35)}
-.wcard[aria-pressed=true]{box-shadow:4px 4px 0 rgba(0,0,0,.35),0 0 0 2px var(--pink)}
-.banner{text-shadow:4px 4px 0 #000!important;letter-spacing:1px}
-.banner.epic{color:var(--pink);-webkit-text-stroke:0}
-.banner.zone{text-shadow:3px 3px 0 #000!important}
-.burst{text-shadow:3px 3px 0 #000}
-header{background:none!important}
-#zone{font-family:Fredoka,Nunito,sans-serif;font-size:16px;text-shadow:2px 2px 0 #000}
-#hud span,#meter small{text-shadow:1px 1px 0 #000}
-#meter .tr{height:10px;border-radius:2px;border:2px solid rgba(0,0,0,.5)}
-.summit{border-radius:8px;box-shadow:4px 4px 0 rgba(0,0,0,.35)}
-.sub{color:var(--mute);font-size:14px;margin:0 0 10px;line-height:1.35}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}.chips span{display:inline-flex;align-items:center;gap:4px;padding:3px 9px 3px 5px;border-radius:20px;background:rgba(255,255,255,.06);font-size:14px}
-.rules summary,.rowsd summary{font-size:14px;color:var(--mute);min-height:28px}.rules,.rowsd{border-top:0;padding-top:0;margin:0 0 10px}
-.lnk{background:none;border:0;color:var(--mute);text-decoration:underline;font-size:14px;cursor:pointer;padding:4px 6px;margin-left:auto;font-family:Nunito,sans-serif}
-.tries{align-items:center}
-.endtop{display:flex;align-items:flex-end;gap:12px;margin-top:8px}.endtop .big{line-height:1}.endtop .sub{margin:4px 0 0;font-size:15px;color:var(--stone);font-weight:700}
-h1,h2,.big,#hud b,.banner,.burst,.tier .pts,.secs{font-family:Fredoka,Nunito,sans-serif!important;letter-spacing:0!important}
-.btn{font-family:Fredoka,Nunito,sans-serif!important;font-weight:600}
-@media(max-width:899px){
- h2{font-size:21px;margin:6px 0 2px}.meta{font-size:12px}.worlds{gap:8px;margin:8px 0}.wcard{min-height:0!important;padding:8px 10px!important}
- .wcard b{font-size:14px}.wcard span{font-size:12px}.wcard img.wart{position:absolute!important;width:64px!important;height:44px!important;aspect-ratio:auto!important;margin:0!important;right:4px;bottom:4px;opacity:.95}
- .wcard span{max-width:58%!important}
- #panel{padding:12px 14px 16px!important;max-height:56vh}
- .tier{padding:10px;margin:6px 0;gap:10px}.tier strong{font-size:17px}.tier span{font-size:13px}.tier .pts{font-size:22px}
- .calc{margin:0 0 6px}.calc span{font-size:12px;padding:2px 8px}
- .bars{margin:2px 0 8px}.bars div{font-size:12px;padding:2px 8px}
- .timer{margin-bottom:8px}.hint{min-height:0;margin-top:4px;font-size:13px}
- .big{font-size:46px!important}.share{padding:8px;margin:8px 0 2px}.share .sq{font-size:20px}
- .trip span{font-size:12px;padding:2px 8px}
- #hud b{font-size:28px!important}#hud span{font-size:12px}#meter{width:38vw}
- .lb div{font-size:13px;padding:5px 8px}
-}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+button{-webkit-tap-highlight-color:transparent;cursor:pointer}
+h1,h2{font-family:var(--naslov);font-weight:400;margin:0}
+/* ---- prizor ---- */
+#scene{position:fixed;inset:0;overflow:hidden;background:var(--n)}
+#back,#world,#luci,#front{position:absolute;left:0;top:0;width:100%}
+#back,#front{height:100%}
+#back img,#back .pl{position:absolute;left:0;top:0;width:100%;height:100%;max-width:none;will-change:transform,opacity}
+#world,#luci{will-change:transform}#world svg{display:block}
+#world i,#world img,#luci i,#luci img{position:absolute;display:block;max-width:none}
+#lamp{position:absolute;inset:0;pointer-events:none}
+#lamp i{position:absolute;inset:0;opacity:0;will-change:opacity}
+#fx{position:absolute;inset:0;pointer-events:none}
+#scene::after{content:"";position:absolute;inset:0;pointer-events:none;background:#fff;opacity:0;transition:opacity .7s}
+#scene.flash::after{opacity:.4;transition:none}
+#olm{position:absolute;width:170px;height:78px;margin:-39px 0 0 -85px}
+#olm img{position:absolute;inset:0;width:100%;height:100%;visibility:hidden}#olm img.on{visibility:visible}
+#olm .lebdi{position:absolute;inset:0;animation:lebdi 3.4s ease-in-out infinite}
+#olm.goat{width:138px;height:128px;margin:-112px 0 0 -69px}#olm.goat .lebdi{animation:none}
+#olm.skok .lebdi{animation:skok .7s cubic-bezier(.3,1.6,.5,1)}
+@keyframes lebdi{50%{transform:translateY(-8px)}}
+@keyframes skok{30%{transform:translateY(-26px) rotate(-6deg)}60%{transform:translateY(0) scale(1.08,.92)}}
+#front img{position:absolute;left:0;top:0;will-change:transform;max-width:none}
+/* gibljivi drobci v svetu */
+.svetilka{width:10px;height:10px;margin:-5px;border-radius:50%;background:var(--y);box-shadow:0 0 0 6px #ffe9a855,0 0 0 13px #ffe9a822;animation:utrip 2.6s ease-in-out infinite}
+@keyframes utrip{50%{opacity:.6;transform:scale(.86)}}
+.netopir{width:38px;height:18px;background:#0a1830;clip-path:polygon(50% 100%,38% 62%,24% 78%,14% 50%,0 58%,16% 12%,38% 30%,44% 14%,50% 26%,56% 14%,62% 30%,84% 12%,100% 58%,86% 50%,76% 78%,62% 62%);animation:let 7s ease-in-out infinite,krila .22s linear infinite alternate}
+@keyframes let{0%,100%{translate:-60px 0}25%{translate:10px -34px}50%{translate:70px 6px}75%{translate:0 26px}}
+@keyframes krila{to{scale:1 .45}}
+.val{left:-80px;right:-80px;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 18'%3E%3Cpath d='M0 12Q20 0 40 12T80 12' stroke='%23fff4dc' stroke-width='4' fill='none'/%3E%3C/svg%3E") 0 0/80px 18px;animation:val 2.6s linear infinite}
+.val.drugi{opacity:.45;animation-duration:3.8s;animation-direction:reverse}
+@keyframes val{to{transform:translateX(80px)}}
+.sij{width:var(--r);height:var(--r);margin:calc(var(--r)/-2);border-radius:50%;background:radial-gradient(var(--c),transparent 66%);opacity:.5;animation:sij 4s ease-in-out infinite}
+@keyframes sij{50%{opacity:.18;transform:scale(.85)}}
+.mladic{animation:mladic 11s ease-in-out infinite}
+@keyframes mladic{0%,100%{transform:translate(50px,0)}48%{transform:translate(-60px,-24px)}50%{transform:translate(-60px,-24px) scaleX(-1)}98%{transform:translate(50px,0) scaleX(-1)}}
+.zmaj{opacity:.8;animation:dih 4.5s ease-in-out infinite;transform-origin:50% 100%}@keyframes dih{50%{transform:scaleY(1.04)}}
+.oko{width:26px;height:15px;margin:-7px -13px;border-radius:60% 60% 50% 50%;background:radial-gradient(circle at 50% 50%,#10243e 0 2.5px,transparent 3px),#ffc23d;box-shadow:0 0 22px 6px #ffc23d66;animation:mezik 5s infinite}@keyframes mezik{0%,90%,100%{transform:scaleY(1)}95%{transform:scaleY(.06)}}
+.zast{transform-origin:0 50%;animation:plapola 1.3s ease-in-out infinite}@keyframes plapola{25%{transform:skewY(6deg) scaleX(.95)}75%{transform:skewY(-5deg) scaleX(.98)}}
+.oblak{animation:plove 22s ease-in-out infinite alternate}@keyframes plove{from{transform:translateX(-26px)}to{transform:translateX(34px)}}
+.ptica{width:24px;height:9px;background:var(--n);clip-path:polygon(0 20%,24% 0,50% 60%,76% 0,100% 20%,76% 34%,50% 100%,24% 34%);animation:prelet 16s linear infinite,krila .4s ease-in-out infinite alternate}@keyframes prelet{from{translate:-120px 30px}to{translate:220px -50px}}
+.banner{position:fixed;z-index:8;pointer-events:none;transform:translateX(-50%);white-space:nowrap;font:400 clamp(34px,9vw,58px)/1 var(--naslov);animation:ban 2.2s cubic-bezier(.2,1.4,.4,1) forwards}
+.banner.epic,.burst{color:var(--b);-webkit-text-stroke:11px var(--n);paint-order:stroke fill}
+.banner.zone{font-size:22px;padding:11px 26px;color:#fff;background:var(--r);clip-path:polygon(0 0,100% 0,calc(100% - 14px) 50%,100% 100%,0 100%,14px 50%);animation-name:zone}
+@keyframes ban{0%{opacity:0;transform:translateX(-50%) scale(.3) rotate(-8deg)}16%{opacity:1;transform:translateX(-50%) scale(1.12) rotate(2deg)}26%,72%{opacity:1;transform:translateX(-50%)}100%{opacity:0;transform:translateX(-50%) translateY(-50px)}}
+@keyframes zone{0%{opacity:0;transform:translateX(-160%)}18%,76%{opacity:1;transform:translateX(-50%)}100%{opacity:0;transform:translateX(60%)}}
+.burst{position:fixed;z-index:8;pointer-events:none;font:400 58px/1 var(--naslov);animation:burst 1.7s cubic-bezier(.2,1.2,.4,1) forwards}
+@keyframes burst{0%{opacity:0;transform:translate(-50%,20px) scale(.3)}22%{opacity:1;transform:translate(-50%,-14px) scale(1.15)}70%{opacity:1;transform:translate(-50%,-24px)}100%{opacity:0;transform:translate(-50%,-100px)}}
+/* ---- zgornji trak ---- */
+.pas{height:26px;background-repeat:repeat-x;background-position:50% 0;background-size:auto 26px}
+header,#qbar{position:fixed;left:0;right:0;top:0;z-index:7;background:var(--n)}
+.hr{display:flex;align-items:center;gap:7px;max-width:760px;margin:auto;padding:10px 14px}
+h1{margin-right:auto}h1 button{all:unset;cursor:pointer;font:400 27px/1.1 var(--naslov);color:var(--b);white-space:nowrap}h1 button:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+.btn{min-height:44px;padding:8px 18px;border:0;border-radius:4px;background:var(--b);color:var(--n);font-family:var(--naslov);font-size:18px;transition:transform .1s,background .2s}
+.btn:active{transform:scale(.95)}
+.btn.main{background:var(--r);color:#fff}
+.btn:focus-visible,input:focus-visible,summary:focus-visible,.pol:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.btn.sm{min-height:40px;padding:6px 11px;font-size:15px;background:#ffffff1c;color:var(--b)}
+.btn.sm[aria-pressed=true]{background:var(--y);color:var(--n)}
+.btn.ic{width:40px;padding:0;display:grid;place-items:center;flex:none}.btn.ic[aria-pressed=true]{background:#ffffff1c;color:var(--b)}.btn.ic[aria-pressed=false]{color:#8fa3b8}
+#qbar .in{max-width:760px;margin:auto;padding:10px 16px 11px}
+#qbar .r1{display:flex;align-items:center;gap:8px}
+#qbar h2{font-size:clamp(23px,6.6vw,34px);line-height:1.08;margin-top:7px;animation:vprasanje .5s cubic-bezier(.2,.9,.3,1)}
+#qbar .sub{margin:3px 0 0;color:#c9d6e2;font-size:14px;line-height:1.3}
+#qbar .vel{font:400 46px/1 var(--naslov);color:var(--y);margin-top:4px;font-variant-numeric:tabular-nums}
+@keyframes vprasanje{from{opacity:0;transform:translateX(50px)}}
+.dots{display:flex;gap:7px;align-items:center;margin-right:auto}
+.dots i{width:20px;height:20px;border-radius:50%;border:2.5px solid #ffffff66;flex:none}
+.dots i.nar{border-style:dashed;border-color:var(--y)}
+.dots i.on{background:var(--y);border:2.5px solid var(--b)}
+.dots i.ok{border:6px solid var(--tc);background:#fff}.dots i.ne{border-color:#6c7d90;background:#6c7d90}
+.dots i.zig{animation:zig .55s .25s cubic-bezier(.3,1.7,.5,1) both}@keyframes zig{from{opacity:0;transform:scale(3.4) rotate(-40deg)}}
+.narrow{display:inline-block;margin-top:7px;padding:3px 12px;background:var(--y);color:var(--n);font-size:15px;font-weight:700}
+.combo{padding:2px 10px;background:var(--r);color:#fff;font-weight:700;font-size:14px;white-space:nowrap;animation:pulse 1.2s ease-in-out infinite}@keyframes pulse{50%{transform:scale(1.07)}}
+/* ---- smerna tabla ---- */
+#hud{position:fixed;z-index:5;left:0;bottom:calc(var(--ph) + 18px);pointer-events:none;background:var(--r);color:#fff;padding:9px 44px 8px 16px;clip-path:polygon(0 0,calc(100% - 28px) 0,100% 50%,calc(100% - 28px) 100%,0 100%);transition:bottom .3s}
+#hud b{display:block;font:400 28px/1 var(--naslov);font-variant-numeric:tabular-nums}
+#hudl,#mnext{display:none}#zone{font-size:14px;font-weight:700;margin-top:2px}
+#meter{margin-top:5px;width:120px}#meter .tr{position:relative;height:5px;background:#0003}#meter .tr i{position:absolute;inset:0 auto 0 0;background:var(--y);width:0}#meter .tr u{position:absolute;top:0;width:2px;height:5px;background:#fff8}
+/* ---- spodnja plošča ---- */
+#panel{position:fixed;z-index:6;left:0;right:0;bottom:0;max-height:52dvh;overflow:auto;overscroll-behavior:contain;background:var(--b);color:var(--ink);padding-bottom:env(safe-area-inset-bottom)}
+#panel .no{max-width:760px;margin:auto;padding:14px 16px 16px}
+#panel h2{font-size:22px}
+.vstop{animation:vstop .4s cubic-bezier(.2,.9,.3,1)}@keyframes vstop{from{transform:translateY(60px)}}
+.timer{height:12px;background:var(--n);overflow:hidden}.timer b{display:block;height:100%;width:100%;background:var(--y);transition:width .2s linear}.timer.low b{background:var(--r)}.timer.low{animation:low .5s ease-in-out infinite}@keyframes low{50%{opacity:.6}}
+#f{display:flex;height:84px;max-width:760px;margin:auto}
+#f input{flex:1;border:0;background:none;color:var(--ink);font-size:23px;font-weight:700;padding:0 4px 0 16px;outline-offset:-4px;caret-color:var(--r)}
+#f input::placeholder{color:#6b7787;font-weight:500}
+.secs{align-self:center;font:400 28px/1 var(--naslov);width:1.7em;text-align:center;font-variant-numeric:tabular-nums}
+#f .btn{border-radius:0;min-width:116px;font-size:23px;padding:0 14px}#f .btn:active{transform:none;background:var(--rd)}
+.pod{max-width:760px;margin:auto;border-top:3px solid var(--n);display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;padding:5px 8px 6px 16px;min-height:48px}
+.hint{flex:1 1 180px;font-size:15px;line-height:1.25}
+.tries{display:flex;flex-wrap:wrap;gap:5px 10px;flex-basis:100%}.tries:empty{display:none}.tries span{color:var(--rd);text-decoration:line-through;font-size:15px}
+.lnk{margin-left:auto;min-height:44px;padding:4px 10px;border:0;background:none;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.sug{min-height:40px;padding:4px 12px;border:0;border-radius:4px;background:var(--y);color:var(--n);font-weight:700}
+.shake{animation:sh .35s}@keyframes sh{20%{transform:translateX(-9px)}60%{transform:translateX(9px)}}
+.secs.beat{animation:beat .4s ease-out;color:var(--r)}@keyframes beat{30%{transform:scale(1.5)}}
+.tier{display:flex;align-items:center;gap:12px}
+.tier strong{display:block;font:400 23px/1.1 var(--naslov)}.tier span{font-size:15px;color:var(--mute)}
+.tier .pts{margin-left:auto;font:400 28px/1 var(--naslov);color:var(--r);white-space:nowrap;font-variant-numeric:tabular-nums}
+.gem{flex:none}.tier .gem{animation:zig .5s cubic-bezier(.3,1.7,.5,1) both}
+.calc{display:flex;flex-wrap:wrap;gap:2px 16px;margin-top:8px;font-size:15px}
+#panel .sub,#panel .note{margin:7px 0 0;font-size:15px;color:var(--mute);line-height:1.35}
+.bars{display:grid;gap:4px;margin-top:8px}.bars div{position:relative;display:flex;justify-content:space-between;padding:3px 10px;font-size:14px;background:#10243e14}.bars i{position:absolute;inset:0 auto 0 0;background:#7fb3bd80}.bars span{position:relative}.bars .me{outline:2px solid var(--r)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}.row>.main:only-child{flex:1;min-height:52px;font-size:22px}
+.row input{flex:1 1 170px;min-height:46px;padding:8px 14px;border:3px solid var(--n);border-radius:4px;background:#fff;color:var(--ink);font-size:16px}
+#panel .btn:not(.main){background:var(--n);color:var(--b)}#panel .btn.sm[aria-pressed=false]{background:#10243e1f;color:var(--ink)}
+.trip{display:flex;flex-wrap:wrap;gap:5px 14px;font-size:14px;color:#6b7787}.trip .ok{color:var(--ink);font-weight:700}.trip .ok::before{content:"";display:inline-block;width:11px;height:11px;margin-right:6px;border-radius:50%;border:3.5px solid var(--r);background:#fff}
+.summit{margin-top:10px;padding:9px 12px;background:var(--y);font-weight:700;font-size:15px}
+.share{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}.sq{font-size:21px;letter-spacing:2px}.reveal-sq{display:inline-block;animation:zig .5s cubic-bezier(.3,1.5,.5,1) both}
+.next b{font-variant-numeric:tabular-nums}.rows{display:grid;gap:8px;margin-top:8px}.rows div{display:grid;grid-template-columns:16px minmax(0,1fr) auto;gap:10px;font-size:15px}.rows em{font-style:normal;color:var(--mute)}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;margin-top:3px;box-shadow:inset 0 0 0 1.5px #10243e66}.all .dot{margin:0 5px -2px 0}
+.lb{display:grid;margin-top:8px}.lb div{display:grid;grid-template-columns:30px minmax(0,1fr) auto auto;gap:9px;padding:7px 4px;font-size:15px;border-bottom:1px solid var(--line)}.lb .me{background:var(--y)}.lb small{letter-spacing:-1px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+details{margin-top:10px}summary{cursor:pointer;font-weight:700;min-height:40px;padding-top:8px}.all p{font-size:14px;margin:8px 0}
+/* ---- okno ---- */
+#sheet{position:fixed;inset:0;z-index:12;background:#081424d9;display:none;place-items:center;padding:16px}#sheet.open{display:grid}
+.box{position:relative;background:var(--b);color:var(--ink);max-width:560px;width:100%;max-height:88dvh;overflow:auto;padding:42px 22px 22px;animation:vstop .35s}
+.box::before{content:"";position:absolute;left:0;right:0;top:0;height:26px;background:var(--pas) 50% 0/auto 26px}
+.box h2{font-size:26px;line-height:1.1;margin:8px 0}.box p{margin:6px 0}.note{font-size:15px;color:var(--mute)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}.stats b{display:block;font:400 29px/1.1 var(--naslov);color:var(--r)}.stats span{font-size:14px}
+.tstep{display:flex;gap:7px;margin-bottom:14px}.tstep i{width:16px;height:16px;border-radius:50%;border:2.5px solid #10243e55}.tstep i.on{border:5px solid var(--r);background:#fff}
+.ladder{display:grid;gap:7px;margin:10px 0}.ladder div{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:10px;align-items:center}
+/* ---- izbira sveta: dve polovici, ki se ob začetku razpreta ---- */
+#izbira{position:fixed;inset:64px 0 0;z-index:6;overflow:hidden;--k:calc(min(100vw,900px)*.15)}
+.pol{position:absolute;left:0;right:0;border:0;padding:0;overflow:hidden;color:var(--b);text-align:left;background:var(--n);transition:transform .75s cubic-bezier(.7,0,.3,1)}
+.pol.g{top:0;height:calc(50% + var(--k));clip-path:polygon(0 0,100% 0,100% calc(100% - 2*var(--k)),0 100%);z-index:1;color:var(--n)}
+.pol.j{bottom:0;height:calc(50% + var(--k));clip-path:polygon(0 calc(2*var(--k)),100% 0,100% 100%,0 100%)}
+.pol>img.sl{position:absolute;left:50%;transform:translateX(-50%);width:max(100%,56dvh);max-width:none}
+.pol.g>img.sl{top:max(-33vw,-20dvh)}.pol.j>img.sl{top:max(-24vw,-15dvh)}
+.pol .lik{position:absolute}.pol.g .lik{width:104px;left:calc(50% - 14px);bottom:calc(var(--k) + 26px)}.pol.j .lik{width:min(60vw,300px);left:50%;margin-left:max(-30vw,-150px);top:44%;animation:lebdi 3.4s ease-in-out infinite}
+.pol .nap{position:absolute;left:18px;right:18px}.pol.g .nap{top:16px}.pol.j .nap{left:0;right:0;bottom:0;padding:13px 18px 18px;background:var(--n);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pol b{display:block;font:400 clamp(34px,10.500vw,54px)/.95 var(--naslov)}.pol small{display:block;font-size:17px;font-weight:700;margin-top:5px}
+.pol .gumb{display:inline-block;background:var(--r);color:#fff;font:400 20px/1 var(--naslov);padding:13px 18px;border-radius:4px;white-space:nowrap}.pol.g .gumb{position:absolute;right:0;top:0}
+.sev{position:absolute;left:-10%;width:120%;top:50%;height:34px;margin-top:-17px;z-index:2;background:var(--pas) 50% 0/auto 34px;transform:rotate(var(--kot));transition:translate .75s cubic-bezier(.7,0,.3,1),opacity .75s}
+#izbira.odpri .g{transform:translateY(-110%)}#izbira.odpri .j{transform:translateY(110%)}#izbira.odpri .sev{translate:-130% 0;opacity:0}
+@media(min-width:760px) and (orientation:landscape){#izbira{--k:4vw}
+.pol.g,.pol.j{top:0;bottom:0;height:auto}.pol.g{right:auto;width:calc(50% + var(--k));clip-path:polygon(0 0,100% 0,calc(100% - 2*var(--k)) 100%,0 100%)}.pol.j{left:auto;width:calc(50% + var(--k));clip-path:polygon(calc(2*var(--k)) 0,100% 0,100% 100%,0 100%)}
+.pol>img.sl{width:100%}.pol.g>img.sl{top:-15vw}.pol.j>img.sl{top:-15vw}
+.pol.g .nap{left:32px;top:24px;right:12vw}.pol.j .nap{padding:18px 32px 24px calc(2*var(--k))}.pol b{font-size:54px}
+.pol.g .lik{width:190px;left:47%;bottom:70px}.pol.j .lik{width:340px;margin-left:-150px;top:44%}
+.pol.g .gumb{position:static;margin-top:18px}.pol.g .nap{display:grid;justify-items:start}
+#izbira.odpri .g{transform:translateX(-110%)}#izbira.odpri .j{transform:translateX(110%)}#izbira.odpri .sev{translate:0 -130%}}
+/* ---- faze ---- */
+body[data-faza=ask] header,body[data-faza=reveal] header{display:none}
+body[data-faza=intro] :is(#hud,#panel,#qbar),body[data-faza=end] #hud{display:none}
+body[data-faza=end] #qbar{top:60px}body[data-faza=end] header .pas{display:none}
+@media(max-width:480px){.hr{gap:5px;padding:10px}h1 button{font-size:22px}.btn.sm{padding:6px 8px}.btn.ic{width:36px;padding:0}#bWorld{display:none}}
+@media(max-height:560px){#hud{padding-block:6px 5px}#hud b{font-size:22px}#zone,#meter{display:none}#qbar .in{padding-block:6px 7px}#qbar h2{margin-top:3px;font-size:22px}.pas{height:14px;background-size:auto 14px}#f{height:62px}}
+@media(prefers-reduced-motion:reduce){*,*::after,*::before{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="px4" x="0" y="0" width="1" height="1"><feFlood x="1.5" y="1.5" height="1" width="1"/><feComposite width="4" height="4"/><feTile result="a"/><feComposite in="SourceGraphic" in2="a" operator="in"/><feMorphology operator="dilate" radius="2"/></filter><filter id="px2" x="0" y="0" width="1" height="1"><feFlood x="1" y="1" height="1" width="1"/><feComposite width="3" height="3"/><feTile result="a"/><feComposite in="SourceGraphic" in2="a" operator="in"/><feMorphology operator="dilate" radius="1.5"/></filter></defs></svg>
-<div id="scene" aria-hidden="true"><div id="world"></div><div id="olm"><img id="olmImg" alt=""></div><div id="lamp"></div><canvas id="fx"></canvas></div>
-<header><h1 id="ttl">Brezno</h1><button class="btn sm" id="mDaily" aria-pressed="true">Dnevni<span class="wide vb"> spust</span></button><button class="btn sm" id="mFree" aria-pressed="false">Prosti<span class="wide vb"> spust</span></button><button class="btn sm ic" id="bWorld" aria-label="Zamenjaj svet"></button><button class="btn sm ic" id="bHelp" aria-label="Navodila"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 9a3 3 0 1 1 4 2.8c-.7.3-1 .9-1 1.7V14"/><circle cx="12" cy="18" r=".6" fill="currentColor"/></svg></button><button class="btn sm ic" id="bSound"></button><button class="btn sm ic" id="bStats" aria-label="Statistika"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="12" width="4" height="8" rx="1"/><rect x="10" y="7" width="4" height="13" rx="1"/><rect x="16" y="3" width="4" height="17" rx="1"/></svg></button></header>
+<body data-faza="intro">
+<div id="scene" aria-hidden="true"><div id="back"></div><div id="world"></div><div id="lamp"></div><div id="luci"></div><div id="olm"><div class="lebdi"></div></div><div id="front"></div><canvas id="fx"></canvas></div>
+<header><div class="hr"><h1><button id="ttl">Brezno</button></h1><button class="btn sm" id="mDaily" aria-pressed="true">Dnevni</button><button class="btn sm" id="mFree" aria-pressed="false">Prosti</button><button class="btn sm ic" id="bWorld" aria-label="Zamenjaj svet"></button><button class="btn sm ic" id="bHelp" aria-label="Navodila"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 9a3 3 0 1 1 4 2.8c-.7.3-1 .9-1 1.7V14"/><circle cx="12" cy="18" r=".6" fill="currentColor"/></svg></button><button class="btn sm ic" id="bSound"></button><button class="btn sm ic" id="bStats" aria-label="Statistika"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="12" width="4" height="8" rx="1"/><rect x="10" y="7" width="4" height="13" rx="1"/><rect x="16" y="3" width="4" height="17" rx="1"/></svg></button></div></header>
+<div id="izbira"></div>
+<div id="qbar"><div class="in" id="qin"></div><div class="pas"></div></div>
 <div id="hud"><b id="depth">0 m</b><span id="hudl">globina</span><div id="zone">Vhod v brezno</div><div id="meter"><div class="tr" id="mtr"><i id="mfill"></i></div><small id="mnext"></small></div></div>
-<section id="panel" aria-live="polite"><h2>Brezno</h2><p class="rule">Nalagam jamo…</p></section>
+<section id="panel" aria-live="polite"></section>
 <div id="sheet" role="dialog" aria-modal="true"><div class="box" id="sheetBox"></div></div>
 <script src="data.js"></script>
 <script src="data2.js"></script>
@@ -350,143 +269,69 @@ function saveMine(fn){
 function recordAnswer(cid,key){saveMine(m=>{m.a[cid]=m.a[cid]||{};m.a[cid][key]=(m.a[cid][key]||0)+1})}
 function recordUnknown(cid,raw){const t=String(raw).trim().slice(0,60);if(!t)return;saveMine(m=>{const l=m.u[cid]=m.u[cid]||[];if(!l.includes(t)){l.push(t);if(l.length>60)l.shift()}})}
 
-/* ---------- cave scene ---------- */
-const OFF=70;let PXM=8,W=0,H=0,visW=0,olmX=0,olmY=0,lastW=0,lastH=0,camM=0,vel=0,diving=false,shake=0,olmDy=0;
+/* ---------- prizor: ozadje, svet, luč, ospredje ---------- */
+const OFF=70;let PXM=9,W=0,H=0,olmX=0,olmY=0,lastW=0,lastH=0,camM=0,vel=0,diving=false,shake=0,olmDy=0,Y0=0,OZ=[],OP=[],GREB=[],FR=[];
+const PK=840.5,MIR=matchMedia("(prefers-reduced-motion:reduce)");let WH=0;
+const trailX=m=>{const a=Math.min(70,W*.12),f=m>700?Math.max(.15,1-(m-700)/150):1;return Math.sin(Math.max(0,m)/9)*a*f};
+const olmPX=()=>TH.id==="gora"?olmX+trailX(Math.min(camM,PK)):olmX;
+const jamaHalf=y=>{const m=Math.max(0,y-Y0)/PXM;return Math.min(W*.43,Math.min(W*.4,290)+m*.03)+Math.sin(m/18)*Math.min(26,W*.05)+Math.sin(m/6.3)*9};
 function layout(){
  W=innerWidth;H=innerHeight;if(W===lastW&&H===lastH)return;
  const kb=W===lastW&&lastH&&H<lastH*.85&&document.activeElement&&document.activeElement.tagName==="INPUT";
- if(kb||(W===lastW&&Math.abs(H-lastH)<lastH*.15&&lastH)){lastH=H;return}lastW=W;lastH=H;
- const desk=W>=900;visW=desk?W-Math.min(540,W*.46)-40:W;
- olmX=visW*.5;olmY=TH.id==="gora"?(desk?H*.6:Math.max(H*.355,205)):(desk?H*.40:Math.max(H*.31,170));PXM=Math.max(6,H/100);$("olm").style.left=olmX+"px";
- const c=$("fx");c.width=W*devicePixelRatio;c.height=H*devicePixelRatio;c.style.width=W+"px";c.style.height=H+"px";
+ if(kb||(W===lastW&&Math.abs(H-lastH)<lastH*.15&&lastH)){return}lastW=W;lastH=H;
+ olmX=W*.5;olmY=TH.id==="gora"?Math.max(H*.47,290):Math.max(H*.36,250);PXM=Math.max(7,H/84);$("olm").style.left=olmX+"px";
+ const c=$("fx"),d=Math.min(2,devicePixelRatio);c.width=W*d;c.height=H*d;c.style.width=W+"px";c.style.height=H+"px";
  drawWorld();if(!diving)camM=S?depth():0;place();
 }
-function drawWorld(){if(TH.id==="gora")drawMountain();else drawCave()}
-function drawCave(){
- const r=rng("brezno-jama"),y0=OFF*PXM,wh=(MAXD+300)*PXM+y0,cx=olmX,step=30;
- const half=y=>{const m=Math.max(0,y-y0)/PXM;return Math.min(visW*.44,150+m*.07)+Math.sin(m/18)*34+Math.sin(m/6.3)*12};
- const edge=(side,off,jit)=>{let d="";for(let y=y0;y<=wh;y+=step){const h=half(y+off)+(r()-.5)*jit;d+=` L${(side<0?Math.max(6,cx-h):Math.min(W-6,cx+h)).toFixed(1)} ${y}`}return d};
- const L=`M0 ${y0}${edge(-1,0,36)} L0 ${wh}Z`,R=`M${W} ${y0}${edge(1,90,36)} L${W} ${wh}Z`;
- const L2=`M0 ${y0}${edge(-1,0,20).replace(/L([\d.]+)/g,(m,x)=>"L"+(Math.max(0,+x-34)).toFixed(1))} L0 ${wh}Z`;
- const R2=`M${W} ${y0}${edge(1,90,20).replace(/L([\d.]+)/g,(m,x)=>"L"+(Math.min(W,+x+34)).toFixed(1))} L${W} ${wh}Z`;
- let deco="";
- for(let i=0;i<200;i++){const m=r()*MAXD,y=m*PXM+y0+40,side=r()<.5?-1:1,x=cx+side*(half(y)*(.86+r()*.12)),len=(18+r()*70)*Math.min(1.2,PXM/8)*(W<600?.6:1);
-  if(m<250){deco+=`<path d="M${x-7} ${y}Q${x} ${y+len*.4} ${x} ${y+len}Q${x} ${y+len*.4} ${x+7} ${y}Z" fill="#d8c79c" opacity="${(.35+r()*.4).toFixed(2)}"/><path d="M${x-7} ${y+len*1.6}Q${x} ${y+len*1.3} ${x} ${y+len*.9}Q${x} ${y+len*1.3} ${x+7} ${y+len*1.6}Z" fill="#b9a982" opacity=".3"/>`}
-  else if(m<400){deco+=`<circle cx="${x}" cy="${y}" r="${(2+r()*4).toFixed(1)}" fill="#7ff0d8" opacity="${(.25+r()*.5).toFixed(2)}"/><circle cx="${x}" cy="${y}" r="${(10+r()*10).toFixed(1)}" fill="#7ff0d8" opacity=".06"/>`}
-  else{const col=m>600?"#ffadb1":"#b9a3ff",s=len*.5;deco+=`<path d="M${x} ${y-s}L${x+s*.35} ${y}L${x} ${y+s*.7}L${x-s*.35} ${y}Z" fill="${col}" opacity="${(.4+r()*.4).toFixed(2)}"/><path d="M${x} ${y-s}L${x+s*.12} ${y}L${x} ${y+s*.7}Z" fill="#fff" opacity=".35"/><circle cx="${x}" cy="${y}" r="${Math.min(26,s*.9)}" fill="${col}" opacity=".07"/>`}}
- for(let i=0;i<40;i++){const y=(600+r()*350)*PXM+y0,x=cx+(r()-.5)*visW*.5;deco+=`<circle cx="${x}" cy="${y}" r="${2+r()*3}" fill="#ffadb1" opacity=".45"/>`}
- const ry=250*PXM+y0;
- let marks="";for(let m=50;m<=MAXD;m+=50){const yy=m*PXM+y0,xr=cx+half(yy),big=m%100===0;marks+=`<line x1="${xr-(big?16:8)}" x2="${xr}" y1="${yy}" y2="${yy}" stroke="#9fb7b3" opacity=".5"/>${big?`<text x="${xr-22}" y="${yy+4}" text-anchor="end" fill="#9fb7b3" font-size="13" font-family="Nunito" opacity=".75">${(m*10).toLocaleString("sl-SI")} m</text>`:""}`}
- const zl=ZONES.slice(1).map(([m,n])=>`<text x="${cx}" y="${m*PXM+y0-24}" text-anchor="middle" fill="#ecdfc2" font-size="${W<900?15:22}" font-family="Fredoka" font-weight="700" opacity="${W<900?.14:.22}">${n}</text>`).join("");
- const hw=half(y0)+10,hills=`M0 ${y0-40} C ${W*.15} ${y0-130} ${W*.3} ${y0-60} ${W*.45} ${y0-100} S ${W*.8} ${y0-160} ${W} ${y0-70} V ${y0} H0Z`;
- const hills2=`M0 ${y0-90} C ${W*.2} ${y0-170} ${W*.4} ${y0-120} ${W*.6} ${y0-180} S ${W*.9} ${y0-140} ${W} ${y0-190} V ${y0} H0Z`;
- const stars=Array.from({length:90},()=>`<circle cx="${(r()*W).toFixed(0)}" cy="${(r()*(y0-180)).toFixed(0)}" r="${(r()*1.4+.3).toFixed(1)}" fill="#fff" opacity="${(r()*.6+.2).toFixed(2)}"/>`).join("");
- const ground=`M0 ${y0-28} Q ${W*.2} ${y0-40} ${cx-hw-30} ${y0-26} L${cx-hw} ${y0+6} L${cx-hw+16} ${y0+30} L0 ${y0+40}Z M${W} ${y0-30} Q ${W*.8} ${y0-44} ${cx+hw+30} ${y0-24} L${cx+hw} ${y0+8} L${cx+hw-14} ${y0+32} L${W} ${y0+40}Z`;
- const rays=[-.6,-.2,.25,.6].map(k=>`<path d="M${cx+k*hw} ${y0-10} L${cx+k*hw*1.6-60} ${y0+120*PXM/8*4} L${cx+k*hw*1.6+60} ${y0+120*PXM/8*4}Z" fill="url(#ray)"/>`).join("");
- $("world").style.height=wh+"px";
- setWorldSVG(`<svg width="${W}" height="${wh}" viewBox="0 0 ${W} ${wh}"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1830"/><stop offset="1" stop-color="#2d5a72"/></linearGradient><linearGradient id="sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6064"/><stop offset=".06" stop-color="#183a3e"/><stop offset=".22" stop-color="#0d2529"/><stop offset=".33" stop-color="#0b2a30"/><stop offset=".45" stop-color="#0b1622"/><stop offset=".62" stop-color="#160d24"/><stop offset=".8" stop-color="#1c0d18"/><stop offset="1" stop-color="#04040a"/></linearGradient><linearGradient id="rock" x1="0" x2="1"><stop offset="0" stop-color="#03080a"/><stop offset="1" stop-color="#1e383c"/></linearGradient><linearGradient id="rock2" x1="1" x2="0"><stop offset="0" stop-color="#03080a"/><stop offset="1" stop-color="#1e383c"/></linearGradient><linearGradient id="riv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f8f9a" stop-opacity="0"/><stop offset=".5" stop-color="#46c6d2" stop-opacity=".5"/><stop offset="1" stop-color="#2f8f9a" stop-opacity="0"/></linearGradient><linearGradient id="ray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe9ff" stop-opacity=".16"/><stop offset="1" stop-color="#cfe9ff" stop-opacity="0"/></linearGradient></defs>
- <rect width="${W}" height="${y0}" fill="url(#sky)"/>${stars}<circle cx="${W*.82}" cy="${y0*.3}" r="30" fill="#f3ead2" opacity=".9"/><circle cx="${W*.82}" cy="${y0*.3}" r="60" fill="#f3ead2" opacity=".06"/><path d="${hills2}" fill="#0f2630"/><path d="${hills}" fill="#123034"/>
- <rect y="${y0-10}" width="${W}" height="${wh-y0+10}" fill="url(#sh)"/>${rays}<rect class="river" y="${ry-90}" width="${W}" height="180" fill="url(#riv)"/>
- <path class="river" d="M0 ${ry} Q ${W/4} ${ry-12} ${W/2} ${ry} T ${W} ${ry}" stroke="#8fe8ef" stroke-opacity=".45" fill="none" stroke-width="2"/>
- <path d="${L}" fill="url(#rock)"/><path d="${R}" fill="url(#rock2)"/><path d="${L2}" fill="#02060a" opacity=".55"/><path d="${R2}" fill="#02060a" opacity=".55"/>${deco}${marks}${zl}
- <path d="${ground}" fill="#1f3f3a"/><path d="M0 ${y0-28} Q ${W*.2} ${y0-40} ${cx-hw-30} ${y0-26}M${W} ${y0-30} Q ${W*.8} ${y0-44} ${cx+hw+30} ${y0-24}" stroke="#4f7f5a" stroke-width="4" fill="none"/><text x="${cx}" y="${y0-70}" text-anchor="middle" fill="#ecdfc2" font-size="15" font-family="Fredoka" opacity=".6">Kraški svet</text></svg>`,wh);
+function drawWorld(){
+ const up=TH.id==="gora",A=BREZNO_SPR,img=u=>`<img alt="" src="${u}">`;let w;Y0=OFF*PXM;
+ if(up){WH=(OFF+MAXG+130)*PXM;const Y=m=>WH-(m+OFF)*PXM,o=A.ozadje("gora",W,H,olmX,W*.42);
+  w=A.svet.gora({W,wh:WH,cx:olmX,PXM,Y,trailX,PK,lab:m=>TH.metres(m).toLocaleString("sl-SI",{useGrouping:"always"})+" m"});$("back").innerHTML=o.nebo.map(img).join("")+img(o.grebeni)+img(o.triglav)}
+ else{WH=(MAXD+70)*PXM+Y0;w=A.svet.jama({W,wh:WH,y0:Y0,cx:olmX,PXM,half:jamaHalf,maxd:MAXD,lab:m=>(m*10).toLocaleString("sl-SI",{useGrouping:"always"})+" m"});
+  $("back").innerHTML=A.ozadje("jama",W,H,olmX,Math.min(W*.46,330)).map(img).join("")}
+ OZ=[...$("back").children];GREB=up?OZ.splice(3):[];OP=OZ.map(()=>-1);
+ $("world").style.height=$("luci").style.height=WH+"px";$("world").innerHTML=w.svg+w.predmeti;$("luci").innerHTML=w.luci;
+ // ospredje: v jami temne skale ob robu, na gori oblaki; drsi hitreje od sveta
+ const fw=Math.min(150,W*.27),skala=s=>"data:image/svg+xml,"+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 220"><path transform="${s?"translate(100 0) scale(-1 1)":""}" d="M-5 0L30 14L22 40L52 62L44 128L30 84L24 152L10 110L-5 220Z" fill="#071222"/></svg>`);
+ $("front").innerHTML=up?[0,1,2].map(i=>`<img alt="" src="${A.oblak("#ffffff")}" style="width:${W*(.5+i*.12)}px;opacity:.92">`).join(""):[0,1,0].map(s=>`<img alt="" src="${skala(s)}" style="width:${fw}px">`).join("");
+ FR=[...$("front").children].map((e,i)=>({e,x:up?[-.25,.62,-.3][i]*W:[-fw*.3,W-fw*.7,-fw*.45][i],o:i*H*(up?1.5:1.15)+H*.9,r:H*(up?4.5:3.45)}));
+ const R=Math.max(W*.62,320);$("lamp").innerHTML=up?"":`<i style="background:radial-gradient(circle at ${olmX}px ${olmY}px,transparent 60px,#040a18d9 ${R}px,#040a18f5 ${R*1.7}px)"></i><i style="background:radial-gradient(circle at ${olmX}px ${olmY}px,transparent 40px,#02060fd9 ${R*.62}px,#02060f ${R}px)"></i><i style="background:radial-gradient(circle at ${olmX}px ${olmY}px,#ffb9b0aa,#ff8f8f33 90px,transparent 170px)"></i>`;
 }
-
-/* ---------- mountain scene: Triglav from Vrata ---------- */
-let WH=0;
-const PK=840.5;
-const trailX=m=>{const a=Math.min(70,visW*(W<600?.12:.17)),f=m>700?Math.max(.15,1-(m-700)/150):1;return Math.sin(Math.max(0,m)/9)*a*f};
-const olmPX=()=>TH.id==="gora"?olmX+trailX(Math.min(camM,PK)):olmX;
-function drawMountain(){
- const r=rng("triglav-gora"),OB=OFF,TOP=230,wh=(OB+MAXG+TOP)*PXM;WH=wh;
- const Y=m=>wh-(m+OB)*PXM,cx=olmX,yp=Y(PK),sc=Math.min(1.2,PXM/8)*(W<600?.8:1);
- const hw=m=>{const k=Math.max(0,Math.min(1,m/PK));return(Math.max(visW,W*.6)*.62+60)*Math.pow(1-k,.8)+30};
- const peakX=cx+trailX(PK);
- let Ld="",Rd="";
- for(let m=-OB;m<PK-4;m+=5){const j=(r()-.5)*Math.min(30,hw(m)*.14);Ld+=` L${(cx-hw(m)+j).toFixed(1)} ${Y(m).toFixed(1)}`}
- for(let m=PK-4;m>=-OB;m-=5){const j=(r()-.5)*Math.min(30,hw(m)*.14);Rd+=` L${(cx+hw(m)*1.06+j).toFixed(1)} ${Y(m).toFixed(1)}`}
- const massif=`M${(cx-hw(-OB)).toFixed(1)} ${wh}${Ld} L${peakX.toFixed(1)} ${(yp-16).toFixed(1)}${Rd} L${(cx+hw(-OB)*1.06).toFixed(1)} ${wh}Z`;
- const range=(top,amp,col,op)=>{let d=`M0 ${wh}`;for(let x=0;x<=W+40;x+=40){d+=` L${x} ${(Y(top)+(r()-.5)*amp*PXM+Math.sin(x/97)*amp*PXM*.6).toFixed(1)}`}return`<path d="${d} L${W} ${wh}Z" fill="${col}" opacity="${op}"/>`};
- const ranges=range(720,40,"#506b99",.45)+range(520,50,"#3d5683",.7)+range(300,60,"#2c4369",.9);
- let trees=[];
- for(let i=0;i<190;i++){const m=r()*215-OB,y=Y(m),x=cx+(r()*2-1)*hw(m)*.96;if(Math.abs(x-(cx+trailX(m)))<34*sc)continue;const s2=(12+r()*14)*sc*(1-Math.max(0,m)/260),col=["#1c4429","#245535","#2d6040","#18392a"][Math.floor(r()*4)];
-  trees.push([y,`<path d="M${x} ${y-s2*2.3}L${x+s2*.62} ${y-s2*1.1}L${x+s2*.3} ${y-s2*1.1}L${x+s2*.9} ${y-s2*.2}L${x+s2*.4} ${y-s2*.2}L${x+s2} ${y+s2*.6}L${x-s2} ${y+s2*.6}L${x-s2*.4} ${y-s2*.2}L${x-s2*.9} ${y-s2*.2}L${x-s2*.3} ${y-s2*1.1}L${x-s2*.62} ${y-s2*1.1}Z" fill="${col}"/><rect x="${x-1.5}" y="${y+s2*.6}" width="3" height="${s2*.35}" fill="#3b2a1c"/>`])}
- for(let i=0;i<150;i++){const m=120+r()*320,y=Y(m),x=cx+(r()*2-1)*hw(m)*.9;if(Math.abs(x-(cx+trailX(m)))<26*sc)continue;const s2=(5+r()*9)*sc;trees.push([y,`<ellipse cx="${x}" cy="${y}" rx="${s2*1.5}" ry="${s2*.8}" fill="${r()<.5?"#3d6b3a":"#4f7d43"}" opacity=".9"/><ellipse cx="${x-s2*.3}" cy="${y-s2*.3}" rx="${s2*.7}" ry="${s2*.4}" fill="#6b9a58" opacity=".5"/>`])}
- for(let i=0;i<170;i++){const m=140+r()*(PK-150),y=Y(m),x=cx+(r()*2-1)*hw(m)*.92;const s2=(4+r()*10)*sc;trees.push([y,`<path d="M${x-s2} ${y}L${x-s2*.5} ${y-s2*.9}L${x+s2*.4} ${y-s2}L${x+s2} ${y}Z" fill="#8e979e"/><path d="M${x-s2*.5} ${y-s2*.9}L${x+s2*.4} ${y-s2}L${x+s2*.1} ${y-s2*.4}Z" fill="#c3cad0" opacity=".7"/>`])}
- for(let i=0;i<120;i++){const m=430+r()*(PK-430),y=Y(m),x=cx+(r()*2-1)*hw(m)*.95;if(r()>(m-380)/460)continue;const s2=(8+r()*22)*sc;trees.push([y,`<ellipse cx="${x}" cy="${y}" rx="${s2*1.6}" ry="${s2*.45}" fill="#f4f7fa" opacity=".9"/>`])}
- for(let i=0;i<40;i++){const m=280+r()*320,y=Y(m),x=cx+(r()*2-1)*hw(m)*.85;const blue=r()<.6;trees.push([y,blue?`<circle cx="${x}" cy="${y}" r="${2.4*sc}" fill="#3f6dff"/><circle cx="${x}" cy="${y}" r="${6*sc}" fill="#5b8cff" opacity=".15"/>`:`<path d="M${x} ${y-4*sc}L${x+1.2*sc} ${y-1.2*sc}L${x+4*sc} ${y}L${x+1.2*sc} ${y+1.2*sc}L${x} ${y+4*sc}L${x-1.2*sc} ${y+1.2*sc}L${x-4*sc} ${y}L${x-1.2*sc} ${y-1.2*sc}Z" fill="#fffdf2" opacity=".9"/>`])}
- trees.sort((a,b)=>a[0]-b[0]);
- const gl=Y(575),glx=cx-hw(575)*.55;const glacier=`<path d="M${glx-hw(575)*.32} ${gl+30*sc}C${glx-hw(575)*.3} ${gl-20*sc} ${glx+hw(575)*.2} ${gl-40*sc} ${glx+hw(575)*.36} ${gl+10*sc}C${glx+hw(575)*.2} ${gl+40*sc} ${glx-hw(575)*.1} ${gl+50*sc} ${glx-hw(575)*.32} ${gl+30*sc}Z" fill="#e8f3fb" opacity=".95"/><path d="M${glx-hw(575)*.2} ${gl+20*sc}L${glx} ${gl}M${glx+hw(575)*.05} ${gl+30*sc}L${glx+hw(575)*.2} ${gl+8*sc}" stroke="#9cc4dd" stroke-width="2" opacity=".7"/>`;
- let strata="";for(let m=150;m<PK-30;m+=16){const y=Y(m),w=hw(m)*.95;strata+=`<path d="M${cx-w} ${y}Q${cx} ${y+(r()-.3)*16} ${cx+w} ${y-6}" stroke="#000" stroke-opacity=".08" fill="none" stroke-width="2"/>`}
- let face="";const f0=Y(330),f1=Y(70);for(let i=0;i<60;i++){const y=f0+r()*(f1-f0),x=cx-hw(200)*(.15+r()*.75),L=(30+r()*90)*sc;face+=`<path d="M${x} ${y}l${(r()-.5)*8} ${L*.5}l${(r()-.5)*8} ${L*.5}" stroke="#2b3238" stroke-opacity=".22" stroke-width="${1+r()*1.5}" fill="none"/>`}
- let tr="M";for(let m=-OB;m<=PK;m+=2)tr+=`${(cx+trailX(m)).toFixed(1)} ${Y(m).toFixed(1)} L`;tr=tr.slice(0,-2);
- let cab="";for(let m=700;m<PK;m+=2)cab+=(m===700?"M":"L")+`${(cx+trailX(m)+9).toFixed(1)} ${(Y(m)-6).toFixed(1)} `;
- let pegs="";for(let m=702;m<PK;m+=10)pegs+=`<line x1="${cx+trailX(m)+9}" y1="${Y(m)-6}" x2="${cx+trailX(m)+9}" y2="${Y(m)+4}" stroke="#7d868d" stroke-width="2"/>`;
- const hx=cx-Math.min(150,visW*.32),hy=Y(-22);
- const house=(x,y,w,h,label)=>`<g><rect x="${x-w/2}" y="${y-h}" width="${w}" height="${h}" fill="#ece3cf" stroke="#8a7c62"/><path d="M${x-w/2-6} ${y-h}L${x} ${y-h-h*.75}L${x+w/2+6} ${y-h}Z" fill="#b8382d"/>${Array.from({length:Math.floor(w/16)},(_,k)=>`<rect x="${x-w/2+6+k*16}" y="${y-h*.62}" width="7" height="8" fill="#ffd98a" opacity=".85"/>`).join("")}<text x="${x}" y="${y+16}" text-anchor="middle" fill="#f6f1e3" font-size="12" font-family="Nunito" font-weight="600" opacity=".85">${label}</text></g>`;
- const kx=cx+Math.min(115,visW*.28),ky=Y(678);
- const kred=house(kx,ky,84*sc,24*sc,"Triglavski dom na Kredarici")+`<rect x="${kx-70*sc}" y="${ky-30*sc}" width="16" height="${30*sc}" fill="#ece3cf" stroke="#8a7c62"/><path d="M${kx-70*sc-3} ${ky-30*sc}L${kx-62*sc} ${ky-46*sc}L${kx-70*sc+19} ${ky-30*sc}Z" fill="#7a2b24"/>`+flag(kx+48*sc,ky-24*sc,30);
- const tower=`<g><circle cx="${peakX}" cy="${yp-30}" r="90" fill="#ffe08a" opacity=".12"/><rect x="${peakX-8}" y="${yp-44}" width="16" height="28" fill="#cbd2d8" stroke="#7f8a92"/><path d="M${peakX-10} ${yp-44}L${peakX} ${yp-58}L${peakX+10} ${yp-44}Z" fill="#9aa5ad"/><rect x="${peakX-3}" y="${yp-36}" width="6" height="8" fill="#39424a"/>${flag(peakX,yp-58,22)}</g>`;
- let marks="";const xr=Math.min(W-8,cx+visW*.47);for(let a=1100;a<=2800;a+=100){const m=(a-1015)/2.2,yy=Y(m),big=a%500===0||a===2800;marks+=`<line x1="${xr-(big?16:8)}" x2="${xr}" y1="${yy}" y2="${yy}" stroke="#dfe8f2" opacity=".45"/>${a%200===0||big?`<text x="${xr-22}" y="${yy+4}" text-anchor="end" fill="#dfe8f2" font-size="12" font-family="Nunito" opacity=".7">${a.toLocaleString("sl-SI")} m</text>`:""}`}
- const zl=ZONES.slice(1,-1).map(([m,n])=>`<text x="${cx-Math.min(visW*.42,hw(m)*.8)}" y="${Y(m)+5}" fill="#f6f1e3" font-size="${W<900?13:18}" font-family="Fredoka" font-weight="700" opacity="${W<900?.22:.3}">${n}</text>`).join("");
- const cloud=(m,n,op,cls)=>{let c="";for(let i=0;i<n;i++){const x=r()*W,y=Y(m)+(r()-.5)*40*PXM/8,w=(60+r()*140)*sc;c+=`<g class="cloud ${r()<.5?"b":""}" style="animation-delay:-${(r()*20).toFixed(1)}s"><ellipse cx="${x}" cy="${y}" rx="${w}" ry="${w*.28}" fill="#fff" opacity="${op}"/><ellipse cx="${x+w*.3}" cy="${y-w*.15}" rx="${w*.5}" ry="${w*.25}" fill="#fff" opacity="${op}"/></g>`}return c};
- const stars=Array.from({length:110},()=>{const y=r()*Y(PK+60);return`<circle class="${r()<.25?"twk":""}" cx="${(r()*W).toFixed(0)}" cy="${y.toFixed(0)}" r="${(r()*1.4+.3).toFixed(1)}" fill="#fff" opacity="${(r()*.6+.25).toFixed(2)}"/>`}).join("");
- const birds=Array.from({length:5},(_,i)=>`<g transform="translate(${(cx+(r()-.2)*visW*.6).toFixed(0)} ${(Y(640+r()*120)).toFixed(0)})"><path class="bird" style="animation-delay:-${(r()).toFixed(2)}s" d="M-9 0Q-4 -6 0 0Q4 -6 9 0" stroke="#10151b" stroke-width="2.2" fill="none"/></g>`).join("");
- $("world").style.height=wh+"px";
- setWorldSVG(`<svg width="${W}" height="${wh}" viewBox="0 0 ${W} ${wh}"><defs>
- <linearGradient id="gsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#060a1e"/><stop offset=".2" stop-color="#16244d"/><stop offset=".5" stop-color="#36598f"/><stop offset=".78" stop-color="#7fa5c8"/><stop offset="1" stop-color="#cfe0e6"/></linearGradient>
- <linearGradient id="grock" gradientUnits="userSpaceOnUse" x1="0" y1="${yp}" x2="0" y2="${wh}"><stop offset="0" stop-color="#eef3f7"/><stop offset=".1" stop-color="#c3cad1"/><stop offset=".33" stop-color="#8f979e"/><stop offset=".55" stop-color="#6d767d"/><stop offset=".72" stop-color="#506b52"/><stop offset=".85" stop-color="#2f5236"/><stop offset="1" stop-color="#25432c"/></linearGradient>
- <linearGradient id="gside" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".32"/></linearGradient>
- <clipPath id="mclip"><path d="${massif}"/></clipPath></defs>
- <rect width="${W}" height="${wh}" fill="url(#gsky)"/>${stars}
- <circle cx="${cx+visW*.36}" cy="${Y(905)}" r="120" fill="#ffd98a" opacity=".1"/><circle cx="${cx+visW*.36}" cy="${Y(905)}" r="34" fill="#fff1c9" opacity=".95"/>
- ${ranges}${cloud(560,7,.25)}
- <path d="${massif}" fill="url(#grock)"/><g clip-path="url(#mclip)"><rect width="${W}" height="${wh}" fill="url(#gside)"/>${face}${strata}${glacier}</g>
- <path d="${tr}" stroke="#2a241a" stroke-opacity=".35" stroke-width="7" fill="none" stroke-linejoin="round"/><path d="${tr}" stroke="#f6ead0" stroke-opacity=".75" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round" fill="none"/>
- <path d="${cab}" stroke="#dfe6eb" stroke-width="1.6" fill="none"/>${pegs}
- ${trees.map(t=>t[1]).join("")}
- ${house(hx,hy,70*sc,30*sc,"Aljažev dom v Vratih")}${kred}${tower}${birds}
- <text x="${peakX-20}" y="${yp-30}" text-anchor="end" fill="#fff6dc" font-size="${W<900?14:18}" font-family="Fredoka" font-weight="700">Triglav 2.864 m</text>
- <text x="${cx+trailX(775)-50}" y="${Y(775)+4}" text-anchor="end" fill="#f6f1e3" font-size="12" font-family="Nunito" opacity=".7">Mali Triglav</text>
- ${marks}${zl}${cloud(300,9,.42)}${cloud(420,5,.3)}</svg>`,wh);
-}
-function flag(x,y,h){return`<line x1="${x}" y1="${y}" x2="${x}" y2="${y-h}" stroke="#d8dde1" stroke-width="2"/><g class="flag"><rect x="${x}" y="${y-h}" width="18" height="4" fill="#fff"/><rect x="${x}" y="${y-h+4}" width="18" height="4" fill="#1b55c4"/><rect x="${x}" y="${y-h+8}" width="18" height="4" fill="#e0262f"/></g>`}
-const GOAT=`<svg viewBox="0 0 112 90"><g class="leg b"><path d="M80 54 L79 80" stroke="#d8cdb6" stroke-width="6" stroke-linecap="round"/><path d="M79 80v4" stroke="#2e2117" stroke-width="6" stroke-linecap="round"/></g><g class="leg"><path d="M46 54 L44 80" stroke="#d8cdb6" stroke-width="6" stroke-linecap="round"/><path d="M44 80v4" stroke="#2e2117" stroke-width="6" stroke-linecap="round"/></g>
-<path d="M98 40c7-4 11 0 9 5-3 0-6 0-9-2z" fill="#cfc3aa"/><path d="M32 42C36 30 60 29 80 32C95 34 101 45 96 55C91 63 70 63 50 61C38 60 31 53 32 42Z" fill="#f7f2e6"/><path d="M40 56C54 63 80 63 92 55" stroke="#d6cbb3" stroke-width="3" fill="none"/>
-<g class="leg"><path d="M86 54 L88 81" stroke="#efe7d6" stroke-width="6" stroke-linecap="round"/><path d="M88 81v4" stroke="#2e2117" stroke-width="6" stroke-linecap="round"/></g><g class="leg b"><path d="M52 55 L50 81" stroke="#efe7d6" stroke-width="6" stroke-linecap="round"/><path d="M50 81v4" stroke="#2e2117" stroke-width="6" stroke-linecap="round"/></g>
-<g class="head"><path d="M36 44C29 34 25 26 22 18L35 13C39 21 43 30 46 38Z" fill="#f7f2e6"/><path d="M11 19C11 12 20 8 30 10C37 11 39 16 37 21C33 27 20 29 14 27C10 25 9 22 11 19Z" fill="#fbf8f0"/><path d="M13 23C20 19 28 16 35 14" stroke="#4a3a2a" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="25" cy="16.5" r="1.9" fill="#1b1410"/><circle cx="12.5" cy="21" r="1.3" fill="#3a2c22"/><path d="M34 11l9-6-2 10z" fill="#ece2cd"/>
-<g class="horn" fill="none" stroke="#f3c34a" stroke-width="3.4" stroke-linecap="round"><path d="M26 11C24 3 28-4 35-3C33-1 30 2 30 10"/><path d="M30 11C29 4 33-1 39 0C37 2 34 5 34 11"/></g></g></svg>`;
-let OLMF=null,olmT=0;
-setInterval(()=>{if(!OLMF)return;olmT++;const g=TH.id==="gora",im=$("olmImg");let f;
- if(g)f=diving?1+(olmT%2):0;else f=Math.floor(olmT/(diving?1:3))%2;
- const src=OLMF[f];if(im.getAttribute("src")!==src)im.src=src},110);
-let worldGen=0;const PXS=()=>W<600?2.5:3;
-function setWorldSVG(svg,wh){worldGen++;$("world").innerHTML=svg}
-let shown=0,zoneShown="";
+let OLMF=[],olmT=0,olmA=0;
+function utrip(){if(OLMF.length&&!MIR.matches){olmT++;const g=TH.id==="gora",f=g?(diving?1+olmT%6:0):olmT%8;if(f!==olmA){OLMF[olmA].classList.remove("on");OLMF[f].classList.add("on");olmA=f}}setTimeout(utrip,diving?(TH.id==="gora"?70:48):130)}
+utrip();
+let zoneShown="",ZZ=null,camP=0;
+const mix=(k,n)=>{const x=Math.max(0,Math.min(n-1,k)),i=Math.floor(x);return j=>j===i?1:j===i+1?x-i:0};
 function place(){
  const sx=shake?(Math.random()-.5)*shake:0,sy=shake?(Math.random()-.5)*shake:0;
- const up=TH.id==="gora",o=$("olm");
- const cm=up?Math.min(camM,PK):camM;
- $("world").style.transform=`translate(${sx}px,${(up?olmY-(WH-(cm+OFF)*PXM):olmY-(cm+OFF)*PXM+10)+sy}px)`;
+ const up=TH.id==="gora",o=$("olm"),cm=up?Math.min(camM,PK):camM;
+ const ty=(up?olmY-(WH-(cm+OFF)*PXM):olmY-(cm+OFF)*PXM)+sy,tr=`translate3d(${sx}px,${ty}px,0)`;
+ $("world").style.transform=tr;$("luci").style.transform=tr;
+ // barva ozadja: jama od tople prek modre do skoraj črne, nebo z višino temneje modro
+ const mj=up?mix(cm/PK*2,3):(()=>{const t=[0,130,270,430,620,820];let i=0;while(i<4&&cm>t[i+1])i++;return mix(i+Math.max(0,Math.min(1,((cm-t[i])/(t[i+1]-t[i])-.35)/.65)),6)})();
+ const z=up?0:Math.min(.22,Math.abs(vel)*.0016);
+ OZ.forEach((e,i)=>{let a=mj(i);if(a===0&&i<OZ.length-1&&mj(i+1)>0)a=1;if(i>0&&mj(i-1)>0&&mj(i)<1)a=mj(i);else if(a>0)a=1;if(OP[i]!==a){OP[i]=a;e.style.opacity=a;e.style.visibility=a?"visible":"hidden"}if(a&&!up)e.style.transform=`scale(${1+z})`});
+ if(up&&GREB.length){const k=cm/PK;GREB[0].style.transform=`translate3d(0,${k*H*.16}px,0)`;GREB[1].style.transform=`translate3d(0,${k*H*.75}px,0) scale(${1+k*.35})`;GREB[1].style.opacity=k>.55?Math.max(0,1-(k-.55)*5):1}
+ FR.forEach(r=>{const v=up?cm*PXM*1.5:-cm*PXM*1.5,y=(((r.o+v)%r.r)+r.r)%r.r-H*.7,vid=up?cm>250&&cm<PK-40:cm>8;r.e.style.transform=`translate3d(${r.x}px,${y}px,0)`;r.e.style.visibility=vid?"visible":"hidden"});
+ const L=$("lamp").children;if(L.length){L[0].style.opacity=Math.min(1,Math.max(0,cm-20)/420).toFixed(3);L[1].style.opacity=Math.max(0,Math.min(.94,(cm-380)/440)).toFixed(3);L[2].style.opacity=Math.min(1,cm/560).toFixed(3)}
  o.style.top=(olmY+olmDy)+"px";
- if(up){const tx=trailX(cm)+Math.max(0,Math.min(1,(camM-(PK-20))/20))*34,dir=Math.cos(Math.max(0,cm)/9)>=0?-1:1;o.style.left=(olmX+tx)+"px";o.style.transform=`scaleX(${cm>700?1:dir}) rotate(${Math.min(24,Math.abs(vel)*.3)}deg)`}
- else o.style.transform=`rotate(${-Math.min(80,Math.abs(vel)*.5)}deg)`;
- $("depth").textContent=TH.metres(Math.max(0,camM)).toLocaleString("sl-SI")+" m";
- const z=ZONES.filter(z=>camM>=z[0]).pop()||ZONES[0];if(z[1]!==zoneShown){if(zoneShown&&diving){if(up&&z===ZONES[ZONES.length-1]){banner("Na vrhu Triglava!","epic",true);sparks("#f3c34a",120);sparks("#ffffff",60);SFX.end();buzz([60,40,60,40,120])}else banner(z[1],"zone")}zoneShown=z[1];$("zone").textContent=z[1]}
+ if(up){const tx=trailX(cm)-Math.max(0,Math.min(1,(camM-(PK-20))/20))*62,dir=Math.cos(Math.max(0,cm)/9)>=0?1:-1;o.style.left=(olmX+tx)+"px";o.style.transform=`scaleX(${cm>700?1:dir}) rotate(${-Math.min(24,Math.abs(vel)*.3)}deg)`}
+ else o.style.transform=`rotate(${-Math.min(76,Math.abs(vel)*.5)}deg)`;
+ $("depth").textContent=TH.metres(Math.max(0,camM)).toLocaleString("sl-SI",{useGrouping:"always"})+" m";
+ if(!up&&diving&&camP<266&&camM>=266){sparks("#b5e8d2",50);sparks("#fff4dc",26);SFX.pljusk()}camP=camM;
+ const zn=ZONES.filter(z=>camM>=z[0]).pop()||ZONES[0];if(zn[1]!==zoneShown){if(zoneShown&&diving){if(up&&zn===ZONES[ZONES.length-1]){banner("Na vrhu!","epic",true);sparks("#ffc23d",120);sparks("#d92f2b",60);sparks("#ffffff",50);SFX.end();buzz([60,40,60,40,120])}else{clearTimeout(ZZ);ZZ=setTimeout(()=>banner(zoneShown,"zone"),220)}}zoneShown=zn[1];$("zone").textContent=zn[1]}
  meter();
- if(up)$("lamp").style.background=`radial-gradient(circle at ${olmPX()}px ${olmY+olmDy}px, rgba(255,236,170,.13) 0, rgba(0,0,0,0) 170px), linear-gradient(rgba(0,0,0,0) 55%, rgba(4,8,22,.35))`;
- else{const dark=Math.min(.8,camM/1000);$("lamp").style.background=`radial-gradient(circle at ${olmX}px ${olmY+olmDy}px, rgba(255,200,190,.12) 0, rgba(0,0,0,0) 150px, rgba(0,0,0,${dark}) 460px)`}
 }
 function camera(){if(!diving){camM=S?depth():0;vel=0;olmDy=0;place()}}
-function banner(t,kind,force){const b=document.createElement("div");b.className="banner "+kind;b.textContent=t;b.style.left=olmX+"px";const mob=W<900;if(mob&&kind==="zone"&&!force)return;b.style.top=(kind==="zone"?olmY+90:mob?olmY+75:olmY-110)+"px";document.body.appendChild(b);setTimeout(()=>b.remove(),2400)}
+function banner(t,kind){const b=document.createElement("div");b.className="banner "+kind;b.textContent=t;b.style.left=W/2+"px";b.style.top=(kind==="zone"?$("qbar").offsetHeight+14:olmY-(TH.id==="gora"?205:120))+"px";document.body.appendChild(b);setTimeout(()=>b.remove(),2300)}
 // pts decide speed and length of the dive: more metres, longer and faster dive with more effects
 function dive(pts,ti){
  const from=camM,to=S?depth():from,dist=to-from;if(dist<=0){camera();return}
  const dur=Math.min(5200,1100+pts*26),t0=performance.now(),wind=220,q=Q(ti),epic=q>=3;
  diving=true;const up=TH.id==="gora";if(up){SFX.climb((dur+wind)/1000);$("olm").classList.add("walk")}else SFX.dive((dur+wind)/1000);
  if(epic){$("scene").classList.add("flash");setTimeout(()=>$("scene").classList.remove("flash"),700)}
- if(q>=3){banner(TIERS[ti].n+"!","epic");setTimeout(()=>{sparks(TIERS[ti].c,q===4?110:60);sparks("#ffffff",q===4?50:25)},120)}
- const pop=document.createElement("div");pop.className="burst";pop.textContent="+"+fmtI(pts);pop.style.left=olmX+"px";pop.style.top=olmY-70+"px";if(W>=900)document.body.appendChild(pop);setTimeout(()=>pop.remove(),1700);
+ if(q>=3){setTimeout(()=>{sparks(TIERS[ti].c,q===4?110:60);sparks("#ffffff",q===4?50:25)},120)}
+ const pop=document.createElement("div");pop.className="burst";pop.textContent="+"+fmtI(pts);pop.style.left=olmX+"px";pop.style.top=olmY-(up?205:120)+"px";document.body.appendChild(pop);setTimeout(()=>pop.remove(),1700);
  let lastM=from,lastT=t0;
  const step=t=>{const e=t-t0;let m;
   if(e<wind){m=from-Math.sin(e/wind*Math.PI)*(.6+pts/60);olmDy=(up?1:-1)*Math.sin(e/wind*Math.PI)*12}
@@ -495,7 +340,7 @@ function dive(pts,ti){
   shake=epic&&e>wind?Math.sin(Math.min(1,(e-wind)/dur)*Math.PI)*(q===4?9:5):0;
   if(Math.random()<Math.min(.9,Math.abs(vel)/60))spawnBubble();
   place();
-  if(e<wind+dur)requestAnimationFrame(step);else{diving=false;shake=0;vel=0;olmDy=0;camM=to;$("olm").classList.remove("walk");place()}};
+  if(e<wind+dur)requestAnimationFrame(step);else{diving=false;shake=0;vel=0;olmDy=0;camM=to;$("olm").classList.remove("walk","skok");void $("olm").offsetWidth;$("olm").classList.add("skok");place()}};
  requestAnimationFrame(step);for(let i=0;i<10+pts/6;i++)spawnBubble(true);
 }
 /* particles on canvas: dust, bubbles, speed streaks */
@@ -503,13 +348,13 @@ const P=[],B=[];
 for(let i=0;i<70;i++)P.push({x:Math.random(),y:Math.random(),z:.3+Math.random()*.7});
 const K=[];
 function sparks(col,n){const x=olmPX(),y=olmY+olmDy;for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=120+Math.random()*420;K.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-160,life:1+Math.random()*.7,s:2+Math.random()*4.5,rot:Math.random()*6,vr:(Math.random()-.5)*14,c:col})}}
-function spawnBubble(burst){if(TH.id==="gora"){const x=olmPX();B.push({x:x+(Math.random()-.5)*(burst?70:30),y:olmY+olmDy+26,r:1.5+Math.random()*(burst?4:2.5),vy:-(30+Math.random()*120),vx:(Math.random()-.5)*(burst?160:70),life:1,g:1,c:["#8e979e","#b9a98a","#6d767d"][Math.floor(Math.random()*3)]});return}B.push({x:olmX+(Math.random()-.5)*(burst?90:40),y:olmY+olmDy+(Math.random()-.5)*20,r:2+Math.random()*(burst?7:4),vy:-(40+Math.random()*80),vx:(Math.random()-.5)*(burst?120:40),life:1,c:['rgba(150,112,80,A)','rgba(205,180,140,A)','rgba(110,85,70,A)'][Math.floor(Math.random()*3)]})}
+function spawnBubble(burst){if(TH.id==="gora"){const x=olmPX();B.push({x:x+(Math.random()-.5)*(burst?70:30),y:olmY+olmDy+26,r:1.5+Math.random()*(burst?4:2.5),vy:-(30+Math.random()*120),vx:(Math.random()-.5)*(burst?160:70),life:1,g:1,c:["#8e979e","#b9a98a","#6d767d"][Math.floor(Math.random()*3)]});return}B.push({x:olmX+(Math.random()-.5)*(burst?90:40),y:olmY+olmDy+(Math.random()-.5)*20,r:2+Math.random()*(burst?7:4),vy:-(40+Math.random()*80),vx:(Math.random()-.5)*(burst?120:40),life:1,c:''})}
 let lastF=performance.now();
-function fx(t){const c=$("fx"),g=c.getContext("2d"),dpr=devicePixelRatio,dt=Math.min(.05,(t-lastF)/1000);lastF=t;
+function fx(t){const c=$("fx"),g=c.getContext("2d"),dpr=Math.min(2,devicePixelRatio),dt=Math.min(.05,(t-lastF)/1000);lastF=t;
  g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);
  const sv=vel,up=TH.id==="gora";
  if(up){for(const p of P){p.y+=(sv*.012*p.z+.0035*p.z)*dt*6;p.x+=(Math.sin(t/2200+p.z*9)*.0004+.0002)*p.z;if(p.y>1.05){p.y=-.05;p.x=Math.random()}if(p.x>1.02)p.x=-.02;
-  const x=p.x*W,y=p.y*H,len=Math.min(140,Math.abs(sv)*p.z*1.4);g.fillStyle=g.strokeStyle=`rgba(255,255,255,${.25+.5*p.z})`;
+  const x=p.x*W,y=p.y*H,len=Math.min(140,Math.abs(sv)*p.z*1.4);g.fillStyle=g.strokeStyle=`rgba(255,255,255,${(.25+.5*p.z)*Math.max(Math.min(1,Math.abs(sv)/40),Math.min(1,Math.max(0,camM-380)/120))})`;
   if(len<4){g.beginPath();g.arc(x,y,.8+p.z*1.6,0,7);g.fill()}else{g.lineWidth=1+p.z;g.beginPath();g.moveTo(x,y);g.lineTo(x,y-len);g.stroke()}}}
  else for(const p of P){p.y-=(sv*.012*p.z+.004*p.z)*dt*6;p.x+=Math.sin(t/3000+p.z*9)*.00005;if(p.y<-.05){p.y=1.05;p.x=Math.random()}if(p.y>1.05)p.y=-.05;
   const x=p.x*W,y=p.y*H,len=Math.min(160,Math.abs(sv)*p.z*1.6);g.strokeStyle=`rgba(200,235,235,${.18+.35*p.z})`;g.lineWidth=1+p.z;
@@ -523,18 +368,13 @@ function fx(t){const c=$("fx"),g=c.getContext("2d"),dpr=devicePixelRatio,dt=Math
 requestAnimationFrame(fx);
 /* ---------- route meter + worlds ---------- */
 function meter(){const zs=ZONES,last=TH.id==="gora"?PK:910,f=Math.max(0,Math.min(1,camM/last));$("mfill").style.width=(f*100)+"%";
- const nx=zs.find(z=>z[0]>camM+.01);$("mnext").innerHTML=nx?`Naslednja: <em>${nx[1]}</em>, še ${(TH.metres(nx[0])-TH.metres(Math.max(0,camM))).toLocaleString("sl-SI")} m`:(TH.id==="gora"?"<em>Na vrhu Triglava!</em>":"<em>Na dnu brezna!</em>")}
+ const nx=zs.find(z=>z[0]>camM+.01);$("mnext").innerHTML=nx?`Naslednja: <em>${nx[1]}</em>, še ${(TH.metres(nx[0])-TH.metres(Math.max(0,camM))).toLocaleString("sl-SI",{useGrouping:"always"})} m`:(TH.id==="gora"?"<em>Na vrhu Triglava!</em>":"<em>Na dnu brezna!</em>")}
 function meterTicks(){const last=TH.id==="gora"?PK:910;$("mtr").innerHTML=`<i id="mfill"></i>`+ZONES.slice(1).map(z=>`<u style="left:${Math.min(99.5,z[0]/last*100)}%"></u>`).join("")}
 const WICON={jama:`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 20V12a9 9 0 0 1 18 0v8"/><path d="M8 20v-5a4 4 0 0 1 8 0v5"/><path d="M11 9l1 3 1-3"/></svg>`,gora:`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 20L9.5 7l4 6 2.5-3.5L22 20Z"/><path d="M7.4 10.6l2.1 1.4 2-1.6"/></svg>`};
-function worldCard(id){const T=THEMES[id],done=store.get(T.key+today),pts=done&&done.res?done.res.reduce((s,x)=>s+((x&&x.pts)||0),0):null;
- const art=`<img class="wart" alt="" data-card="${id}">`;
- return`<button class="wcard" data-w="${id}" aria-pressed="${TH.id===id}"><b>${T.title}</b><span>${id==="jama"?"Redki odgovori":"Pogosti odgovori"}${pts!=null?`<br><em style="color:var(--stone);font-style:normal">Danes: ${T.metres(pts).toLocaleString("sl-SI")} m ✓</em>`:""}</span>${art}</button>`}
-function trip(d){const z=ZONES.filter((x,k)=>d>=x[0]||(k>0&&d>=ZONES[k-1][0]));return`<div class="trip">${z.map((x,k)=>`<span class="${d>=x[0]?"ok":""}" style="animation-delay:${.2+k*.08}s">${x[1]}</span>`).join("")}</div>${TH.id==="gora"&&d>=840?`<div class="summit">⛰️ Bil si na vrhu Triglava! Po stari navadi te zdaj čaka krst z vrvjo.</div>`:TH.id==="jama"&&d>=780?`<div class="summit">🦎 Prišel si do neznanega dna, kjer živi človeška ribica.</div>`:""}`}
-function applyTheme(){document.body.classList.toggle("gora",TH.id==="gora");$("ttl").textContent=TH.title;document.title=TH.title==="Brezno"?"Brezno":"Na Triglav · Brezno";
- document.querySelectorAll(".vb").forEach(e=>e.textContent=" "+TH.noun);$("hudl").textContent=TH.hud;
- const o=$("olm");OLMF=BREZNO_SPR.frames(TH.id==="gora"?"goat":"olm");$("olmImg").src=OLMF[0];o.classList.toggle("goat",TH.id==="gora");if(TH.id!=="gora")o.style.left=olmX+"px";
- const other=TH.id==="jama"?"gora":"jama";$("bWorld").innerHTML=WICON[other];$("bWorld").setAttribute("aria-label",other==="gora"?"Pojdi na Triglav":"Pojdi v Brezno");$("bWorld").title=$("bWorld").getAttribute("aria-label");
- const tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.content=TH.id==="gora"?"#0d1430":"#0b1830";
+function trip(d){const z=ZONES.filter((x,k)=>d>=x[0]||(k>0&&d>=ZONES[k-1][0]));return`<div class="trip">${z.map((x,k)=>`<span class="${d>=x[0]?"ok":""}" style="animation-delay:${.2+k*.08}s">${x[1]}</span>`).join("")}</div>${TH.id==="gora"&&d>=840?`<div class="summit">Bil si na vrhu Triglava! Po stari navadi te zdaj čaka krst z vrvjo.</div>`:TH.id==="jama"&&d>=780?`<div class="summit">Prišel si do neznanega dna, kjer spi lintver.</div>`:""}`}
+function applyTheme(){const g=TH.id==="gora";document.body.classList.toggle("gora",g);document.title=TH.title==="Brezno"?"Brezno":"Na Triglav · Brezno";
+ $("hudl").textContent=TH.hud;const o=$("olm");o.classList.toggle("goat",g);o.classList.remove("skok");o.firstElementChild.innerHTML=BREZNO_SPR.frames(g?"goat":"olm").map((u,i)=>`<img alt="" src="${u}"${i?"":' class="on"'}>`).join("");OLMF=[...o.querySelectorAll("img")];olmA=0;if(!g)o.style.left=olmX+"px";
+ const other=g?"jama":"gora";$("bWorld").innerHTML=WICON[other];$("bWorld").setAttribute("aria-label",other==="gora"?"Pojdi na Triglav":"Pojdi v Brezno");$("bWorld").title=$("bWorld").getAttribute("aria-label");
  meterTicks();zoneShown="";lastW=lastH=0;layout()}
 function setWorld(id){if(!THEMES[id]||TH.id===id)return;TH=THEMES[id];TIERS=TH.tiers;ZONES=TH.zones;setKeys();store.set("brezno-world",id);B.length=0;K.length=0;applyTheme();newGame(S&&S.phase!=="end"?S.mode:"daily")}
 
@@ -548,6 +388,7 @@ const SFX={
  click(){tone(660,.06,"triangle",.08)},
  tick(){tone(1250,.04,"square",.05)},
  wrong(){tone(180,.18,"square",.12,0,110);buzz(60)},
+ pljusk(){noise(.7,3200,300,.3)},
  right(ti){const sc=[523,659,784,988,1175,1319,1568];for(let i=0;i<ti+2;i++)tone(sc[i],.35,"triangle",.14,i*.07);if(ti>=3){tone(2093,.9,"sine",.06,.35);tone(1568,.9,"sine",.05,.42)}buzz(ti>=3?[30,40,30,40,80]:25)},
  dive(dur){noise(dur,2400,160,.16)},
  climb(dur){noise(dur,900,500,.05);const n=Math.min(40,Math.floor(dur/.13));for(let i=0;i<n;i++)tone(150+Math.random()*70,.05,"triangle",.09,i*.13);tone(880,.5,"sine",.03,dur*.9)},
@@ -559,7 +400,7 @@ function soundBtn(){const b=$("bSound");b.setAttribute("aria-pressed",AU.on);b.s
 /* ---------- game ---------- */
 let S=null,timerId=null;
 let KEY,DK,FK;const setKeys=()=>{KEY=TH.key+today;DK=TH.db+today;FK=TH.db+"free"};setKeys();
-const fmt=p=>TH.metres(p).toLocaleString("sl-SI")+" m",fmtI=p=>TH.inc(p).toLocaleString("sl-SI")+" m";
+const fmt=p=>TH.metres(p).toLocaleString("sl-SI",{useGrouping:"always"})+" m",fmtI=p=>TH.inc(p).toLocaleString("sl-SI",{useGrouping:"always"})+" m";
 const Q=ti=>ti<0?-1:TH.common?4-ti:ti;
 const rankOf=p=>TH.ranks.filter(r=>p>=r[0]).pop()[1];
 function depth(){return S.res.reduce((s,x)=>s+((x&&x.pts)||0),0)}
@@ -569,37 +410,51 @@ function narrowPick(r,cats){ // one question per run where the answer must start
  const ok=Object.keys(cnt).filter(l=>cnt[l]>=4).sort();if(!ok.length)return null;
  return{qi,letter:ok[Math.floor(r()*ok.length)]};
 }
-function newGame(mode){
+function newGame(mode,uvod){clearTimeout(ODP);ODP=0;
  const r=mode==="daily"?rng(TH.seed+today):Math.random,cats=pick(r);
  S={mode,cats,i:0,res:[],phase:"intro",left:SECS,tries:[],saved:false,narrow:narrowPick(r,cats)};
- if(mode==="daily"){const done=store.get(KEY);if(done&&done.res){S.res=done.res;S.cats=done.cats||S.cats;S.i=7;S.phase="end";S.saved=!!done.saved}}
+ if(mode==="daily"){const done=store.get(KEY);if(done&&done.res&&!uvod){S.res=done.res;S.cats=done.cats||S.cats;S.i=7;S.phase="end";S.saved=!!done.saved}}
  boardTab=null;render();camera();
 }
 const isNarrow=i=>S.narrow&&S.narrow.qi===i;
 function comboBefore(i){let n=0;for(let k=i-1;k>=0;k--){if(S.res[k]&&Q(S.res[k].ti)>=2)n++;else break}return n}
 const ICONS={jama:["drop","pebble","stal","crystal","olmi"],gora:["horn","edel","gentian","pine","rock"]};
 function gem(c,sz=46){const ti=TIERS.findIndex(t=>t.c===c),n=ti>=0?ICONS[TH.id][ti]:"miss";return`<img class="gem" width="${sz}" height="${sz}" alt="" src="${BREZNO_SPR.icon(n)}">`}
-function dots(){return`<div class="dots">${S.cats.map((_,k)=>{const r=S.res[k];return`<i class="${k===S.i&&S.phase!=="end"?"on":""} ${isNarrow(k)?"nar":""}" style="${r?`background:${r.ti>=0?TIERS[r.ti].c:"#5a2a30"}`:""}"></i>`}).join("")}</div>`}
+function dots(){return`<div class="dots" role="img" aria-label="Vprašanje ${Math.min(7,S.i+1)} od 7">${S.cats.map((_,k)=>{const r=S.res[k];return`<i class="${r?(r.ti>=0?"ok":"ne")+(k===S.i&&S.phase==="reveal"?" zig":""):(k===S.i?"on ":"")+(isNarrow(k)?"nar":"")}" style="${r&&r.ti>=0?`--tc:${TIERS[r.ti].c}`:""}"></i>`}).join("")}</div>`}
+const XI='<button class="btn sm ic" id="xx" aria-label="Končaj in pojdi na začetek"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
+/* ---------- začetni zaslon: dve polovici ---------- */
+let ODP=0;
+function izbira(){
+ const z=$("izbira"),del=(id,k,ime,opis)=>{const T=THEMES[id],d=S.mode==="daily"?store.get(T.key+today):null,p=d&&d.res?d.res.reduce((s,x)=>s+((x&&x.pts)||0),0):null;
+  return`<button class="pol ${k}" data-w="${id}"><img class="sl" alt="" src="${BREZNO_SPR.prizor(id)}"><img class="lik" alt="" src="${BREZNO_SPR.frames(id==="gora"?"goat":"olm")[0]}"><span class="nap"><span><b>${ime}</b><small>${p!=null?"Danes "+T.metres(p).toLocaleString("sl-SI",{useGrouping:"always"})+" m":opis}</small></span><span class="gumb">${p!=null?"Rezultat":id==="gora"?"Plezaj":"Potopi se"}</span></span></button>`};
+ z.classList.remove("odpri");z.hidden=false;z.innerHTML=del("gora","g","Na<br>Triglav","Pogosti odgovori")+del("jama","j","V brezno","Redki odgovori")+'<div class="sev"></div>';
+ const lez=innerWidth>=760&&innerWidth>innerHeight;z.style.setProperty("--kot",(lez?Math.atan(innerWidth*.08/(innerHeight-64))*57.2958-90:-Math.atan(2*Math.min(innerWidth,900)*.15/innerWidth)*57.2958).toFixed(2)+"deg");
+ z.querySelectorAll(".pol").forEach(b=>b.addEventListener("click",()=>zacni(b.dataset.w)));
+}
+function zacni(id){
+ if(ODP)return;SFX.click();actx();const m=S.mode,z=$("izbira");
+ if(TH.id!==id){TH=THEMES[id];TIERS=TH.tiers;ZONES=TH.zones;setKeys();store.set("brezno-world",id);B.length=0;K.length=0;S=null;applyTheme()}
+ const h=z.innerHTML;newGame(m);if(S.phase==="end")return;
+ noise(.7,1400,200,.14);void z.offsetWidth;z.classList.add("odpri");
+ ODP=setTimeout(()=>{ODP=0;S.phase="ask";S.left=SECS;S.tries=[];render()},MIR.matches?0:760);
+}
+function domov(){newGame(S.mode,true)}
+$("ttl").addEventListener("click",()=>{SFX.click();domov()});
+
 const label=()=>S.mode==="daily"?`Dnevni ${TH.noun} · ${today.split("-").reverse().join(". ")}`:`Prosti ${TH.noun}`;
 function render(){
  clearInterval(timerId);
  $("mDaily").setAttribute("aria-pressed",S.mode==="daily");$("mFree").setAttribute("aria-pressed",S.mode==="free");
- const p=$("panel");p.scrollTop=0;
+ const p=$("panel"),qb=$("qin");p.scrollTop=0;document.body.dataset.faza=S.phase;$("izbira").hidden=S.phase!=="intro";
+ const vrsta=x=>`<div class="r1">${dots()}${x||""}${XI}</div>`,koncaj=()=>$("xx").addEventListener("click",()=>{SFX.click();domov()});
  if(S.phase==="intro"){
-  p.innerHTML=`<div class="meta"><span>${label()}</span>${dots()}</div><div class="worlds">${worldCard("jama")}${worldCard("gora")}</div><h2>${TH.introH}</h2>
-  <p class="rule">${TH.short}</p>
-  <div class="chips">${[...TIERS].sort((a,b)=>b.p-a.p).map(t=>`<span title="${t.n}: ${t.d}">${gem(t.c,22)}<b>${t.p}</b></span>`).join("")}</div>
-  <details class="rules"><summary>Pravila</summary><p class="note">7 kategorij, ${SECS} s za vsako. Napačen odgovor lahko popraviš, ura teče naprej. ${TIERS.map(t=>`<b>${t.n}</b> ${t.p}`).join(" · ")}. ${TH.scoring} <b>${TH.narrowN}:</b> pri enem vprašanju se odgovor začne na dano črko.${S.mode==="daily"?` Dnevni ${TH.noun} je enkrat na dan.`:""}</p></details>
-  <div class="row"><button class="btn main" id="go">${TH.goBtn}</button></div>`;
-  $("go").addEventListener("click",()=>{SFX.click();S.phase="ask";S.left=SECS;S.tries=[];render()});
-  p.querySelectorAll(".wcard").forEach(b=>b.addEventListener("click",()=>{SFX.click();setWorld(b.dataset.w)}));
-  p.querySelectorAll("img.wart").forEach(im=>BREZNO_SPR.card(im.dataset.card).then(u=>im.src=u));
+  p.innerHTML="";izbira();
  } else if(S.phase==="ask"){
   const c=CATS[S.cats[S.i]],cb=comboBefore(S.i),nar=isNarrow(S.i);
-  p.innerHTML=`<div class="meta"><span>${label()} · ${S.i+1}/7 ${cb>0?`<span class="combo">🔥 niz ${cb}</span>`:""}</span>${dots()}</div>${nar?`<div class="narrow">${TH.narrowN}: odgovor se mora začeti na črko <b>${S.narrow.letter.toUpperCase()}</b></div>`:""}<h2>${esc(c.q)}</h2><p class="sub">${esc(c.r)}</p>
-  <div class="timer" id="tm"><b id="bar"></b></div>
+  qb.innerHTML=`${vrsta(cb>0?`<span class="combo">Niz ${cb}</span>`:"")}<h2>${esc(c.q)}</h2><p class="sub">${esc(c.r)}</p>${nar?`<div class="narrow">${TH.narrowN}: začni s črko ${S.narrow.letter.toUpperCase()}</div>`:""}`;koncaj();
+  p.innerHTML=`<div class="timer" id="tm"><b id="bar"></b></div>
   <form id="f" autocomplete="off"><input id="a" aria-label="Tvoj odgovor" placeholder="${nar?S.narrow.letter.toUpperCase()+"…":"Vpiši odgovor…"}" enterkeyhint="go" autocapitalize="off" spellcheck="false"><span class="secs" id="secs">${Math.ceil(S.left)}</span><button class="btn main">${TH.verb}</button></form>
-  <div class="hint" id="hint">${cb>0?`Niz ${cb}: še +${cb*10} točk`:""}</div><div class="tries" id="tries">${S.tries.map(t=>`<span>${esc(t)}</span>`).join("")}<button class="lnk" id="pass" type="button">Preskoči</button></div>`;
+  <div class="pod"><div class="hint" id="hint">${cb>0?`Naslednji dober odgovor prinese +${cb*10} točk`:""}</div><button class="lnk" id="pass" type="button">Preskoči</button><div class="tries" id="tries">${S.tries.map(t=>`<span>${esc(t)}</span>`).join("")}</div></div>`;
   const inp=$("a");inp.focus();
   $("f").addEventListener("submit",e=>{e.preventDefault();if(!S.checking)attempt(inp,false)});
   $("pass").addEventListener("click",()=>finish(null,true));
@@ -613,15 +468,16 @@ function render(){
   const cm=NET.counts[cid]||{},tot=catTotal(cid);
   const top=Object.entries(cm).sort((a,b)=>b[1]-a[1]).slice(0,5);
   const nameOf=k=>{for(const row of ANS[ci])for(const a of row)if(a.id===k)return a.show;return k};
-  p.innerHTML=`<div class="meta"><span>${label()} · ${S.i+1}/7</span>${dots()}</div><h2>${esc(CATS[ci].q)}</h2>
-  <div class="tier ${T?"":"shake"} ${Q(r.ti)===4?"top":""}" style="--tc:${T?T.c:"#ec5563"}">${gem(T?T.c:"#5a2a30")}<div><strong>${T?esc(r.show):r.pass?"Preskočeno":"Čas je potekel"}</strong><span>${T?`${T.n}${r.src==="data"?" (po odgovorih igralcev)":r.src==="ai"?" · preveril AI":r.src==="wiki"?" · preverjeno na Wikipodatkih":""}`:TH.noMove}</span></div><span class="pts">+${fmtI(r.pts||0)}</span></div>
-  ${T?`<div class="calc"><span>${esc(T.n)} <b>${r.base} točk</b></span>${r.bonus?`<span>niz <b>+${r.bonus}</b></span>`:""}<span>skupaj <b>${fmt(depth())}</b></span></div>`:""}
+  qb.innerHTML=`${vrsta()}<h2>${T?T.n+(Q(r.ti)>=3?"!":""):r.pass?"Preskočeno":"Čas je potekel"}</h2><p class="sub">${esc(CATS[ci].q)}</p>`;koncaj();
+  p.innerHTML=`<div class="no vstop">
+  <div class="tier ${T?"":"shake"} ${Q(r.ti)===4?"top":""}" style="--tc:${T?T.c:"#ec5563"}">${gem(T?T.c:"#8b97a3")}<div><strong>${T?esc(r.show):"Brez točk"}</strong><span>${T?`${T.d}${r.src==="data"?" (po odgovorih igralcev)":r.src==="ai"?" · preveril AI":r.src==="wiki"?" · preverjeno na Wikipodatkih":""}`:TH.noMove}</span></div><span class="pts">+${fmtI(r.pts||0)}</span></div>
+  ${T?`<div class="calc"><span>odgovor <b>${r.base} točk</b></span>${r.bonus?`<span>niz <b>+${r.bonus}</b></span>`:""}<span>skupaj <b>${fmt(depth())}</b></span></div>`:""}
   ${r.share!=null&&tot?`<p class="note">Enako je odgovorilo ${Math.round(r.share*100)} % igralcev.</p>`:""}
   ${top.length>=3?`<div class="bars">${top.slice(0,3).map(([k,n])=>`<div class="${r.id===k?"me":""}"><i style="width:${(n/top[0][1]*100).toFixed(0)}%"></i><span>${esc(nameOf(k))}</span><span>${Math.round(n/tot*100)} %</span></div>`).join("")}</div>`:""}
   <p class="sub">${TH.rareL}: ${rare.slice(0,4).map(esc).join(", ")}</p>
-  <div class="row"><button class="btn main" id="nx">${S.i<6?"Naprej":TH.endBtn}</button></div>`;
+  <div class="row"><button class="btn main" id="nx">${S.i<6?"Naprej":TH.endBtn}</button></div></div>`;
   $("nx").addEventListener("click",()=>{SFX.click();next()});setTimeout(()=>$("nx")&&$("nx").focus(),50);
-  const pe=p.querySelector(".tier .pts"),tgt=TH.inc(r.pts||0),t0=performance.now();if(pe&&tgt){const f=t=>{const k=Math.min(1,(t-t0)/900);pe.textContent="+"+Math.round(tgt*(1-(1-k)**3)).toLocaleString("sl-SI")+" m";if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+  const pe=p.querySelector(".tier .pts"),tgt=TH.inc(r.pts||0),t0=performance.now();if(pe&&tgt){const f=t=>{const k=Math.min(1,(t-t0)/900);pe.textContent="+"+Math.round(tgt*(1-(1-k)**3)).toLocaleString("sl-SI",{useGrouping:"always"})+" m";if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
  } else endScreen();
 }
 function attempt(inp,silent){
@@ -744,13 +600,14 @@ function addStats(){const st=store.get(TH.stats)||{plays:0,best:0,sum:0,days:[]}
 const grid=()=>S.res.map(r=>r&&r.ti>=0?TH.sq[r.ti]:"⬛").join("");
 function endScreen(){
  const d=depth(),p=$("panel");
- p.innerHTML=`<div class="meta"><span>${label()}</span>${dots()}</div><div class="endtop"><div><div class="big" id="bigN">${fmt(0)}</div><p class="sub">${rankOf(d)} · ${d} točk</p></div></div>${trip(d)}
- <details class="rowsd"><summary>Tvoji odgovori</summary><div class="rows">${S.res.map((r,k)=>{const T=r&&r.ti>=0?TIERS[r.ti]:null;return`<div><span class="dot" style="background:${T?T.c:"#5a2a30"}"></span><span>${esc(CATS[S.cats[k]].q)}: <b>${T?esc(r.show):r&&r.pass?"preskočeno":"—"}</b> <em>${T?T.n:""}${r&&r.bonus?` · niz +${r.bonus}`:""}</em></span><b>${fmtI((r&&r.pts)||0)}</b></div>`}).join("")}</div></details>
+ $("qin").innerHTML=`<h2>${rankOf(d)}</h2><div class="vel" id="bigN">${fmt(0)}</div><p class="sub">${label()}, ${d} točk</p>`;
+ p.innerHTML=`<div class="no vstop">${trip(d)}
+ <details class="rowsd"><summary>Tvoji odgovori</summary><div class="rows">${S.res.map((r,k)=>{const T=r&&r.ti>=0?TIERS[r.ti]:null;return`<div><span class="dot" style="background:${T?T.c:"#8b97a3"}"></span><span>${esc(CATS[S.cats[k]].q)}: <b>${T?esc(r.show):r&&r.pass?"preskočeno":"—"}</b> <em>${T?T.n:""}${r&&r.bonus?` · niz +${r.bonus}`:""}</em></span><b>${fmtI((r&&r.pts)||0)}</b></div>`}).join("")}</div></details>
  <div class="share"><div class="sq">${S.res.map((r,k)=>`<span class="reveal-sq" style="animation-delay:${.3+k*.12}s">${r&&r.ti>=0?TH.sq[r.ti]:"⬛"}</span>`).join("")}</div><button class="btn main" id="cp">Deli rezultat</button></div><p class="note" id="cpn"></p><p class="next">Nov dnevni ${TH.noun} čez <b id="cd">--:--:--</b></p>
- <h2 style="font-size:20px;margin-top:10px">Lestvica</h2>
+ <h2 style="margin-top:14px">Lestvica</h2>
  <div id="lbWrap"></div>
  <div class="row"><button class="btn" id="again">${S.mode==="daily"?`Prosti ${TH.noun}`:`Nov ${TH.noun}`}</button><button class="btn" id="other">${TH.id==="jama"?"Poskusi še Triglav":"Poskusi še Brezno"}</button></div>
- <details class="all"><summary>Vsi pravilni odgovori teh kategorij</summary>${S.cats.map(ci=>`<p><b>${esc(CATS[ci].q)}</b><br>${ANS[ci].map((row,ti)=>`<span style="color:${TIERS[ti].c}">${TIERS[ti].n}:</span> ${row.map(a=>esc(a.show)).join(", ")}`).join("<br>")}</p>`).join("")}</details>`;
+ <details class="all"><summary>Vsi pravilni odgovori teh kategorij</summary>${S.cats.map(ci=>`<p><b>${esc(CATS[ci].q)}</b><br>${ANS[ci].map((row,ti)=>`<i class="dot" style="background:${TIERS[ti].c}"></i><b>${TIERS[ti].n}:</b> ${row.map(a=>esc(a.show)).join(", ")}`).join("<br>")}</p>`).join("")}</details></div>`;
  $("cp").addEventListener("click",async()=>{const txt=`${TH.title} ${S.mode==="daily"?today.split("-").reverse().join(". "):`(prosti ${TH.noun})`}\n${grid()}\n${fmt(d)} · ${rankOf(d)}`;try{await navigator.clipboard.writeText(txt);$("cpn").textContent="Rezultat je kopiran, prilepi ga prijateljem."}catch(e){$("cpn").textContent=txt}});
  $("again").addEventListener("click",()=>newGame("free"));$("other").addEventListener("click",()=>setWorld(TH.id==="jama"?"gora":"jama"));
  drawBoard();countdown();
@@ -764,9 +621,9 @@ function drawBoard(){
  const prev=$("nm")?$("nm").value:(store.get("brezno-name")||"");
  const sc=s=>s.p!=null?+s.p:(+s.m||0)/10,all=NET.scores.filter(s=>s.d===boardTab).sort((a,b)=>sc(b)-sc(a)),list=all.slice(0,25);
  const myId=key+"_"+(NET.uid||"x");
- const form=S.saved?`<p class="note">Vpisan si kot <b>${esc(store.get("brezno-name")||"")}</b>.</p>`:`<div class="row"><input id="nm" maxlength="24" placeholder="Tvoje ime ali vzdevek" value="${esc(prev)}" aria-label="Ime za lestvico"><button class="btn main" id="sv">Vpiši se z ${d.toLocaleString("sl-SI")} m</button></div>`;
+ const form=S.saved?`<p class="note">Vpisan si kot <b>${esc(store.get("brezno-name")||"")}</b>.</p>`:`<div class="row"><input id="nm" maxlength="24" placeholder="Tvoje ime ali vzdevek" value="${esc(prev)}" aria-label="Ime za lestvico"><button class="btn main" id="sv">Vpiši se z ${d.toLocaleString("sl-SI",{useGrouping:"always"})} m</button></div>`;
  w.innerHTML=`${form}<div class="tabs"><button class="btn sm" id="tD" aria-pressed="${boardTab===DK}">Danes</button><button class="btn sm" id="tF" aria-pressed="${boardTab===FK}">Prosti ${TH.noun}, najboljši</button></div>
- <div class="lb">${list.length?list.map((s,i)=>`<div class="${s.id===myId?"me":""}"><b>${i+1}.</b><span>${esc(s.n||"Neznanec")}</span><small>${esc(s.sq||"")}</small><b>${Math.round(+s.m||0).toLocaleString("sl-SI")} m</b></div>`).join(""):`<p class="note">Še nihče se ni vpisal. Bodi prvi!</p>`}</div><p class="note" id="lbn"></p>`;
+ <div class="lb">${list.length?list.map((s,i)=>`<div class="${s.id===myId?"me":""}"><b>${i+1}.</b><span>${esc(s.n||"Neznanec")}</span><small>${esc(s.sq||"")}</small><b>${Math.round(+s.m||0).toLocaleString("sl-SI",{useGrouping:"always"})} m</b></div>`).join(""):`<p class="note">Še nihče se ni vpisal. Bodi prvi!</p>`}</div><p class="note" id="lbn"></p>`;
  $("tD").addEventListener("click",()=>{boardTab=DK;drawBoard()});$("tF").addEventListener("click",()=>{boardTab=FK;drawBoard()});
  if($("sv"))$("sv").addEventListener("click",async()=>{
   const n=$("nm").value.trim().slice(0,24);if(!n){$("nm").focus();return}store.set("brezno-name",n);
@@ -785,7 +642,7 @@ $("sheet").addEventListener("click",e=>{if(e.target.id==="sheet")$("sheet").clas
 addEventListener("keydown",e=>{if(e.key==="Escape")$("sheet").classList.remove("open")});
 $("bStats").addEventListener("click",()=>{
  const st=store.get(TH.stats)||{plays:0,best:0,sum:0,days:[]};let streak=0;const ds=new Set(st.days);const dt=new Date(today+"T12:00:00Z");while(ds.has(dt.toISOString().slice(0,10))){streak++;dt.setUTCDate(dt.getUTCDate()-1)}
- let html=`<h2>Tvoja statistika: ${TH.title}</h2><div class="stats"><div><b>${st.plays}</b><span>${TH.nounPl}</span></div><div><b>${st.best.toLocaleString("sl-SI")} m</b><span>${TH.bestL}</span></div><div><b>${(st.plays?Math.round(st.sum/st.plays):0).toLocaleString("sl-SI")} m</b><span>povprečje</span></div><div><b>${streak}</b><span>dni zapored</span></div></div>
+ let html=`<h2>Tvoja statistika: ${TH.title}</h2><div class="stats"><div><b>${st.plays}</b><span>${TH.nounPl}</span></div><div><b>${st.best.toLocaleString("sl-SI",{useGrouping:"always"})} m</b><span>${TH.bestL}</span></div><div><b>${(st.plays?Math.round(st.sum/st.plays):0).toLocaleString("sl-SI",{useGrouping:"always"})} m</b><span>povprečje</span></div><div><b>${streak}</b><span>dni zapored</span></div></div>
  <p class="note">Igra pozna ${CATS.length} kategorij in ${ANS.reduce((s,c)=>s+c.reduce((a,r)=>a+r.length,0),0)} odgovorov.${NET.players?` Odgovore je doslej prispevalo ${NET.players} igralcev.`:""}</p>`;
  if(NET.owner){const rows=CATS.map(c=>[c.q,Object.entries(NET.unknown[c.id]||{}).sort((a,b)=>b[1]-a[1])]).filter(x=>x[1].length);
   html+=`<details open><summary>Neprepoznani odgovori igralcev (to vidiš samo ti kot lastnik)</summary>${rows.length?rows.map(([q,l])=>`<p class="note"><b>${esc(q)}:</b> ${l.slice(0,40).map(([t,n])=>esc(t)+(n>1?` ×${n}`:"")).join(", ")}</p>`).join(""):`<p class="note">Zaenkrat jih ni.</p>`}</details>`}
@@ -796,16 +653,18 @@ const HELP=()=>[
  ["Redkost je vse","Pravilni odgovori so razdeljeni na pet plasti. "+TH.help2],
  ["Zgrešiš? Poskusi znova","Če igra odgovora ne pozna, ga prečrta in poskusiš znova, ura pa teče naprej. Lahko tudi preskočiš, a dobiš 0 točk. Šumniki in drobne tipkarske napake niso problem."],
  [`Niz in ${TH.narrowN.toLowerCase()}`,`Zaporedni odgovori ${TIERS[2].n} ali ${TH.common?"pogostejši":"redkejši"} dajo bonus +10, +20, +30 točk. Pri enem vprašanju je ${TH.narrowN.toLowerCase()}: odgovor se mora začeti na dano črko. Na koncu dobiš naziv in se vpišeš na lestvico.`]];
-function help(i=0){const H=HELP(),[t,d]=H[i];openSheet(`<div class="tut"><div class="tstep">${H.map((_,k)=>`<i class="${k===i?"on":""}"></i>`).join("")}</div>${gem(TIERS[Math.min(4,i+1)].c,54)}<h2>${t}</h2><p class="rule">${d}</p>${i===1?`<div class="ladder">${TIERS.map(x=>`<div>${gem(x.c,22)}<b style="color:${x.c}">${x.n}</b><span>${x.p} točk</span></div>`).join("")}</div>`:""}<div class="row">${i>0?`<button class="btn" id="tPrev">Nazaj</button>`:""}<button class="btn main" id="tNext">${i<H.length-1?"Naprej":"Gremo"}</button></div></div>`,true);
+function help(i=0){const H=HELP(),[t,d]=H[i];openSheet(`<div class="tut"><div class="tstep">${H.map((_,k)=>`<i class="${k===i?"on":""}"></i>`).join("")}</div>${gem(TIERS[Math.min(4,i+1)].c,54)}<h2>${t}</h2><p class="rule">${d}</p>${i===1?`<div class="ladder">${TIERS.map(x=>`<div>${gem(x.c,22)}<b>${x.n}</b><span>${x.p} točk</span></div>`).join("")}</div><p class="note">${TH.scoring}</p>`:""}<div class="row">${i>0?`<button class="btn" id="tPrev">Nazaj</button>`:""}<button class="btn main" id="tNext">${i<H.length-1?"Naprej":"Gremo"}</button></div></div>`,true);
  $("tNext").addEventListener("click",()=>{SFX.click();if(i<H.length-1)help(i+1);else{$("sheet").classList.remove("open");store.set("brezno-seen",1)}});if($("tPrev"))$("tPrev").addEventListener("click",()=>help(i-1));$("tNext").focus()}
 $("bHelp").addEventListener("click",()=>{actx();help(0)});
 $("bSound").addEventListener("click",()=>{AU.on=!AU.on;store.set("brezno-sound",AU.on);soundBtn();SFX.click()});soundBtn();
 $("mDaily").addEventListener("click",()=>newGame("daily"));
 $("bWorld").addEventListener("click",()=>{SFX.click();setWorld(TH.id==="jama"?"gora":"jama")});
 $("mFree").addEventListener("click",()=>newGame("free"));
+document.documentElement.style.setProperty("--pas",`url("${BREZNO_SPR.pas()}")`);document.querySelectorAll(".pas").forEach(e=>e.style.backgroundImage="var(--pas)");
 const ro=new ResizeObserver(()=>layout());ro.observe(document.body);
+const ph=new ResizeObserver(()=>document.documentElement.style.setProperty("--ph",$("panel").offsetHeight+"px"));ph.observe($("panel"));
 const hot=window.claude?.hot;hot?.snapshot(()=>S);
-const start=d=>{applyTheme();if(d&&d.cats&&d.res){S=d;if(S.phase==="ask")S.left=Math.max(S.left,5);render();camera()}else newGame("daily");initNet();if(!store.get("brezno-seen"))setTimeout(()=>help(0),400)};
+const start=d=>{applyTheme();if(d&&d.cats&&d.res){S=d;if(S.phase==="ask")S.left=Math.max(S.left,5);render();camera()}else newGame("daily",!d);initNet();if(!store.get("brezno-seen"))setTimeout(()=>help(0),400)};
 hot?.ready?hot.ready(start):start(hot?.data);
 }
 </script>
