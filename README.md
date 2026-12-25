@@ -16,3 +16,5 @@ Na telefonu odpri povezavo v Chromu in izberi *Dodaj na začetni zaslon* (ali *N
 Model, ki prepozna odgovore zunaj seznamov, se je učil iz teh virov:
 slovenska Wikipedija in Wikislovar (CC BY-SA 4.0; iz Wikipedije so tudi kratke razlage v model/razlage.txt), Wikipodatki (CC0) in ConceptNet Numberbatch (CC BY-SA 4.0).
 Neznane odgovore igra preverja tudi na Wikipodatkih.
+
+Besedna vprašanja: besede preverja slovenski slovar za črkovanje sl_SI (Amebis, T. Erjavec, A. Košir, P. Peterlin; GNU LGPL/GPL), pogostost besed pa je iz seznama FrequencyWords (Hermit Dave, CC BY-SA 4.0) na podlagi OpenSubtitles. Za razlago besede igra ponudi povezavo na Fran (fran.si), iz katerega ne kopira vsebine.

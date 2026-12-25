@@ -186,6 +186,7 @@ body[data-faza=end] #qbar{top:60px}body[data-faza=end] header .pas{display:none}
 <script src="data.js"></script>
 <script src="data2.js"></script>
 <script src="data3.js"></script>
+<script src="besede-q.js"></script>
 <script src="model/model.js"></script>
 <script src="sprites.js"></script>
 <script>
@@ -220,22 +221,40 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const norm=s=>String(s).toLowerCase().replace(/[čć]/g,"c").replace(/š/g,"s").replace(/ž/g,"z").replace(/đ/g,"d").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
 // parse answer lists; skip unsure entries, keep the first (most common) tier for duplicates
-const ANS=CATS.map(c=>{const seen=new Set();return c.t.map(row=>row.split("|").map(x=>x.trim()).filter(x=>x&&!x.includes("?")).map(a=>{const al=a.split("/").map(x=>x.trim()).filter(Boolean);const keys=al.map(x=>norm(x).replace(/ /g,"")).filter(k=>k&&!seen.has(k));keys.forEach(k=>seen.add(k));return{show:al[0],id:norm(al[0]).replace(/ /g,""),keys}}).filter(a=>a.keys.length))});
+const buildAns=c=>{const seen=new Set();return c.t.map(row=>row.split("|").map(x=>x.trim()).filter(x=>x&&!x.includes("?")).map(a=>{const al=a.split("/").map(x=>x.trim()).filter(Boolean);const keys=al.map(x=>norm(x).replace(/ /g,"")).filter(k=>k&&!seen.has(k));keys.forEach(k=>seen.add(k));return{show:al[0],id:norm(al[0]).replace(/ /g,""),keys}}).filter(a=>a.keys.length))};
+const ANS=CATS.map(buildAns),NK=CATS.length;
+/* ---------- besedne igre: slovenski besednjak (hunspell sl_SI, GPL/LGPL) + pogostost (FrequencyWords, CC BY-SA 4.0) ---------- */
+const BQ=window.BREZNO_BQ||[];let WORDS=null,WRANK=null,WFOLD=null;
+const wordsP=(BQ.length?fetch("besede.txt").then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{const W=t.split("\n"),R=new Map(),F=new Map();W.forEach((w,i)=>{if(!w)return;R.set(w,i);const f=norm(w).replace(/ /g,"");if(!F.has(f))F.set(f,w)});WORDS=W;WRANK=R;WFOLD=F}):Promise.reject()).catch(()=>{});
+function wordRule(k){const [t,a,b]=k.split(":");const f=t==="e"?w=>w.endsWith(a)&&w!==a:t==="p"?w=>w.startsWith(a)&&w!==a:t==="ls"?w=>w[0]===a&&w.endsWith(b)&&w.length>b.length+1:t==="nl"?w=>w.length===+a&&w[0]===b:t==="c"?w=>{const i=w.indexOf(a,1);return i>0&&i<w.length-a.length}:t==="r"?w=>w.endsWith(a.slice(-3))&&w!==a:()=>false;return w=>w.length>=3&&f(w)}
+function wordWhy(k,w){const [t,a,b]=k.split(":");return t==="e"?`Ne konča se na -${a}.`:t==="p"?`Ne začne se na ${a}-.`:t==="ls"?(w[0]!==a?`Ne začne se na ${a.toUpperCase()}.`:`Ne konča se na -${b}.`):t==="nl"?(w.length!==+a?`Ima ${w.length} ${w.length===1?"črko":w.length===2?"črki":w.length<5?"črke":"črk"}, ne ${a}.`:`Ne začne se na ${b.toUpperCase()}.`):t==="c"?`V sredini nima »${a}«.`:t==="r"?(w===a?"To je ista beseda.":`Ne rima se na -${a.slice(-3)}.`):"Ne ustreza pravilu."}
+const wordTier=(i,n)=>{const q=i/Math.max(1,n);return i<3||q<.02?0:q<.08?1:q<.25?2:q<.55?3:4};
+const WCI={};
+function wordCat(k){if(k in WCI)return WCI[k];const q=BQ.find(x=>x.k===k);if(!q||!WORDS)return null;const ok=wordRule(k),wl=[];for(const w of WORDS)if(w&&ok(w))wl.push(w);
+ const rows=[[],[],[],[],[]];wl.forEach((w,i)=>{const t=wordTier(i,wl.length);if(rows[t].length<400)rows[t].push(w)});
+ const c={id:"w-"+k,q:q.q,r:q.r,word:k,ok,n:wl.length,wi:new Map(wl.map((w,i)=>[w,i])),t:rows.map(r=>r.join("|"))};CATS.push(c);ANS.push(buildAns(c));return WCI[k]=CATS.length-1}
+function wordLook(v){if(!WRANK)return null;const lw=v.trim().toLowerCase();if(WRANK.has(lw))return lw;return WFOLD.get(norm(v).replace(/ /g,""))||null}
 function lev(a,b){if(Math.abs(a.length-b.length)>2)return 9;let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[b.length]}
 const AIC=(()=>{try{return JSON.parse(localStorage.getItem("brezno-ai"))||{}}catch(e){return{}}})();
 function learnedOf(cid){const o=Object.assign({},NET.learned[cid]||{});for(const k in AIC){const [c,f]=k.split("|");if(c===cid&&AIC[k].ok&&!o[AIC[k].id])o[AIC[k].id]={show:AIC[k].s,ti:AIC[k].t,alias:f}}return o}
-function judge(ci,input){const b=judge0(ci,input);if(b)return b;const n=norm(input).replace(/ /g,"");if(!n)return null;const L=learnedOf(CATS[ci].id);
+function judge(ci,input){const b=judge0(ci,input);if(b)return b;const C=CATS[ci];if(C.word){const w=wordLook(input);if(w&&C.ok(w)){const i=C.wi.get(w);return{d:0,ti:i==null?4:wordTier(i,C.n),a:{show:w,id:norm(w).replace(/ /g,""),keys:[norm(w).replace(/ /g,"")]}}}}const n=norm(input).replace(/ /g,"");if(!n)return null;const L=learnedOf(CATS[ci].id);
  for(const k in L){const e=L[k];if(k===n||e.alias===n||(n.length>=5&&lev(n,k)<=(k.length>=9?2:1)))return{d:0,ti:e.ti,a:{show:e.show,id:k,keys:[k]},learned:true}}return null}
 function judge0(ci,input){
- const n=norm(input);if(!n)return null;const flat=n.replace(/ /g,""),toks=n.split(" ").filter(t=>t.length>=4);let best=null;
+ const n=norm(input);if(!n)return null;const WC=!!CATS[ci].word,flat=n.replace(/ /g,""),toks=n.split(" ").filter(t=>t.length>=4);let best=null;
  ANS[ci].forEach((row,ti)=>row.forEach(a=>a.keys.forEach(k=>{
-  let d=k===flat?0:toks.includes(k)?.5:(flat.length>=6&&k.startsWith(flat))?1.5:9;
-  if(d>1){const tol=k.length>=9?2:k.length>=5?1:0;const l=lev(flat,k);if(l<=tol)d=Math.min(d,l+.1)}
+  let d=k===flat?0:WC?9:toks.includes(k)?.5:(flat.length>=6&&k.startsWith(flat))?1.5:9;
+  if(d>1&&!WC){const tol=k.length>=9?2:k.length>=5?1:0;const l=lev(flat,k);if(l<=tol)d=Math.min(d,l+.1)}
   if(d<9&&(!best||d<best.d))best={d,ti,a}
  })));return best}
 const today=new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Ljubljana"}).format(new Date());
 function rng(seed){let h=1779033703^seed.length;for(const ch of seed){h=Math.imul(h^ch.charCodeAt(0),3432918353);h=h<<13|h>>>19}return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296}}
-function pick(r){const ids=CATS.map((_,i)=>i);for(let i=ids.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}return ids.slice(0,7)}
+const shuf=(a,r)=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const DAY=Math.floor(Date.parse(today+"T12:00:00Z")/864e5);
+function pick(r,daily){const kn=[...Array(NK).keys()];let K,Wd=[];
+ if(daily){K=shuf(kn,rng(TH.seed+"k"+Math.floor(DAY/10))).slice((DAY%10)*4,(DAY%10)*4+4);if(WORDS)for(let k=0;k<3;k++)Wd.push(wordCat(BQ[(DAY*3+k+(TH.id==="gora"?501:0))%BQ.length].k))}
+ else{K=shuf(kn,r).slice(0,4);if(WORDS){const ids=shuf([...BQ.keys()],r).slice(0,3);for(const i of ids)Wd.push(wordCat(BQ[i].k))}}
+ Wd=Wd.filter(x=>x!=null);if(Wd.length<3){const more=shuf(kn.filter(i=>!K.includes(i)),daily?rng(TH.seed+today):r);while(K.length+Wd.length<7)K.push(more.pop())}
+ if(!Wd.length)return K.slice(0,7);const out=[];[0,1,0,0,1,0,1].forEach(t=>out.push(t&&Wd.length?Wd.shift():K.length?K.shift():Wd.shift()));return out}
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
 /* ---------- shared data: answers of all players + leaderboard ---------- */
@@ -405,15 +424,16 @@ const Q=ti=>ti<0?-1:TH.common?4-ti:ti;
 const rankOf=p=>TH.ranks.filter(r=>p>=r[0]).pop()[1];
 function depth(){return S.res.reduce((s,x)=>s+((x&&x.pts)||0),0)}
 function narrowPick(r,cats){ // one question per run where the answer must start with a given letter
- const qi=Math.floor(r()*7),ci=cats[qi],cnt={};
+ const kq=cats.map((c,i)=>i).filter(i=>!CATS[cats[i]].word);if(!kq.length)return null;const qi=kq[Math.floor(r()*kq.length)],ci=cats[qi],cnt={};
  ANS[ci].flat().forEach(a=>{const l=a.id[0];if(/[a-z]/.test(l))cnt[l]=(cnt[l]||0)+1});
  const ok=Object.keys(cnt).filter(l=>cnt[l]>=4).sort();if(!ok.length)return null;
  return{qi,letter:ok[Math.floor(r()*ok.length)]};
 }
-function newGame(mode,uvod){clearTimeout(ODP);ODP=0;
- const r=mode==="daily"?rng(TH.seed+today):Math.random,cats=pick(r);
+let WAITW=0;function newGame(mode,uvod){if(!WORDS&&BQ.length&&!WAITW){WAITW=1;const go=()=>newGame(mode,uvod);Promise.race([wordsP,new Promise(z=>setTimeout(z,6000))]).then(go);return}
+ clearTimeout(ODP);ODP=0;
+ const r=mode==="daily"?rng(TH.seed+today):Math.random,cats=pick(r,mode==="daily");
  S={mode,cats,i:0,res:[],phase:"intro",left:SECS,tries:[],saved:false,narrow:narrowPick(r,cats)};
- if(mode==="daily"){const done=store.get(KEY);if(done&&done.res&&!uvod){S.res=done.res;S.cats=done.cats||S.cats;S.i=7;S.phase="end";S.saved=!!done.saved}}
+ if(mode==="daily"){const done=store.get(KEY);if(done&&done.res&&!uvod){S.res=done.res;S.cats=(done.cats||S.cats).map((c,i)=>done.wk&&done.wk[i]?(wordCat(done.wk[i])??c):c);S.i=7;S.phase="end";S.saved=!!done.saved}}
  boardTab=null;render();camera();
 }
 const isNarrow=i=>S.narrow&&S.narrow.qi===i;
@@ -474,7 +494,7 @@ function render(){
   ${T?`<div class="calc"><span>odgovor <b>${r.base} točk</b></span>${r.bonus?`<span>niz <b>+${r.bonus}</b></span>`:""}<span>skupaj <b>${fmt(depth())}</b></span></div>`:""}
   ${r.share!=null&&tot?`<p class="note">Enako je odgovorilo ${Math.round(r.share*100)} % igralcev.</p>`:""}
   ${top.length>=3?`<div class="bars">${top.slice(0,3).map(([k,n])=>`<div class="${r.id===k?"me":""}"><i style="width:${(n/top[0][1]*100).toFixed(0)}%"></i><span>${esc(nameOf(k))}</span><span>${Math.round(n/tot*100)} %</span></div>`).join("")}</div>`:""}
-  <p class="sub">${TH.rareL}: ${rare.slice(0,4).map(esc).join(", ")}</p>
+  <p class="sub">${TH.rareL}: ${rare.slice(0,4).map(esc).join(", ")}</p>${CATS[ci].word&&T?`<p class="sub"><a href="https://fran.si/iskanje?View=1&Query=${encodeURIComponent(r.show)}" target="_blank" rel="noopener">${esc(r.show)} na Franu</a></p>`:""}
   <div class="row"><button class="btn main" id="nx">${S.i<6?"Naprej":TH.endBtn}</button></div></div>`;
   $("nx").addEventListener("click",()=>{SFX.click();next()});setTimeout(()=>$("nx")&&$("nx").focus(),50);
   const pe=p.querySelector(".tier .pts"),tgt=TH.inc(r.pts||0),t0=performance.now();if(pe&&tgt){const f=t=>{const k=Math.min(1,(t-t0)/900);pe.textContent="+"+Math.round(tgt*(1-(1-k)**3)).toLocaleString("sl-SI",{useGrouping:"always"})+" m";if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
@@ -485,16 +505,17 @@ function attempt(inp,silent){
  const nar=isNarrow(S.i),badLetter=nar&&norm(v)[0]!==S.narrow.letter;
  const b=badLetter?null:judge(ci,v);
  if(b){finish(b);return true}
- const ck=CATS[ci].id+"|"+norm(v).replace(/ /g,"");
- if(!silent&&!badLetter&&(checker(CATS[ci].id)||MDL)&&!S.checking&&!(ck in AIC)&&!NOCHK.has(ck)&&norm(v).length>=2){aiCheck(inp,v,ci,ck);return false}
+ const ck=CATS[ci].id+"|"+norm(v).replace(/ /g,""),WK=CATS[ci].word,ww=WK?wordLook(v):null;
+ if(!silent&&!badLetter&&(WK?!ww&&NET.sample:(checker(CATS[ci].id)||MDL))&&!S.checking&&!(ck in AIC)&&!NOCHK.has(ck)&&norm(v).length>=2){aiCheck(inp,v,ci,ck);return false}
  if(!silent){if(!S.tries.some(t=>norm(t)===norm(v))){S.tries.push(v);if(!badLetter)recordUnknown(CATS[ci].id,v)}
   $("tries").innerHTML=S.tries.map(t=>`<span>${esc(t)}</span>`).join("");inp.value="";inp.classList.remove("shake");void inp.offsetWidth;inp.classList.add("shake");SFX.wrong();
-  $("hint").textContent=badLetter?`${TH.narrowIn} se mora odgovor začeti na ${S.narrow.letter.toUpperCase()}.`:(mdlWhy(ci,v)||whyWrong(ci,v)||TH.miss)}
+  $("hint").textContent=badLetter?`${TH.narrowIn} se mora odgovor začeti na ${S.narrow.letter.toUpperCase()}.`:WK?(ww?wordWhy(WK,ww):"Te besede ne najdem v besednjaku. "):(mdlWhy(ci,v)||whyWrong(ci,v)||TH.miss);
+  if(WK&&!ww&&!badLetter)$("hint").insertAdjacentHTML("beforeend",`<a href="https://fran.si/iskanje?View=1&Query=${encodeURIComponent(v)}" target="_blank" rel="noopener">Fran</a>`)}
  return false;
 }
 function whyWrong(ci,v){const n=norm(v);if(n.length<3)return null;
- for(let j=0;j<CATS.length;j++){if(j===ci)continue;const b=judge0(j,v);if(b&&b.d<=.5)return `${b.a.show}: to je ${CATS[j].q.charAt(0).toLowerCase()+CATS[j].q.slice(1)}.`}
- if(MDL)for(let j=0;j<CATS.length;j++){if(j===ci)continue;try{const r=MDL.presodi(CATS[j].id,v);if(r&&r.tocno)return `${r.ime}: to je ${CATS[j].q.charAt(0).toLowerCase()+CATS[j].q.slice(1)}.`}catch(e){}}
+ for(let j=0;j<NK;j++){if(j===ci)continue;const b=judge0(j,v);if(b&&b.d<=.5)return `${b.a.show}: to je ${CATS[j].q.charAt(0).toLowerCase()+CATS[j].q.slice(1)}.`}
+ if(MDL)for(let j=0;j<NK;j++){if(j===ci)continue;try{const r=MDL.presodi(CATS[j].id,v);if(r&&r.tocno)return `${r.ime}: to je ${CATS[j].q.charAt(0).toLowerCase()+CATS[j].q.slice(1)}.`}catch(e){}}
  return null}
 function suggest(inp,ci,name,onYes,en){const h=$("hint");h.innerHTML=`${en?"Po slovensko:":"Si mislil"} <button class="sug" type="button">${esc(name)}</button>?`;h.querySelector(".sug").onclick=()=>{if(S.phase!=="ask"||S.cats[S.i]!==ci)return;onYes()}}
 /* ---------- checking unknown answers: Claude (on claude.ai), own AI server (if set), or Wikidata ---------- */
@@ -549,7 +570,7 @@ async function wikiCheck(cid,v){
 }
 async function serverCheck(c,v){const r=await fetchT(AI_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({q:c.q,r:c.r,a:v.slice(0,60)})},12000);if(!r.ok)return null;const j=await r.json();if(j&&j.valid)j.src="ai";return j}
 const NOCHK=new Set();let MDL=null;try{window.BreznoModel&&BreznoModel.nalozi("model/").then(m=>{MDL=m}).catch(()=>{})}catch(e){}
-window.__bz={m:()=>MDL,s:()=>S,CATS,judge:(ci,x)=>judge(ci,x),isNarrow:i=>isNarrow(i)};
+window.__bz={m:()=>MDL,s:()=>S,ANS,wl:()=>!!WORDS,CATS,judge:(ci,x)=>judge(ci,x),isNarrow:i=>isNarrow(i)};
 function modelHit(ci,v){if(!MDL)return null;try{const r=MDL.razsodi(CATS[ci].id,v.slice(0,60));if(!r||!r.ime)return null;
  if(r.izid==="pravilno"||r.izid==="sklon")return{ime:r.ime,tocno:true};if(r.izid==="zatipkano"||r.izid==="prevod")return{ime:r.ime,tocno:false,en:r.izid==="prevod"};return null}catch(e){return null}}
 function mdlWhy(ci,v){if(!MDL)return null;try{const z=MDL.zakaj(CATS[ci].id,v.slice(0,60));return z?(/[.…?!]$/.test(z)?z:z+"."):null}catch(e){return null}}
@@ -593,7 +614,7 @@ function finish(b,pass){
 }
 function next(){
  S.checking=false;S.i++;S.left=SECS;S.tries=[];
- if(S.i>=7){S.phase="end";setTimeout(()=>SFX.end(),150);if(S.mode==="daily")store.set(KEY,{res:S.res,cats:S.cats,saved:false});addStats()}else S.phase="ask";
+ if(S.i>=7){S.phase="end";setTimeout(()=>SFX.end(),150);if(S.mode==="daily")store.set(KEY,{res:S.res,cats:S.cats,wk:S.cats.map(c=>CATS[c].word||null),saved:false});addStats()}else S.phase="ask";
  render();
 }
 function addStats(){const st=store.get(TH.stats)||{plays:0,best:0,sum:0,days:[]};const d=TH.metres(depth());st.plays++;st.sum+=d;st.best=Math.max(st.best,d);if(S.mode==="daily"&&!st.days.includes(today))st.days.push(today);store.set(TH.stats,st)}
@@ -607,7 +628,7 @@ function endScreen(){
  <h2 style="margin-top:14px">Lestvica</h2>
  <div id="lbWrap"></div>
  <div class="row"><button class="btn" id="again">${S.mode==="daily"?`Prosti ${TH.noun}`:`Nov ${TH.noun}`}</button><button class="btn" id="other">${TH.id==="jama"?"Poskusi še Triglav":"Poskusi še Brezno"}</button></div>
- <details class="all"><summary>Vsi pravilni odgovori teh kategorij</summary>${S.cats.map(ci=>`<p><b>${esc(CATS[ci].q)}</b><br>${ANS[ci].map((row,ti)=>`<i class="dot" style="background:${TIERS[ti].c}"></i><b>${TIERS[ti].n}:</b> ${row.map(a=>esc(a.show)).join(", ")}`).join("<br>")}</p>`).join("")}</details></div>`;
+ <details class="all"><summary>Vsi pravilni odgovori teh kategorij</summary>${S.cats.map(ci=>`<p><b>${esc(CATS[ci].q)}</b><br>${ANS[ci].map((row,ti)=>`<i class="dot" style="background:${TIERS[ti].c}"></i><b>${TIERS[ti].n}:</b> ${(CATS[ci].word?row.slice(0,25):row).map(a=>esc(a.show)).join(", ")}`).join("<br>")}</p>`).join("")}</details></div>`;
  $("cp").addEventListener("click",async()=>{const txt=`${TH.title} ${S.mode==="daily"?today.split("-").reverse().join(". "):`(prosti ${TH.noun})`}\n${grid()}\n${fmt(d)} · ${rankOf(d)}`;try{await navigator.clipboard.writeText(txt);$("cpn").textContent="Rezultat je kopiran, prilepi ga prijateljem."}catch(e){$("cpn").textContent=txt}});
  $("again").addEventListener("click",()=>newGame("free"));$("other").addEventListener("click",()=>setWorld(TH.id==="jama"?"gora":"jama"));
  drawBoard();countdown();
@@ -632,7 +653,7 @@ function drawBoard(){
   try{const old=await ref.get();const ov=old.exists?old.data():null;
    if(!ov||!(sc(ov)>=pp))await ref.set({n,d:key,m:d,p:pp,sq:grid(),at:Date.now()});
    else await ref.update({n});
-   S.saved=true;if(S.mode==="daily")store.set(KEY,{res:S.res,cats:S.cats,saved:true});drawBoard();
+   S.saved=true;if(S.mode==="daily")store.set(KEY,{res:S.res,cats:S.cats,wk:S.cats.map(c=>CATS[c].word||null),saved:true});drawBoard();
   }catch(e){$("sv").disabled=false;$("lbn").textContent=e&&e.code==="invalid_argument"?"Nimaš dovoljenja za vpis. Lastnik igre te mora povabiti z dovoljenjem za urejanje.":"Vpis ni uspel, poskusi znova."}
  });
  const rank=all.findIndex(s=>s.id===myId);if(rank>=0)$("lbn").textContent=`Si ${rank+1}. od ${all.length}.`;
@@ -643,7 +664,7 @@ addEventListener("keydown",e=>{if(e.key==="Escape")$("sheet").classList.remove("
 $("bStats").addEventListener("click",()=>{
  const st=store.get(TH.stats)||{plays:0,best:0,sum:0,days:[]};let streak=0;const ds=new Set(st.days);const dt=new Date(today+"T12:00:00Z");while(ds.has(dt.toISOString().slice(0,10))){streak++;dt.setUTCDate(dt.getUTCDate()-1)}
  let html=`<h2>Tvoja statistika: ${TH.title}</h2><div class="stats"><div><b>${st.plays}</b><span>${TH.nounPl}</span></div><div><b>${st.best.toLocaleString("sl-SI",{useGrouping:"always"})} m</b><span>${TH.bestL}</span></div><div><b>${(st.plays?Math.round(st.sum/st.plays):0).toLocaleString("sl-SI",{useGrouping:"always"})} m</b><span>povprečje</span></div><div><b>${streak}</b><span>dni zapored</span></div></div>
- <p class="note">Igra pozna ${CATS.length} kategorij in ${ANS.reduce((s,c)=>s+c.reduce((a,r)=>a+r.length,0),0)} odgovorov.${NET.players?` Odgovore je doslej prispevalo ${NET.players} igralcev.`:""}</p>`;
+ <p class="note">Igra pozna ${NK} kategorij in ${ANS.slice(0,NK).reduce((s,c)=>s+c.reduce((a,r)=>a+r.length,0),0)} odgovorov ter ${BQ.length} besednih vprašanj s ${WORDS?Math.round(WORDS.length/1000):200} tisoč besedami.${NET.players?` Odgovore je doslej prispevalo ${NET.players} igralcev.`:""}</p>`;
  if(NET.owner){const rows=CATS.map(c=>[c.q,Object.entries(NET.unknown[c.id]||{}).sort((a,b)=>b[1]-a[1])]).filter(x=>x[1].length);
   html+=`<details open><summary>Neprepoznani odgovori igralcev (to vidiš samo ti kot lastnik)</summary>${rows.length?rows.map(([q,l])=>`<p class="note"><b>${esc(q)}:</b> ${l.slice(0,40).map(([t,n])=>esc(t)+(n>1?` ×${n}`:"")).join(", ")}</p>`).join(""):`<p class="note">Zaenkrat jih ni.</p>`}</details>`}
  openSheet(html);
