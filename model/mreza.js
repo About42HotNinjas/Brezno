@@ -22,15 +22,15 @@ class Mreza{
  async presodi(kaj,vnos,dejstva){const{o,p}=await this.odgovori(this.vhod(kaj,vnos,dejstva)),i=o.indexOf(" ");return{odlocitev:i<0?o:o.slice(0,i),besedilo:i<0?"":o.slice(i+1),p}}
  /* Celotna presoja za igro, enaka oblika kot Model.razsodi(): mreža sodi, tabela M ji da dejstva.
     Tabela je varovalka: ime s seznama vedno velja, predlog mora biti znano ime, razlog mora imeti podlago v dejstvih. */
- async razsodi(M,kat,vnos){const t=M.razsodi(kat,vnos),{KAJ,flat}=g.BreznoModel||require("./model.js");if(t.izid==="pravilno"||!KAJ[kat]||flat(vnos).length<2)return{...t,vir:"seznam"};
+ async razsodi(M,kat,vnos){const t=M.razsodi(kat,vnos),{KAJ,flat}=g.BreznoModel||require("./model.js");if(t.izid==="pravilno"||t.izid==="sklon"||!KAJ[kat]||flat(vnos).length<2)return{...t,vir:"seznam"};
   const d=M.dejstva(kat,vnos),r=await this.presodi(KAJ[kat],vnos,d),ime=r.besedilo,znano=[M.g[kat],M.k[kat]].map(q=>q&&q.m.get(flat(ime))).find(Boolean),o={p:r.p,vir:"mreza"},V=vnos.trim(),vn=V.slice(0,1).toUpperCase()+V.slice(1),isce=` Tu iščemo: ${KAJ[kat]}.`,vel=x=>x.slice(0,1).toUpperCase()+x.slice(1);
   if(r.p>=PRAG){// imena, ki ga tabela ne pozna, mreža ne prizna sama: na preizkusih je bilo 7 od 10 takih izmišljenih
    if(znano&&r.odlocitev==="da")return{izid:"pravilno",ime:vel(znano),...o};
-   if(znano&&r.odlocitev==="popravek")return{izid:"zatipkano",ime:vel(znano),sporocilo:`Si mislil: ${vel(znano)}?`,...o};
+   if(znano&&r.odlocitev==="popravek"&&(r.p>=.97||t.izid!=="napacno"))return{izid:"zatipkano",ime:vel(znano),sporocilo:`Si mislil: ${vel(znano)}?`,...o};
    if(znano&&r.odlocitev==="prevod")return{izid:"prevod",ime:vel(znano),sporocilo:`»${vn}« je angleško. Po slovensko: ${vel(znano)}.`,...o}}
-  if((r.p<PRAG||r.odlocitev==="da")&&t.izid!=="napacno")return{...t,vir:"seznam"}; // mreža ni prepričana: velja tabela
+  if(t.izid!=="napacno")return{...t,vir:"seznam"}; // kar tabela prepozna, mreža lahko izboljša, ne pa zavrne
   if(r.odlocitev==="ne"&&d.some(x=>/^(drugje|opis) /.test(x)&&x.endsWith(ime)))return{izid:"napacno",razlog:d.includes("drugje "+ime)?"drugje":"opis",sporocilo:`${vn}: ${ime}.`+isce,...o};
-  return{izid:"napacno",razlog:"neznano",sporocilo:`»${vn}« ne poznam, zato ne morem potrditi.`+isce,...o}}
+  return{...t,p:r.p,vir:"seznam"}}
 }
 const B={Mreza,async nalozi(pot,ort){const f=x=>fetch(pot+x).then(r=>{if(!r.ok)throw Error(x+" "+r.status);return r.arrayBuffer()});
  const[k,d,v,b]=await Promise.all([f("kodirnik.onnx"),f("dekodirnik.onnx"),f("vlozitve.bin"),fetch(pot+"besede.json").then(r=>r.json())]);

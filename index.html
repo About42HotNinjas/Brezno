@@ -689,7 +689,7 @@ $("bStats").addEventListener("click",()=>{
   html+=`<details open><summary>Neprepoznani odgovori igralcev (to vidiš samo ti kot lastnik)</summary>${rows.length?rows.map(([q,l])=>`<p class="note"><b>${esc(q)}:</b> ${l.slice(0,40).map(([t,n])=>esc(t)+(n>1?` ×${n}`:"")).join(", ")}</p>`).join(""):`<p class="note">Zaenkrat jih ni.</p>`}</details>`}
 html+=`<p class="note"><button class="lnk" id="aiT" type="button">${store.get(MRZK)?(MRZ?"AI presoja je vklopljena. Izklopi":"AI presoja se nalaga … Izklopi"):"Vklopi AI presojo (prenos 62 MB)"}</button></p>`;
  openSheet(html);
- $("aiT").addEventListener("click",()=>{const on=!store.get(MRZK);store.set(MRZK,on);if(on){$("aiT").textContent="AI presoja se nalaga …";loadMreza().then(()=>{if($("aiT"))$("aiT").textContent=MRZ?"AI presoja je vklopljena. Izklopi":"Nalaganje ni uspelo. Poskusi znova"})}else{MRZ=null;MRZP=null;$("aiT").textContent="Vklopi AI presojo (prenos 62 MB)";caches&&caches.delete("brezno-mreza-1").catch(()=>{})}});
+ $("aiT").addEventListener("click",()=>{const on=!store.get(MRZK);store.set(MRZK,on);if(on){$("aiT").textContent="AI presoja se nalaga …";loadMreza().then(()=>{if($("aiT"))$("aiT").textContent=MRZ?"AI presoja je vklopljena. Izklopi":"Nalaganje ni uspelo. Poskusi znova"})}else{MRZ=null;MRZP=null;$("aiT").textContent="Vklopi AI presojo (prenos 62 MB)";caches&&caches.delete("brezno-mreza-2").catch(()=>{})}});
 });
 const HELP=()=>[
  [`Sedem vprašanj, en ${TH.noun}`,`Vsak dan dobiš sedem kategorij, enake za vse igralce. Za vsako imaš 25 sekund. Vpiši odgovor in pritisni ${TH.verb} ali Enter. Izbereš lahko dva svetova: Brezno, kjer štejejo redki odgovori, ali Na Triglav, kjer štejejo pogosti.`],

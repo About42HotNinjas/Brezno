@@ -25,7 +25,7 @@ const velika=s=>s[0].toUpperCase()+s.slice(1);
 class Tabela{constructor(v,c){this.v=v;this.c=c}
  get m(){if(!this._m){this._m=new Map();for(const x of this.v){const f=flat(x);if(f&&!this._m.has(f))this._m.set(f,x)}}return this._m}
  get d(){if(!this._d){this._d=new Map();for(const f of this.m.keys()){const q=f[0]+f.length;this._d.has(q)?this._d.get(q).push(f):this._d.set(q,[f])}}return this._d}
- get k(){if(!this._k){this._k=new Map();for(const x of this.m.values())for(const n of new Set([norm(x),brezGlave(this.c,norm(x))])){const r=korenVsega(n);if(!this._k.has(r))this._k.set(r,x)}}return this._k}
+ get k(){if(!this._k){this._k=new Map();for(const x of this.m.values())for(const n of new Set([norm(x),brezGlave(this.c,norm(x))])){for(const r of[korenVsega(n),korenVsega(n.replace(/(am|em|im|om|ov|ev|ah|ih)([ao])$/,(q,b)=>b+"i"))])if(!this._k.has(r))this._k.set(r,x)}}return this._k}
  podobno(s,trdo){const f=flat(s);let naj=null,nd=9;for(let L=f.length-2;L<=f.length+2;L++)for(const q of this.d.get(f[0]+L)||[]){const e=lev(f,q);if(e<nd&&e<=2&&podobno(s,this.m.get(q))&&!(trdo&&f.at(-1)!==q.at(-1))){naj=this.m.get(q);nd=e}}return naj}}
 class Model{
  constructor(txt,bin,igra="",prevodi="",razlage="",pogovorno=""){this.k={};this.g={};this.p={};this.z={};this.b=new Uint8Array(bin);
@@ -69,7 +69,12 @@ class Model{
     napacno -> razlog: "drugje" | "opis" | "neznano", sporocilo pove zakaj */
  razsodi(kat,odgovor){const r=this.razsodi1(kat,odgovor);if(r.izid!=="napacno")return r;
   // »na Triglavu«, »v Kolpi«: brez predloga
-  const b=String(odgovor).trim().replace(/^(v|na|pri|iz|z|s|k|h|ob|do|od|po) (?=\S{3})/i,"");if(b===String(odgovor).trim())return r;const q=this.razsodi1(kat,b);return q.izid==="pravilno"||q.izid==="sklon"?q:r}
+  const b=String(odgovor).trim().replace(/^(v|na|pri|iz|z|s|k|h|ob|do|od|po) (?=\S{3})/i,"");const v=[b];
+  if(kat==="pisatelji"||kat==="sportniki"||kat==="glasba"||kat==="moska")v.push(b.replace(/^(\S+e)t(a|u|om)(?= |$)/i,"$1").replace(/ (\S+)$/,(x,p)=>" "+velika(koren(norm(p)))),b.replace(/^(\S+e)t(a|u|om)(?= |$)/i,"$1")); // Toneta Pavčka, Jureta
+  if(/^\S{2,}ij(a|u|em)$/i.test(b))v.push(b.replace(/j(a|u|em)$/i,"")); // haskija
+  if(/^\S{2}[oei]$/.test(b))v.push(b.slice(0,2)+"a"); // oso, Ano
+  for(const x of v)if(x!==String(odgovor).trim()){const q=this.razsodi1(kat,x);if(q.izid==="pravilno"||q.izid==="sklon")return{...q,izid:x===b?q.izid:"sklon"}}
+  return r}
  razsodi1(kat,odgovor){const n=norm(odgovor),f=n.replace(/ /g,"");if(!f||!KAJ[kat])return{izid:"napacno",razlog:"neznano",sporocilo:"Vpiši odgovor."};
   const T=[this.g[kat],this.k[kat]].filter(Boolean),oseb=OSEBE.has(kat),vn=velika(String(odgovor).trim()),bg=brezGlave(kat,n);
   for(const t of T)for(const x of[f,bg.replace(/ /g,"")])if(t.m.has(x))return{izid:"pravilno",ime:velika(t.m.get(x))};
