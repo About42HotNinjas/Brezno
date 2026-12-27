@@ -20,3 +20,5 @@ Neznane odgovore igra preverja tudi na Wikipodatkih.
 Besedna vprašanja: besede preverja slovenski slovar za črkovanje sl_SI (Amebis, T. Erjavec, A. Košir, P. Peterlin; GNU LGPL/GPL), pogostost besed pa je iz seznama FrequencyWords (Hermit Dave, CC BY-SA 4.0) na podlagi OpenSubtitles. Za razlago besede igra ponudi povezavo na Fran (fran.si), iz katerega ne kopira vsebine.
 
 Izbirna AI presoja (vklop v statistiki, prenos 62 MB): skrčen jezikovni model cjvt/t5-sl-small (CC BY-SA 4.0), doučen za Brezno, teče z onnxruntime-web (MIT).
+
+Skupna lestvica na GitHubu teče brez računa prek javnih relejev Nostr (relay.damus.io, nos.lol, relay.primal.net). Vsak telefon ima svoj ključ, rezultati so podpisani, zato tujih nihče ne more spremeniti. Podpisovanje: nostr-tools (javna domena). Imena so javna.

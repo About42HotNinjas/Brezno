@@ -652,10 +652,25 @@ function fbLoad(k){if(!FBP||FBT[k]>Date.now()-30000)return;FBT[k]=Date.now();
  .then(r=>r.ok?r.json():Promise.reject()).then(a=>{const best={};for(const x of a){const f=x.document&&x.document.fields;if(!f)continue;const v=t=>t&&(t.stringValue??t.integerValue??t.doubleValue);const e={n:String(v(f.n)||""),d:k,m:+v(f.m)||0,p:+v(f.p)||0,sq:String(v(f.sq)||"")};const id=k+"_"+norm(e.n);e.id=id;if(!best[id]||best[id].p<e.p)best[id]=e}FBS[k]=Object.values(best);if(boardTab===k)drawBoard()}).catch(()=>{})}
 function fbSave(e){if(!FBP)return;const F={n:{stringValue:e.n},d:{stringValue:fbKey(e.d)},w:{stringValue:TH.id},m:{integerValue:String(Math.round(e.m))},p:{doubleValue:+e.p},sq:{stringValue:e.sq}};
  fetch(FBU+"/lestvica",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({fields:F})}).then(()=>{FBT[e.d]=0;fbLoad(e.d)}).catch(()=>{})}
+/* ---------- skupna lestvica brez računa: javni releji Nostr (podpisani dogodki, tuje ne morejo spremeniti) ---------- */
+const RELAYS=["wss://relay.damus.io","wss://nos.lol","wss://relay.primal.net"],NKIND=30762,NSS={},NST={};let NSL=null,NSPUB="",nsRT=0;
+const NSON=!FBP&&!window.claude&&"WebSocket" in window;
+const nsLib=()=>NSL||(NSL=new Promise(z=>{const sc=document.createElement("script");sc.src="nostr.js";sc.onload=()=>z(window.BreznoNostr||null);sc.onerror=()=>z(null);document.head.appendChild(sc)}));
+function nsKey(L){let h=store.get("brezno-nostr");if(!h||!/^[0-9a-f]{64}$/.test(h)){h=[...L.generateSecretKey()].map(b=>b.toString(16).padStart(2,"0")).join("");store.set("brezno-nostr",h)}const sk=Uint8Array.from(h.match(/../g).map(x=>parseInt(x,16)));NSPUB=NSPUB||L.getPublicKey(sk);return sk}
+function nsLoad(k){if(!NSON||NST[k]>Date.now()-30000)return;NST[k]=Date.now();const tag="brezno-"+fbKey(k),got={};
+ const merge=()=>{const best={};for(const ev of Object.values(got)){let c;try{c=JSON.parse(ev.content)}catch(e){continue}const n=String(c.n||"").trim().slice(0,24),pp=+c.p,m=+c.m;if(!n||!(pp>=0&&pp<=1000)||!(m>=0&&m<=10000))continue;
+  const id=(ev.pubkey===NSPUB?k:ev.pubkey.slice(0,10))+"_"+norm(n);if(!best[id]||best[id].p<pp)best[id]={id,n,d:k,p:pp,m,sq:String(c.sq||"").slice(0,40)}}
+  NSS[k]=Object.values(best);clearTimeout(nsRT);nsRT=setTimeout(()=>{if(boardTab===k&&$("lbWrap"))drawBoard()},300)};
+ nsLib().then(L=>{if(!L)return;nsKey(L);for(const u of RELAYS){let ws;try{ws=new WebSocket(u)}catch(e){continue}const done=()=>{try{ws.close()}catch(e){}},t=setTimeout(done,5000);
+  ws.onopen=()=>ws.send(JSON.stringify(["REQ","b",{kinds:[NKIND],"#t":[tag],limit:300}]));ws.onerror=done;
+  ws.onmessage=m=>{let a;try{a=JSON.parse(m.data)}catch(e){return}if(a[0]==="EVENT"&&a[2]&&!got[a[2].id]){const ev=a[2];if(ev.kind!==NKIND||!L.verifyEvent(ev))return;got[ev.id]=ev;merge()}else if(a[0]==="EOSE"){clearTimeout(t);done()}}}})}
+function nsSave(e){if(!NSON)return;nsLib().then(L=>{if(!L)return;const ev=L.finalizeEvent({kind:NKIND,created_at:Math.floor(Date.now()/1000),tags:[["d",fbKey(e.d)+":"+norm(e.n)],["t","brezno-"+fbKey(e.d)]],content:JSON.stringify({n:e.n,m:Math.round(e.m),p:e.p,sq:e.sq,w:TH.id})},nsKey(L));
+ for(const u of RELAYS){try{const ws=new WebSocket(u),c=()=>{try{ws.close()}catch(x){}};ws.onopen=()=>ws.send(JSON.stringify(["EVENT",ev]));ws.onmessage=c;ws.onerror=c;setTimeout(c,6000)}catch(x){}}
+ setTimeout(()=>{NST[e.d]=0;nsLoad(e.d)},2000)})}
 function drawBoard(){
  const w=$("lbWrap");if(!w)return;const d=TH.metres(depth()),pp=depth(),key=S.mode==="daily"?DK:FK;boardTab=boardTab||key;
  if(!NET.db&&window.claude){w.innerHTML=`<p class="note">Lestvica se nalaga. Če se ne prikaže, v tem pogledu ni na voljo.</p>`;return}
- const LOC=!NET.db,LK="brezno-lb-"+TH.id,FB=LOC&&!!FBP;if(FB)fbLoad(boardTab);const loc=()=>{const L=store.get(LK)||[];if(!FB)return L;const m={};for(const x of[...(FBS[boardTab]||[]),...L.filter(x=>x.d===boardTab)])if(!m[x.id]||(m[x.id].p||0)<(x.p||0))m[x.id]=x;return Object.values(m)};
+ const LOC=!NET.db,LK="brezno-lb-"+TH.id,FB=LOC&&(!!FBP||NSON),SHS=FBP?FBS:NSS;if(FB)(FBP?fbLoad:nsLoad)(boardTab);const loc=()=>{const L=store.get(LK)||[];if(!FB)return L;const m={};for(const x of[...(SHS[boardTab]||[]),...L.filter(x=>x.d===boardTab)])if(!m[x.id]||(m[x.id].p||0)<(x.p||0))m[x.id]=x;return Object.values(m)};
  const prev=$("nm")?$("nm").value:(store.get("brezno-name")||"");
  const sc=s=>s.p!=null?+s.p:(+s.m||0)/10,all=(LOC?loc():NET.scores).filter(s=>s.d===boardTab).sort((a,b)=>sc(b)-sc(a)),list=all.slice(0,25);
  const myId=key+"_"+(LOC?norm(store.get("brezno-name")||"x"):(NET.uid||"x"));
@@ -666,7 +681,7 @@ function drawBoard(){
  $("tD").addEventListener("click",()=>{boardTab=DK;drawBoard()});$("tF").addEventListener("click",()=>{boardTab=FK;drawBoard()});
  if($("sv"))$("sv").addEventListener("click",async()=>{
   const n=$("nm").value.trim().slice(0,24);if(!n){$("nm").focus();return}store.set("brezno-name",n);
-  if(LOC){const id=key+"_"+norm(n),L=loc(),o=L.find(x=>x.id===id);if(!o)L.push({id,n,d:key,m:d,p:pp,sq:grid(),at:Date.now()});else if(!(sc(o)>=pp))Object.assign(o,{n,m:d,p:pp,sq:grid(),at:Date.now()});store.set(LK,L.slice(-300));if(FB)fbSave({n,d:key,m:d,p:pp,sq:grid()});
+  if(LOC){const id=key+"_"+norm(n),L=loc(),o=L.find(x=>x.id===id);if(!o)L.push({id,n,d:key,m:d,p:pp,sq:grid(),at:Date.now()});else if(!(sc(o)>=pp))Object.assign(o,{n,m:d,p:pp,sq:grid(),at:Date.now()});store.set(LK,L.slice(-300));if(FB)(FBP?fbSave:nsSave)({n,d:key,m:d,p:pp,sq:grid()});
    S.saved=true;if(S.mode==="daily")store.set(KEY,{res:S.res,cats:S.cats,wk:S.cats.map(c=>CATS[c].word||null),saved:true});drawBoard();return}
   if(!NET.uid){$("lbn").textContent="Za vpis se moraš prijaviti.";return}
   const ref=NET.db.doc("scores/"+myId);$("sv").disabled=true;
