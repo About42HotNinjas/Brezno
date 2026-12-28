@@ -223,7 +223,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const norm=s=>String(s).toLowerCase().replace(/[čć]/g,"c").replace(/š/g,"s").replace(/ž/g,"z").replace(/đ/g,"d").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
 // parse answer lists; skip unsure entries, keep the first (most common) tier for duplicates
-const buildAns=c=>{const seen=new Set();return c.t.map(row=>row.split("|").map(x=>x.trim()).filter(x=>x&&!x.includes("?")).map(a=>{const al=a.split("/").map(x=>x.trim()).filter(Boolean);const keys=al.map(x=>norm(x).replace(/ /g,"")).filter(k=>k&&!seen.has(k));keys.forEach(k=>seen.add(k));return{show:al[0],id:norm(al[0]).replace(/ /g,""),keys}}).filter(a=>a.keys.length))};
+const buildAns=c=>{const seen=new Set();return c.t.map(row=>row.split("|").map(x=>x.trim()).filter(x=>x&&!x.includes("?")).map(a=>{const al=a.split("/").map(x=>x.trim()).filter(Boolean);const keys=al.map(x=>norm(x).replace(/ /g,"")).filter(k=>k&&!seen.has(k));keys.forEach(k=>seen.add(k));return{show:al[0],al,id:norm(al[0]).replace(/ /g,""),keys}}).filter(a=>a.keys.length))};
 const ANS=CATS.map(buildAns),NK=CATS.length;
 /* ---------- besedne igre: slovenski besednjak (hunspell sl_SI, GPL/LGPL) + pogostost (FrequencyWords, CC BY-SA 4.0) ---------- */
 const BQ=window.BREZNO_BQ||[];let WORDS=null,WRANK=null,WFOLD=null;
@@ -280,6 +280,7 @@ async function initNet(){
   if(S&&S.phase==="end")drawBoard();
  }catch(e){}
 }
+function nameOf0(ci,k){for(const row of ANS[ci])for(const a of row)if(a.id===k)return a.show;return k}
 function catTotal(cid){const m=NET.counts[cid]||{};return Object.values(m).reduce((a,b)=>a+b,0)}
 function dataTier(cid,key){const tot=catTotal(cid);if(tot<50)return null;const sh=((NET.counts[cid]||{})[key]||0)/tot;return{ti:sh>=.2?0:sh>=.08?1:sh>=.03?2:sh>=.01?3:4,share:sh,tot}}
 function saveMine(fn){
@@ -440,6 +441,9 @@ let WAITW=0;function newGame(mode,uvod){setTimeout(()=>{if(S&&S.cats.some(c=>CAT
  boardTab=null;render();camera();
 }
 const isNarrow=i=>S.narrow&&S.narrow.qi===i;
+// pri ozkem rovu pokaži samo odgovore (ali sinonim), ki se začnejo na zahtevano črko
+const shownFor=(a,k)=>{if(!isNarrow(k))return a.show;const L=S.narrow.letter;return(a.al||[a.show]).find(x=>norm(x)[0]===L)||null};
+const rowFor=(row,k)=>[...new Set(row.map(a=>shownFor(a,k)).filter(Boolean))];
 function comboBefore(i){let n=0;for(let k=i-1;k>=0;k--){if(S.res[k]&&Q(S.res[k].ti)>=2)n++;else break}return n}
 const ICONS={jama:["drop","pebble","stal","crystal","olmi"],gora:["horn","edel","gentian","pine","rock"]};
 function gem(c,sz=46){const ti=TIERS.findIndex(t=>t.c===c),n=ti>=0?ICONS[TH.id][ti]:"miss";return`<img class="gem" width="${sz}" height="${sz}" alt="" src="${BREZNO_SPR.icon(n)}">`}
@@ -497,10 +501,10 @@ function render(){
   tick();timerId=setInterval(tick,200);
  } else if(S.phase==="reveal"){
   const ci=S.cats[S.i],r=S.res[S.i],cid=CATS[ci].id,T=r.ti>=0?TIERS[r.ti]:null;
-  const rare=(TH.common?[0,1]:[4,3]).flatMap(t=>ANS[ci][t].map(a=>a.show)).sort(()=>Math.random()-.5).slice(0,5);
+  const rare=(TH.common?[0,1]:[4,3]).flatMap(t=>rowFor(ANS[ci][t],S.i)).sort(()=>Math.random()-.5).slice(0,5);
   const cm=NET.counts[cid]||{},tot=catTotal(cid);
-  const top=Object.entries(cm).sort((a,b)=>b[1]-a[1]).slice(0,5);
-  const nameOf=k=>{for(const row of ANS[ci])for(const a of row)if(a.id===k)return a.show;return k};
+  const top=Object.entries(cm).filter(([k])=>!isNarrow(S.i)||norm(nameOf0(ci,k))[0]===S.narrow.letter).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  const nameOf=k=>{for(const row of ANS[ci])for(const a of row)if(a.id===k)return shownFor(a,S.i)||a.show;return k};
   qb.innerHTML=`${vrsta()}<h2>${T?T.n+(Q(r.ti)>=3?"!":""):r.pass?"Preskočeno":"Čas je potekel"}</h2><p class="sub">${esc(CATS[ci].q)}</p>`;koncaj();
   p.innerHTML=`<div class="no vstop">
   <div class="tier ${T?"":"shake"} ${Q(r.ti)===4?"top":""}" style="--tc:${T?T.c:"#ec5563"}">${gem(T?T.c:"#8b97a3")}<div><strong>${T?esc(r.show):"Brez točk"}</strong><span>${T?`${T.d}${r.src==="data"?" (po odgovorih igralcev)":""}`:TH.noMove}</span></div><span class="pts">+${fmtI(r.pts||0)}</span></div>
@@ -647,7 +651,7 @@ function endScreen(){
  <h2 style="margin-top:14px">Lestvica</h2>
  <div id="lbWrap"></div>
  <div class="row"><button class="btn" id="again">${S.mode==="daily"?`Prosti ${TH.noun}`:`Nov ${TH.noun}`}</button><button class="btn" id="other">${TH.id==="jama"?"Poskusi še Triglav":"Poskusi še Brezno"}</button></div>
- <details class="all"><summary>Vsi pravilni odgovori teh kategorij</summary>${S.cats.map(ci=>`<p><b>${esc(CATS[ci].q)}</b><br>${ANS[ci].map((row,ti)=>`<i class="dot" style="background:${TIERS[ti].c}"></i><b>${TIERS[ti].n}:</b> ${(CATS[ci].word?row.slice(0,25):row).map(a=>esc(a.show)).join(", ")}`).join("<br>")}</p>`).join("")}</details></div>`;
+ <details class="all"><summary>Vsi pravilni odgovori teh kategorij</summary>${S.cats.map((ci,k)=>`<p><b>${esc(CATS[ci].q)}${isNarrow(k)?` (na ${S.narrow.letter.toUpperCase()})`:""}</b><br>${ANS[ci].map((row,ti)=>[ti,rowFor(CATS[ci].word?row.slice(0,25):row,k)]).filter(x=>x[1].length).map(([ti,l])=>`<i class="dot" style="background:${TIERS[ti].c}"></i><b>${TIERS[ti].n}:</b> ${l.map(esc).join(", ")}`).join("<br>")}</p>`).join("")}</details></div>`;
  $("cp").addEventListener("click",async()=>{const nmS=store.get("brezno-name");const txt=`${nmS?nmS+" · ":""}${TH.title} ${S.mode==="daily"?today.split("-").reverse().join(". "):`(prosti ${TH.noun})`}\n${grid()}\n${fmt(d)} · ${rankOf(d)}`;try{await navigator.clipboard.writeText(txt);$("cpn").textContent="Rezultat je kopiran, prilepi ga prijateljem."}catch(e){$("cpn").textContent=txt}});
  $("again").addEventListener("click",()=>newGame("free"));$("other").addEventListener("click",()=>setWorld(TH.id==="jama"?"gora":"jama"));
  drawBoard();countdown();
