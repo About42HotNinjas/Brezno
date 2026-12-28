@@ -143,7 +143,8 @@ details{margin-top:10px}summary{cursor:pointer;font-weight:700;min-height:40px;p
 .box{position:relative;background:var(--b);color:var(--ink);max-width:560px;width:100%;max-height:88dvh;overflow:auto;padding:42px 22px 22px;animation:vstop .35s}
 .box::before{content:"";position:absolute;left:0;right:0;top:0;height:26px;background:var(--pas) 50% 0/auto 26px}
 .box h2{font-size:26px;line-height:1.1;margin:8px 0}.box p{margin:6px 0}.note{font-size:15px;color:var(--mute)}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}.stats b{display:block;font:400 29px/1.1 var(--naslov);color:var(--r)}.stats span{font-size:14px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+.hist{display:flex;align-items:flex-end;gap:3px;height:64px;margin:6px 0 4px}.hist i{flex:1;background:var(--r);border-radius:3px 3px 0 0;min-height:2px}.hist i.no{background:var(--line);opacity:.18}.hist i.td{background:var(--y);outline:2px solid var(--ink)}.stats b{display:block;font:400 29px/1.1 var(--naslov);color:var(--r)}.stats span{font-size:14px}
 .tstep{display:flex;gap:7px;margin-bottom:14px}.tstep i{width:16px;height:16px;border-radius:50%;border:2.5px solid #10243e55}.tstep i.on{border:5px solid var(--r);background:#fff}
 .ladder{display:grid;gap:7px;margin:10px 0}.ladder div{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:10px;align-items:center}
 /* ---- izbira sveta: dve polovici, ki se ob začetku razpreta ---- */
@@ -456,16 +457,26 @@ function izbira(){
 function zacni(id){
  if(ODP)return;SFX.click();actx();const m=S.mode,z=$("izbira");
  if(TH.id!==id){TH=THEMES[id];TIERS=TH.tiers;ZONES=TH.zones;setKeys();store.set("brezno-world",id);B.length=0;K.length=0;S=null;applyTheme()}
- const h=z.innerHTML;newGame(m);if(S.phase==="end")return;
+ const h=z.innerHTML;const run=loadRun();newGame(run?run.mode:m);if(S.phase==="end")return;
  noise(.7,1400,200,.14);void z.offsetWidth;z.classList.add("odpri");
- ODP=setTimeout(()=>{ODP=0;S.phase="ask";S.left=SECS;S.tries=[];render()},MIR.matches?0:760);
+ ODP=setTimeout(()=>{ODP=0;const r2=run&&loadRun();if(r2)applyRun(r2);else{S.phase="ask";S.left=SECS;S.tries=[]}render()},MIR.matches?0:760);
 }
 function domov(){newGame(S.mode,true)}
 $("ttl").addEventListener("click",()=>{SFX.click();domov()});
 
 const label=()=>S.mode==="daily"?`Dnevni ${TH.noun} · ${today.split("-").reverse().join(". ")}`:`Prosti ${TH.noun}`;
+/* ---------- nadaljuj, kjer si ostal: spust se sproti shrani; čas teče naprej tudi, ko si zunaj ---------- */
+const RUNK=()=>"brezno-run-"+TH.id;
+function saveRun(){if(!S)return;if(S.phase==="end"||S.i>=7){try{localStorage.removeItem(RUNK())}catch(e){}return}if(S.phase!=="ask"&&S.phase!=="reveal")return;
+ store.set(RUNK(),{mode:S.mode,day:today,cats:S.cats,wk:S.cats.map(c=>CATS[c]&&CATS[c].word||null),i:S.i,res:S.res,phase:S.phase,left:S.left,tries:S.tries,narrow:S.narrow,at:Date.now()})}
+function loadRun(){const r=store.get(RUNK());if(!r||!Array.isArray(r.cats)||r.cats.length!==7||!(r.i>=0&&r.i<7))return null;if(r.mode==="daily"&&r.day!==today)return null;if(Date.now()-r.at>864e5)return null;
+ if(r.mode==="daily"){const done=store.get(KEY);if(done&&done.res)return null}
+ const cats=r.cats.map((c,k)=>r.wk&&r.wk[k]?wordCat(r.wk[k]):c);if(cats.some(c=>c==null||!CATS[c]))return null;return{...r,cats}}
+function applyRun(r){S.mode=r.mode;S.cats=r.cats;S.i=r.i;S.res=r.res||[];S.tries=r.tries||[];S.narrow=r.narrow||null;S.saved=false;
+ if(r.phase==="reveal"&&S.res[S.i])S.phase="reveal";else{S.phase="ask";S.res.length=S.i;S.left=Math.max(3,Math.min(SECS,(+r.left||SECS)-(Date.now()-r.at)/1000))}}
+addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")saveRun()});addEventListener("pagehide",saveRun);
 function render(){
- clearInterval(timerId);
+ clearInterval(timerId);saveRun();
  $("mDaily").setAttribute("aria-pressed",S.mode==="daily");$("mFree").setAttribute("aria-pressed",S.mode==="free");
  const p=$("panel"),qb=$("qin");p.scrollTop=0;document.body.dataset.faza=S.phase;$("izbira").hidden=S.phase!=="intro";
  const vrsta=x=>`<div class="r1">${dots()}${x||""}${XI}</div>`,koncaj=()=>$("xx").addEventListener("click",()=>{SFX.click();domov()});
@@ -482,7 +493,7 @@ function render(){
   $("pass").addEventListener("click",()=>finish(null,true));
   let last=performance.now();
   let lastSec=Math.ceil(S.left);
-  const tick=()=>{const n=performance.now();if(S.checking){last=n;return}S.left=Math.max(0,S.left-(n-last)/1000);last=n;$("bar").style.width=(S.left/SECS*100)+"%";const sc=Math.ceil(S.left);$("secs").textContent=sc;if(sc!==lastSec){lastSec=sc;if(sc<=5&&sc>0){SFX.tick();$("secs").classList.remove("beat");void $("secs").offsetWidth;$("secs").classList.add("beat")}}$("tm").classList.toggle("low",S.left<6);if(S.left<=0){if(attempt(inp,true))return;finish(null)}};
+  let svT=0;const tick=()=>{const n=performance.now();if(n-svT>2000){svT=n;saveRun()}if(S.checking){last=n;return}S.left=Math.max(0,S.left-(n-last)/1000);last=n;$("bar").style.width=(S.left/SECS*100)+"%";const sc=Math.ceil(S.left);$("secs").textContent=sc;if(sc!==lastSec){lastSec=sc;if(sc<=5&&sc>0){SFX.tick();$("secs").classList.remove("beat");void $("secs").offsetWidth;$("secs").classList.add("beat")}}$("tm").classList.toggle("low",S.left<6);if(S.left<=0){if(attempt(inp,true))return;finish(null)}};
   tick();timerId=setInterval(tick,200);
  } else if(S.phase==="reveal"){
   const ci=S.cats[S.i],r=S.res[S.i],cid=CATS[ci].id,T=r.ti>=0?TIERS[r.ti]:null;
@@ -698,7 +709,14 @@ $("sheet").addEventListener("click",e=>{if(e.target.id==="sheet")$("sheet").clas
 addEventListener("keydown",e=>{if(e.key==="Escape")$("sheet").classList.remove("open")});
 $("bStats").addEventListener("click",()=>{
  const st=store.get(TH.stats)||{plays:0,best:0,sum:0,days:[]};let streak=0;const ds=new Set(st.days);const dt=new Date(today+"T12:00:00Z");while(ds.has(dt.toISOString().slice(0,10))){streak++;dt.setUTCDate(dt.getUTCDate()-1)}
- let html=`<h2>Tvoja statistika: ${TH.title}</h2><div class="stats"><div><b>${st.plays}</b><span>${TH.nounPl}</span></div><div><b>${st.best.toLocaleString("sl-SI",{useGrouping:"always"})} m</b><span>${TH.bestL}</span></div><div><b>${(st.plays?Math.round(st.sum/st.plays):0).toLocaleString("sl-SI",{useGrouping:"always"})} m</b><span>povprečje</span></div><div><b>${streak}</b><span>dni zapored</span></div></div>
+ const H={};for(let k=0;k<localStorage.length;k++){const key=localStorage.key(k);if(!key||!key.startsWith(TH.key))continue;const dd=key.slice(TH.key.length);if(!/^\d{4}-\d\d-\d\d$/.test(dd))continue;const v=store.get(key);if(v&&v.res&&v.res.length)H[dd]=TH.metres(v.res.reduce((a,x)=>a+((x&&x.pts)||0),0))}
+ const allD=[...new Set([...st.days,...Object.keys(H)])].sort();let longest=0,run=0,prev=null;for(const x of allD){const t=Date.parse(x+"T12:00:00Z");run=prev!=null&&t-prev===864e5?run+1:1;prev=t;longest=Math.max(longest,run)}
+ {const ds2=new Set(allD),dt2=new Date(today+"T12:00:00Z");if(!ds2.has(today))dt2.setUTCDate(dt2.getUTCDate()-1);streak=0;while(ds2.has(dt2.toISOString().slice(0,10))){streak++;dt2.setUTCDate(dt2.getUTCDate()-1)}}
+ const hv=Object.entries(H),bestD=hv.slice().sort((a,b)=>b[1]-a[1])[0],avgD=hv.length?Math.round(hv.reduce((a,x)=>a+x[1],0)/hv.length):0,fm=n=>n.toLocaleString("sl-SI",{useGrouping:"always"});
+ const last=[];for(let k=13;k>=0;k--){const dt3=new Date(today+"T12:00:00Z");dt3.setUTCDate(dt3.getUTCDate()-k);const ds3=dt3.toISOString().slice(0,10);last.push([ds3,H[ds3]])}const mx=Math.max(1,...last.map(x=>x[1]||0));
+ let html=`<h2>Tvoja statistika: ${TH.title}</h2><div class="stats"><div><b>🔥 ${streak}</b><span>dni zapored</span></div><div><b>${longest}</b><span>najdaljši niz dni</span></div><div><b>${allD.length}</b><span>dnevnih iger</span></div><div><b>${fm(avgD)} m</b><span>povprečen dan</span></div></div>
+ <div class="hist" role="img" aria-label="Zadnjih 14 dni">${last.map(([d3,v])=>`<i title="${d3.split("-").reverse().join(". ")}: ${v!=null?fm(v)+" m":"ni igre"}" style="height:${v!=null?Math.max(6,Math.round(v/mx*100)):3}%" class="${v==null?"no":""}${d3===today?" td":""}"></i>`).join("")}</div>
+ <p class="note">Zadnjih 14 dni.${bestD?` Najboljši dan: ${bestD[0].split("-").reverse().join(". ")}, ${fm(bestD[1])} m.`:""} Vseh iger: ${st.plays}, ${TH.bestL} ${fm(st.best)} m.</p>
  <p class="note">Igra pozna ${NK} kategorij in ${ANS.slice(0,NK).reduce((s,c)=>s+c.reduce((a,r)=>a+r.length,0),0)} odgovorov ter ${BQ.length} besednih vprašanj s ${WORDS?Math.round(WORDS.length/1000):200} tisoč besedami.${NET.players?` Odgovore je doslej prispevalo ${NET.players} igralcev.`:""}</p>`;
  if(NET.owner){const rows=CATS.map(c=>[c.q,Object.entries(NET.unknown[c.id]||{}).sort((a,b)=>b[1]-a[1])]).filter(x=>x[1].length);
   html+=`<details open><summary>Neprepoznani odgovori igralcev (to vidiš samo ti kot lastnik)</summary>${rows.length?rows.map(([q,l])=>`<p class="note"><b>${esc(q)}:</b> ${l.slice(0,40).map(([t,n])=>esc(t)+(n>1?` ×${n}`:"")).join(", ")}</p>`).join(""):`<p class="note">Zaenkrat jih ni.</p>`}</details>`}
@@ -722,7 +740,7 @@ document.documentElement.style.setProperty("--pas",`url("${BREZNO_SPR.pas()}")`)
 const ro=new ResizeObserver(()=>layout());ro.observe(document.body);
 const ph=new ResizeObserver(()=>document.documentElement.style.setProperty("--ph",$("panel").offsetHeight+"px"));ph.observe($("panel"));
 const hot=window.claude?.hot;hot?.snapshot(()=>S);
-const start=d=>{applyTheme();if(d&&d.cats&&d.res){S=d;if(S.phase==="ask")S.left=Math.max(S.left,5);render();camera()}else newGame("daily",!d);initNet();if(!store.get("brezno-seen"))setTimeout(()=>help(0),400)};
+const start=d=>{applyTheme();if(d&&d.cats&&d.res){S=d;if(S.phase==="ask")S.left=Math.max(S.left,5);render();camera()}else{newGame("daily",!d);const go=()=>{if(S&&S.phase==="intro"&&store.get(RUNK()))zacni(TH.id)};(WORDS||!BQ.length?Promise.resolve():wordsP).then(()=>setTimeout(go,300))}initNet();if(!store.get("brezno-seen"))setTimeout(()=>help(0),400)};
 hot?.ready?hot.ready(start):start(hot?.data);
 }
 </script>
